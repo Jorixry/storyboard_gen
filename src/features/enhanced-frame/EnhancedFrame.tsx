@@ -26,7 +26,7 @@
  * sets a local, retryable error message. The raw export shares no state with
  * this component and is never blocked.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useStore } from "zustand/react";
 
 import {
@@ -111,7 +111,21 @@ function CompositionCaptureStage({
   );
 }
 
+const LOOPBACK_HOSTNAMES = ["localhost", "127.0.0.1", "[::1]"];
+
+const subscribeNever = () => () => {};
+
+/** The settings page (D034) exists only on loopback; link to it only there. */
+function useIsLocalHost(): boolean {
+  return useSyncExternalStore(
+    subscribeNever,
+    () => LOOPBACK_HOSTNAMES.includes(window.location.hostname),
+    () => false,
+  );
+}
+
 export function EnhancedFrame() {
+  const isLocalHost = useIsLocalHost();
   const shotState = useStore(appShotStore, (state) => state.shotState);
   // Derived artifact, shared with the export package (Prompt 8): the result
   // lives in its own store, never in the canonical appShotStore.
@@ -225,9 +239,17 @@ export function EnhancedFrame() {
       <summary>增强首帧（可选，默认收起）</summary>
       <div className="enhanced-frame-body">
         <p className="control-hint">
-          显式动作：点击后才会生成。服务端默认走确定性 mock 适配器（IMAGE_PROVIDER
-          未配置时）；管理员配置 IMAGE_PROVIDER=seedream / wanxiang 并提供对应凭据后走真实生成（D027
+          显式动作：点击后才会生成。服务端默认走确定性 mock 适配器；在本地生成设置页（或
+          .env.local）选择 seedream / wanxiang 并提供对应 API key 后走真实生成（D027
           单活）。生成失败仅提示可重试，不影响 raw export。
+          {isLocalHost && (
+            <>
+              {" "}
+              <a href="/settings" data-testid="enhanced-frame-settings-link">
+                打开本地生成设置
+              </a>
+            </>
+          )}
         </p>
         <div className="control-group">
           <button

@@ -4,8 +4,8 @@
   "private": true,
   "description": "Storyboard Director MVP - deterministic desktop-Chrome web application scaffold",
   "scripts": {
-    "dev": "next dev",
-    "start": "next start",
+    "dev": "next dev -H 127.0.0.1",
+    "start": "next start -H 127.0.0.1",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

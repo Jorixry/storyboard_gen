@@ -44,7 +44,7 @@ import {
 } from "./provider-http";
 
 export const WANXIANG_ADAPTER_ID = "wanxiang";
-export const WANXIANG_ADAPTER_VERSION = "1.1.0";
+export const WANXIANG_ADAPTER_VERSION = "1.2.0";
 
 export const WANXIANG_DEFAULT_BASE_URL = "https://dashscope.aliyuncs.com";
 export const WANXIANG_DEFAULT_MODEL = "wan2.7-image";
@@ -87,6 +87,8 @@ export interface WanxiangAdapterOptions {
   baseUrl?: string;
   model?: string;
   size?: string;
+  /** Official range [0, 2147483647]; omitted = provider-random (D034). */
+  seed?: number;
   watermark?: boolean;
   timeoutMs?: number;
   maxAttempts?: number;
@@ -154,6 +156,7 @@ export class WanxiangImageGenerationAdapter implements ImageGenerationAdapter {
         size: this.options.size,
         n: 1,
         watermark: this.options.watermark ?? false,
+        ...(this.options.seed !== undefined ? { seed: this.options.seed } : {}),
       },
     };
 
@@ -268,6 +271,7 @@ export class WanxiangImageGenerationAdapter implements ImageGenerationAdapter {
         hasStyleReference: String(input.styleReference !== undefined),
         totalInputImages: String(totalInputImages),
         watermark: String(this.options.watermark ?? false),
+        ...(this.options.seed !== undefined ? { seed: String(this.options.seed) } : {}),
       },
     };
   }

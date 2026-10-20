@@ -836,3 +836,61 @@ h1 {
 .enhanced-frame-capture-stage .director-stage {
   height: 100%;
 }
+
+/*
+ * Local generation settings page (D034, localhost only).
+ */
+.settings-page .settings-form fieldset.control-group {
+  display: block;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  background: #ffffff;
+}
+
+.settings-page .settings-form legend {
+  padding: 0 4px;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0.6rem 0;
+}
+
+.settings-field label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.settings-field input,
+.settings-field select {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 5px 8px;
+  border: 1px solid #b8b8b8;
+  border-radius: 4px;
+  max-width: 100%;
+}
+
+.settings-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  margin: 0.35rem 0;
+}
+
+.settings-page .settings-form button[type="submit"] {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border: 1px solid #b8b8b8;
+  border-radius: 4px;
+  background: #f0f0f0;
+  cursor: pointer;
+}

@@ -224,6 +224,7 @@ export const ENHANCED_FRAME_METADATA_KEYS = [
   "hasStyleReference",
   "totalInputImages",
   "watermark",
+  "seed",
 ] as const;
 
 export type EnhancedFrameMetadataKey = (typeof ENHANCED_FRAME_METADATA_KEYS)[number];
@@ -243,6 +244,7 @@ export const enhancedFrameMetadataSchema = z.strictObject({
   hasStyleReference: z.string().optional(),
   totalInputImages: z.string().optional(),
   watermark: z.string().optional(),
+  seed: z.string().optional(),
 });
 
 export type EnhancedFrameMetadata = z.infer<typeof enhancedFrameMetadataSchema>;

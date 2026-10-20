@@ -8,9 +8,14 @@
  * (IMAGE_PROVIDER + production keys), builds the production registry and
  * forwards everything; credentials never reach the client, logs or prompts.
  * Default state (no env) is the deterministic mock — zero network, zero cost.
+ *
+ * D034: values saved on the localhost-only settings page (git-ignored
+ * .local/provider-settings.json, read per request) override the environment.
  */
 import { handleEnhancedFrameRequest } from "@/features/enhanced-frame/server";
 import { buildImageAdapterRegistry } from "@/features/enhanced-frame/registry";
+import { providerProcessEnv, readProviderSettings } from "@/features/provider-settings/file-store";
+import { resolveEffectiveProviderEnv } from "@/features/provider-settings/settings";
 
 export async function POST(request: Request): Promise<Response> {
   let formData: FormData;
@@ -22,14 +27,19 @@ export async function POST(request: Request): Promise<Response> {
       { status: 400 },
     );
   }
-  const env = {
-    imageProvider: process.env.IMAGE_PROVIDER,
-    arkApiKey: process.env.ARK_API_KEY,
-    dashscopeApiKey: process.env.DASHSCOPE_API_KEY,
-    dashscopeBaseUrl: process.env.DASHSCOPE_BASE_URL,
-    seedreamModel: process.env.SEEDREAM_MODEL,
-    seedreamSize: process.env.SEEDREAM_SIZE,
-  };
+  let settings;
+  try {
+    settings = await readProviderSettings();
+  } catch (error) {
+    return Response.json(
+      {
+        error: "provider_settings_invalid",
+        message: `${error instanceof Error ? error.message : String(error)}; fix or re-save it on /settings`,
+      },
+      { status: 500 },
+    );
+  }
+  const env = resolveEffectiveProviderEnv(providerProcessEnv(), settings);
   const result = await handleEnhancedFrameRequest(formData, env, {
     registry: buildImageAdapterRegistry(env),
   });

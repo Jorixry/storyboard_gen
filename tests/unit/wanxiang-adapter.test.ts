@@ -99,7 +99,7 @@ interface WanRequestBody {
   input: {
     messages: Array<{ role: string; content?: ContentEntry[]; text?: string; image?: string[] }>;
   };
-  parameters: { size: string; n: number; watermark: boolean };
+  parameters: { size: string; n: number; watermark: boolean; seed?: number };
 }
 
 function parseBody(call: RecordedCall): WanRequestBody {
@@ -163,11 +163,35 @@ describe("WanxiangImageGenerationAdapter request contract (official content arra
 
     expect(body.parameters).toEqual({ size: "2K", n: 1, watermark: false });
     expect(artifact.adapterId).toBe("wanxiang");
-    expect(artifact.adapterVersion).toBe("1.1.0");
+    expect(artifact.adapterVersion).toBe("1.2.0");
     expect([...new Uint8Array(await artifact.image.arrayBuffer())]).toEqual([...RESULT_BYTES]);
     expect(artifact.metadata.provider).toBe("wanxiang");
     expect(artifact.metadata.requestId).toBe("req-1");
     expect(artifact.metadata.totalInputImages).toBe("3");
+  });
+
+  it("forwards the D034 model/size/seed/watermark settings and records the seed", async () => {
+    const { impl, calls } = fakeFetch([inlineResult]);
+    const artifact = await new WanxiangImageGenerationAdapter({
+      apiKey: FIXTURE_API_KEY,
+      fetchImpl: impl,
+      model: "wan2.7-image-pro",
+      size: "1K",
+      seed: 42,
+      watermark: true,
+    }).generate(baseInput());
+    const body = parseBody(calls[0]!);
+    expect(body.model).toBe("wan2.7-image-pro");
+    expect(body.parameters).toEqual({ size: "1K", n: 1, watermark: true, seed: 42 });
+    expect(artifact.metadata.seed).toBe("42");
+    expect(artifact.metadata.model).toBe("wan2.7-image-pro");
+  });
+
+  it("omits seed from the request and metadata when not configured", async () => {
+    const { impl, calls } = fakeFetch([inlineResult]);
+    const artifact = await adapterWith(impl).generate(baseInput());
+    expect(parseBody(calls[0]!).parameters).not.toHaveProperty("seed");
+    expect(artifact.metadata).not.toHaveProperty("seed");
   });
 
   it("sends a single content {image} when only the composition is given", async () => {

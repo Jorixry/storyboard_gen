@@ -24,11 +24,15 @@ export default defineConfig({
   workers: 2,
   use: {
     ...devices["Desktop Chrome"],
-    baseURL: "http://localhost:3000",
+    baseURL: "http://127.0.0.1:3000",
   },
   webServer: {
+    // The server binds 127.0.0.1 only (D034: the local settings page must not
+    // be reachable from the network).
     command: "npm run start",
-    url: "http://localhost:3000",
+    url: "http://127.0.0.1:3000",
+    // Browser tests never touch the developer's real .local settings (keys).
+    env: { PROVIDER_SETTINGS_PATH: "test-results/e2e-provider-settings.json" },
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
   },

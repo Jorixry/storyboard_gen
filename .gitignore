@@ -11,6 +11,8 @@ test-results/
 .env
 .env.*
 !.env.example
+# Local generation settings incl. API keys (D034 settings page)
+.local/
 
 # Generated director content
 src/content/compiled-content.ts

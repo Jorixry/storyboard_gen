@@ -6,9 +6,24 @@ The user selects an understandable 2D shot example, adjusts a constrained 3D sce
 
 ## Current status
 
-Prompts 1–6 are implemented; the developer confirmed Prompt 6 acceptance and remote push on 2026-09-10. The application supports constrained 3D editing, movement preview, raw export and deterministic generic prompt compilation. Production image generation and target-model prompt support remain pending Prompt 7's provider spike.
+Prompts 1–8 are implemented and accepted (Prompt 8 export package merged into `main` on 2026-10-15). The application supports template selection, simple controls plus constrained 3D refinement, start/end movement preview, raw export, deterministic generic and Seedance-target prompt compilation, an optional enhanced first frame (mock by default; Seedream primary / Wan 2.7 backup, single-active per D027) and the full input package (manifest v4 with `template-diff.txt`).
 
-The current focal baseline is D025: both OTS templates are v2 with 75mm for the current camera and movement start/end, and `focal_75mm` prompt semantics. The medium two-shot remains v1 at 35mm. All three templates remain `engineering_ready`; focal confirmation does not approve their composition or other directing content. Camera positions, targets, blocking and split OTS references are unchanged. Foreground-shoulder framing still requires Director review.
+Templates: `dialogue_ots_a_to_b@v3` and `dialogue_ots_b_to_a@v3` are director-`approved` (D031, 75mm). `dialogue_medium_two_shot@v2` (chest-up reframe, 35mm, D030) remains `engineering_ready` pending the director's 3D re-review and written approval.
+
+Still open: live verification of the real providers (first fully delivered Seedream image and composition check, first Wan 2.7 call, Seedance account-level checks — paid calls need explicit developer authorization) and Prompt 9 target-user validation.
+
+## Running locally
+
+```bash
+npm install
+npm run dev
+```
+
+The dev and production servers bind `127.0.0.1` only. Open `http://localhost:3000`.
+
+Image-provider settings (D034): open `http://localhost:3000/settings` — available on localhost only — to select the active image provider, write API keys, choose a model and tune documented parameters. Values are stored server-side in the git-ignored `.local/provider-settings.json` and override `.env.local` (see `.env.example`). Keys are never sent back to the browser. Real providers bill per generation.
+
+Checks: `npm run typecheck`, `npm run lint`, `npm test`, `npm run test:e2e`, `npm run build`.
 
 The supplied `aigc_project.rar` is an audited Python proof of concept, not the product scaffold. It is intentionally ignored and must be selectively ported according to the integration review.
 

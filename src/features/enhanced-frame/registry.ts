@@ -24,6 +24,12 @@ export interface ProductionAdapterEnv {
   /** Optional Seedream overrides: exact model id (SEEDREAM_MODEL) and size. */
   seedreamModel?: string;
   seedreamSize?: string;
+  /** D034 local-settings parameters (no env equivalents). */
+  seedreamWatermark?: boolean;
+  wanxiangModel?: string;
+  wanxiangSize?: string;
+  wanxiangSeed?: number;
+  wanxiangWatermark?: boolean;
 }
 
 /** Server-side env var each production provider's credential lives in. */
@@ -50,12 +56,17 @@ export function buildImageAdapterRegistry(env: ProductionAdapterEnv): ImageAdapt
       apiKey: env.arkApiKey!.trim(),
       ...(hasCredential(env.seedreamModel) ? { model: env.seedreamModel!.trim() } : {}),
       ...(hasCredential(env.seedreamSize) ? { size: env.seedreamSize!.trim() } : {}),
+      ...(env.seedreamWatermark !== undefined ? { watermark: env.seedreamWatermark } : {}),
     });
   }
   if (hasCredential(env.dashscopeApiKey)) {
     registry.wanxiang = new WanxiangImageGenerationAdapter({
       apiKey: env.dashscopeApiKey!.trim(),
       ...(hasCredential(env.dashscopeBaseUrl) ? { baseUrl: env.dashscopeBaseUrl!.trim() } : {}),
+      ...(hasCredential(env.wanxiangModel) ? { model: env.wanxiangModel!.trim() } : {}),
+      ...(hasCredential(env.wanxiangSize) ? { size: env.wanxiangSize!.trim() } : {}),
+      ...(env.wanxiangSeed !== undefined ? { seed: env.wanxiangSeed } : {}),
+      ...(env.wanxiangWatermark !== undefined ? { watermark: env.wanxiangWatermark } : {}),
     });
   }
   return registry;
