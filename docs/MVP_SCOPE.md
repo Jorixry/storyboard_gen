@@ -1,5 +1,23 @@
 # MVP Scope and Acceptance
 
+## Current scope and acceptance (2026-10-23)
+
+D036–D047 and [ITER-00 through ITER-10](ITERATION_2026_10_PLAN.md) define the current target. The original sections below are historical and do not override these changes.
+
+- Desktop Chrome; one room, 0–3 generic standing roles, adult/child height, one camera per shot.
+- Storyboard, roster, ordered shots and derived nine-cell groups; direct empty-room creation; template presets with manual refinement.
+- Top-view dragging, plain-language sliders, look-at/POV, collision/boundary constraints and non-blocking axis warning.
+- Five complete render versions per shot; local IndexedDB and portable `.sbproj` with white-model assets.
+- Creator export: white-model PNG + Seedance prompt, optional labels/state/diff/montage and batch selection. Legacy Raw/full export at `/dev`.
+- Enhanced-frame UI and movement preview are excluded from creator MVP; retain code/legacy contracts. Static-only movement selector. High-angle template batch and movement-video units are later work.
+- No accounts, backend database, cloud collaboration, video generation, mobile, model imports, skeletal posing or general-purpose scene editing.
+
+Status 2026-10-25: every functional item above is implemented and covered by unit/browser tests (`creator-flow.spec.ts` walks the DoD path); the director trial (G3) and new-template approvals (G2) are still outstanding.
+
+Functional DoD: without developer assistance, a new user creates a storyboard, places cast/camera, renders/selects versions, organizes more than nine shots, edits/replaces/deletes/reorders them, saves/reopens a portable project and exports coherent images/prompts from the selected frozen states. Invalid imports must preserve the current project; storage/export failures must be explicit. Validate this in Chrome and through unit/integration/browser/visual checks. New template approval and director trial remain external evidence gates; green tests do not satisfy them.
+
+## Historical scope (superseded where noted above)
+
 ## In scope
 
 ### Shot library

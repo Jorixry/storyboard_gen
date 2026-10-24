@@ -1,5 +1,13 @@
 # Product and Team Workflows
 
+## Current creator workflow (D036–D047)
+
+Home → create (name/aspect/scene description) → empty-room editor → choose/create cast → optional template → top-view/camera refinement → render version → save selected version to board → reorder/edit/replace/delete → export selected shots/group/all as white-model images and Seedance prompts. Save/open `.sbproj` for portability. Replace only overwrites on save; cancel preserves the old shot. Nine-cell groups derive from shot order. Enhanced-frame and movement-preview steps in the historical workflow below no longer belong to the creator target.
+
+Execute [ITER-* work packets](ITERATION_2026_10_PLAN.md), retaining original Prompt 9 for user validation. Professional approval still follows the content workflow below, with D035's pure-format exception. Actual implementation and external gates are tracked separately.
+
+## Historical workflows
+
 ## 1. End-user workflow
 
 ### A. Choose

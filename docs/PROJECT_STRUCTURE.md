@@ -29,6 +29,24 @@ Important engineering documents inside `docs/`:
 
 `aigc_project.rar` and `tmp/` are ignored local review inputs. Neither is a runtime, build, test or content dependency. A future checkout must be able to build without them.
 
+### October iteration additions (2026-10-25)
+
+```text
+content/composites/                 composite presets (D046), shot-composite.schema.json
+content/templates/composition/      first-batch format-2 templates (engineering_ready)
+src/app/board/, src/app/edit/       creator board and shot editor routes
+src/app/dev/studio/                 legacy v1 studio (Raw / full export, movement, enhanced frame behind ?enhanced=1)
+src/app/dev/template-preview/       G2 preview harness
+src/app/dev/migration-evidence/     D035 capture harness
+src/features/storyboard-editor/     TopView, ShotEditor, AssetImage
+src/features/storyboard-board/      BoardView (groups, reorder, roster)
+src/features/creator-export/        creator ZIP builder, ExportPanel, montage/download helpers
+src/features/storyboard-file/       .sbproj
+tests/fixtures/legacy-templates/    byte copies of the last format-1 templates (migration evidence)
+docs/reviews/                       review requests and generated review packages
+docs/approvals/evidence/            generated approval evidence
+```
+
 ## Dependency direction
 
 ```text

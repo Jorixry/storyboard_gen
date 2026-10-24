@@ -23,9 +23,8 @@ This product optimizes inputs to external video-generation models. It does **not
 The source of truth is a structured shot specification plus a 3D scene state. The 3D scene derives:
 
 - a raw composition image;
-- start/end camera-movement guide images;
-- an optional AI-enhanced first frame;
-- structured camera/movement metadata;
+- start/end camera-movement guide images in the legacy advanced export only;
+- structured camera metadata (creator MVP is static);
 - a model-specific prompt.
 
 Never make a generated prompt or generated image the canonical project state.
@@ -35,13 +34,14 @@ Never make a generated prompt or generated image the canonical project state.
 In scope:
 
 - Desktop web application, latest Chrome only.
-- Select a two-person-dialogue shot template.
-- Simple controls first; optional 3D refinement second.
-- One generic room, two generic mannequins, one camera.
+- Create a storyboard with name, aspect ratio and scene description, then edit an empty room.
+- Top-view director editor with plain-language controls and optional template presets.
+- One generic room, zero to three generic standing mannequins, one camera per shot.
 - Camera position/orientation, focal length, character position/orientation, aspect ratio.
-- One movement start point and one end point.
-- Raw 3D composition, start/end guide frames, structured movement description.
-- One image-generation adapter and one external video-model prompt adapter after a technical spike.
+- Static creator MVP; legacy movement start/end data and advanced export remain supported.
+- White-model PNG plus one Seedance prompt adapter; optional labels, JSON, diff and montage.
+- Storyboard roster, ordered shots, five render versions per shot, browser-local IndexedDB and portable `.sbproj` files.
+- Retain image adapters and localhost developer settings; enhanced-first-frame entry points are disabled in the product.
 
 Out of scope unless `docs/DECISIONS.md` is explicitly updated:
 
@@ -68,7 +68,7 @@ Out of scope unless `docs/DECISIONS.md` is explicitly updated:
 - Use deterministic fixtures and mocks in automated tests; never spend API credits in the default test suite.
 - Preserve a complete exportable `ShotState` JSON object for every generated artifact.
 - Add or update tests with each behavior change.
-- Do not introduce a database until a confirmed requirement cannot be met with static content plus local/session state.
+- D040 permits browser-local IndexedDB for storyboards. Do not introduce a backend database, accounts or cloud synchronization.
 
 ## External prototype rule
 

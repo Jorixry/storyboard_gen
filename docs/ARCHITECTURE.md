@@ -1,5 +1,19 @@
 # MVP Architecture
 
+## Current iteration contract
+
+October iteration implementation (2026-10-25):
+
+- **Content** (`content/`): format-2 templates (`slots`, optional `lookAtSlot`/`role: viewer`, optional legacy `movement`, `formatMigration`) validated by Ajv + Zod + rule references + engineering constraints; composites in `content/composites/`. `compile:content` emits `COMPILED_CONTENT_TEMPLATES` (source), `COMPILED_SHOT_TEMPLATES` (derived legacy views for `/dev/studio`) and `COMPILED_COMPOSITES`.
+- **Domain** (`src/domain/`, framework-free): `storyboard-shot.ts` (state v2), `content-template.ts`, `slot-preset.ts`, `storyboard-constraints.ts`, `storyboard-commands.ts` (P10A), `framing.ts` (P9D), `storyboard-project.ts` (project/roster/board/versions), `shot-migration.ts` + `legacy-import.ts` (v1 boundary).
+- **State** (`src/state/`): `storyboard-store.ts` (open project, in-memory assets, editor draft; autosave), `storyboard-persistence.ts` (IndexedDB v2: `projects` + `assets` written in one transaction).
+- **Features**: `storyboard-editor/` (TopView SVG, ShotEditor), `storyboard-board/`, `creator-export/` (pure builder + browser montage/download), `storyboard-file/sbproj.ts` (+ hardened `export-package/zip-read.ts`), `export-package/frame-capture.tsx` (single readiness-gated capture for versions, labels, evidence).
+- **Routes**: `/` home, `/board`, `/edit`; developer-only `/dev/studio`, `/dev/template-preview`, `/dev/migration-evidence`, `/dev/cast`, `/dev/projects`, `/settings`.
+
+ITER-02 implementation (2026-10-24): existing adapter classes expose a v2 `compileStoryboard` method via `compileStoryboardVideoPrompt`; the v1 `compile` path is retained for advanced compatibility. Both v2 adapters share normalized canonical state, resolved cast yaw, `resolveStoryboardCamera` (also used by stage projection), and a full-state fingerprint. V2 compiled source permits absent template identity for free composition; it never substitutes a dummy approved template. Artifact assembly must call `assertStoryboardPromptSource` against the frozen state. `templateRef.expectedCastCount` and `templateAspectRatio` preserve the template's actual expectations independently of occupied slots/current frame. V2 results identify adapter version 2.0.0; v1 golden compatibility stays 1.0.0. No provider API calls are involved.
+
+The October target contract is defined in [ITERATION_2026_10_PLAN.md](ITERATION_2026_10_PLAN.md): Storyboard/roster/ordered shots, extensible cast, ShotState v2 migration, frozen render versions, IndexedDB and portable `.sbproj`. It supersedes the original fixed-two-character/session-only architecture below as implementation proceeds. Keep framework-independent domain logic and one canonical state; no permanent parallel creator state model. Camera position/target remain canonical; editor angles are derived. Advanced legacy exports retain their versioned compatibility path. The sections below document existing implementation and are not claims that the new contract already ships.
+
 ## Architecture goal
 
 Preserve a single structured `ShotState` from template selection through 3D editing, image rendering and prompt compilation. Provider-specific code and UI components must not become sources of truth.

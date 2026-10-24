@@ -1,5 +1,7 @@
 # Staged Codex Implementation Prompts
 
+Current development (2026-10-23): use [ITER-00 through ITER-10](ITERATION_2026_10_PLAN.md) for the authorized director-feedback iteration. Incoming P9/P10/P11 IDs map there; the original numbered prompts below are preserved and Prompt 9 remains user validation.
+
 Use these prompts in order. Each prompt is intentionally bounded. Start a fresh task or explicitly tell Codex to execute only one stage. Codex must read `AGENTS.md` first.
 
 Current sequence as of 2026-09-05: Prompt 0 and the initial CSV-to-YAML mapping are complete; start with Prompt 1. Use `docs/TWO_WEEK_EXECUTION_PLAN.md` for scheduling and `docs/AI_AGENT_HANDOFF.md` for the zcode/Codex implement-review protocol. Do not batch multiple prompts merely because AI execution time is available.
@@ -146,3 +148,27 @@ Report:
 
 Separate observed evidence from user opinion. Do not convert every request into roadmap scope. Flag any request that would turn the MVP into a general-purpose 3D editor or video-generation workflow.
 ```
+
+## October iteration packets (P9A–P11E, incoming numbering)
+
+The collaborator task decomposition numbers this round "Prompt 9+". To keep the original Prompt 9 (user validation) intact, the packets below use the incoming IDs `P9A…P11E`; [ITERATION_2026_10_PLAN.md](ITERATION_2026_10_PLAN.md) maps them to `ITER-*`. Each card lists scope, the files it owns and its acceptance evidence. Status as of 2026-10-25: implemented locally and verified by the listed checks; external director gates (G1/G2/G3) are not satisfied by tests.
+
+| Packet | Scope (guardrails: D036–D048) | Main files | Acceptance evidence |
+| --- | --- | --- | --- |
+| P9A | Creator export builder (white-model PNG + Seedance prompt); Raw/full packages moved to `/dev/studio`; enhanced frame behind `?enhanced=1`; movement static-only in creator | `src/features/creator-export/`, `src/app/dev/studio/page.tsx` | `storyboard-board.test.ts` export cases; `creator-flow.spec.ts`; `smoke.spec.ts`; legacy studio/raw/full/enhanced e2e green at `/dev/studio` |
+| P9B1 | Extensible cast schema, MAX_CAST=3, roster references, free/lookAt facing, staging, height class, constraint generalization, v1 migration | `storyboard-shot.ts`, `storyboard-constraints.ts`, `shot-migration.ts`, `content-template.ts`, `content/schema/` | `storyboard-shot.test.ts`, `storyboard-commands.test.ts` (random-drag invariants), `shot-template-validation.test.ts` |
+| P9B2 | N-person prompt pipeline (empty/1/2/3), names, action, style, count-gated checks | `src/adapters/video-prompts/storyboard.ts` | six v1 goldens byte-identical except the template-version header line; six reviewed v2 snapshots |
+| P9B3 | Template slot format migration + D035 evidence | `content/templates/dialogue/*.yaml`, `tests/fixtures/legacy-templates/` | `format-migration-evidence.spec.ts`: numeric table + 0 differing pixels ([evidence](approvals/2026-10-25-format-migration-evidence.md)) → **G1** |
+| P9C2 | Review of Hermes's 3D draft | — | [review](reviews/2026-10-25-p9c2-template-draft-review.md) |
+| P9C3 | First-batch YAML (5 templates + 1 composite), validation | `content/templates/composition/`, `content/composites/` | `validate:content`; all `engineering_ready` |
+| P9C4 | Preview package for the director | `src/app/dev/template-preview/` | `template-preview.spec.ts` ([package](reviews/2026-10-25-g2-template-preview/index.md)) → **G2** |
+| P9D | Shot-size / angle modifiers; `medium_long`, `extreme_close_up` | `src/domain/framing.ts` | framing unit cases (deterministic, ordered, clamped) |
+| P10A | Editing commands: cast/camera/template reset/modified/axis/POV | `src/domain/storyboard-commands.ts` | `storyboard-commands.test.ts` |
+| P10B | Top-view editor | `src/features/storyboard-editor/TopView.tsx` | `creator-flow.spec.ts` drag/axis test |
+| P10C | N-mannequin rendering, height classes, name-label layer, POV | `DirectorStage.tsx`, `stage-projection.ts`, `frame-capture.tsx` | `cast-stage.spec.ts`; labeled vs plain export pixels differ |
+| P10D | Right panel sliders, framing, template, text/style, versions ≤5 | `ShotEditor.tsx` | `creator-flow.spec.ts`; five-version unit cases |
+| P11A | Storyboard store, IndexedDB with atomic assets, legacy session import | `src/state/storyboard-*.ts`, `src/domain/legacy-import.ts` | `storyboard-persistence.spec.ts`; reload restore in `creator-flow.spec.ts`; legacy import unit cases |
+| P11B | `.sbproj` save-as/open with full validation | `src/features/storyboard-file/sbproj.ts`, `zip-read.ts` | round-trip/corruption/future-version unit cases; clean-profile reopen e2e |
+| P11C | Home, new (3 fields → empty room), board (groups, reorder, edit/replace/delete, multi-select, large view) | `src/app/page.tsx`, `src/app/board/`, `src/features/storyboard-board/` | `creator-flow.spec.ts` |
+| P11D | Export flow: selected/group/all, labels, JSON, diff, montage | `ExportPanel.tsx`, `browser.ts` | downloaded ZIP checked in `creator-flow.spec.ts` |
+| P11E | Main-path acceptance + director trial package | — | full unit + e2e + build; [trial guide](reviews/2026-10-25-g3-trial-guide.md) → **G3** |

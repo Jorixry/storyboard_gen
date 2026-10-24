@@ -1,6 +1,19 @@
 # MVP Implementation Plan
 
+## Active development plan
+
+As of 2026-10-23, execute [the director-feedback iteration plan](ITERATION_2026_10_PLAN.md), ITER-00 through ITER-10, under D036–D047. The developer authorized proceeding with this plan. The original milestones and the D035-only packet below remain historical records; their statements that the broader iteration is not enacted apply only to that earlier packet.
+
 ## Planning basis
+
+### 2026-10-23 scoped follow-up: approval evidence (Phase 0.1)
+
+- Completed documentation task: archive the director's 2026-10-22 format-migration confirmation and source screenshot; record D035 as the exception to D031; close the stale principle-confirmation question and sync handoff guidance.
+- Evidence and future migration checklist: [format-migration confirmation](approvals/2026-10-22-format-migration-confirmation.md).
+- Deferred implementation task: actual slot/schema migration, numeric comparison, pixel-identical renders and acceptance-line checks. No runtime template or approval status changes in this documentation task.
+- The collaborator's broader 2026-10-22 iteration is not enacted by this packet. Reconcile its baseline, scope decisions, task ownership and numbering separately before implementation; proposed D045 maps to repository D035, and the existing D034 remains unchanged. Original Prompt 9 remains user validation.
+
+### Original planning basis
 
 - One developer directing an AI-first workflow: zcode/OpenCode/GLM implements bounded packets and Codex independently reviews acceptance.
 - Desktop Chrome web application.
