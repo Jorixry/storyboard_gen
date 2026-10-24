@@ -27,7 +27,7 @@ import {
 async function main(): Promise<void> {
   const projectRoot = process.cwd();
   const contentDir = path.resolve(projectRoot, "content");
-  const { templates, adapterConfigs, issues, templateFileCount } =
+  const { contentTemplates, composites, adapterConfigs, issues, templateFileCount } =
     await validateContent(contentDir);
 
   if (issues.length > 0) {
@@ -40,21 +40,24 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  const source = compileContentToSource(templates, adapterConfigs);
+  const source = compileContentToSource(contentTemplates, adapterConfigs, composites);
   const target = compiledContentPath(projectRoot);
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, source, "utf8");
 
   const sha256 = createHash("sha256").update(source, "utf8").digest("hex");
   console.log(
-    `[compile-content] compiled ${templates.length} of ${templateFileCount} template file(s) and ${adapterConfigs.length} adapter config(s) to ${path.relative(
+    `[compile-content] compiled ${contentTemplates.length} of ${templateFileCount} template file(s) and ${adapterConfigs.length} adapter config(s) to ${path.relative(
       projectRoot,
       target,
     )}`,
   );
   console.log(`[compile-content] sha256=${sha256}`);
-  for (const template of templates) {
+  for (const template of contentTemplates) {
     console.log(`  ${template.id} v${template.version} [${template.reviewStatus}]`);
+  }
+  for (const composite of composites) {
+    console.log(`  composite ${composite.id} v${composite.version} [${composite.reviewStatus}]`);
   }
   for (const config of adapterConfigs) {
     console.log(`  adapter ${config.id} v${config.version} [${config.status}]`);

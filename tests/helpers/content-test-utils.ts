@@ -9,6 +9,11 @@ import { fileURLToPath } from "node:url";
 
 import type { ValidateFunction } from "ajv/dist/2020";
 
+import {
+  toLegacyShotTemplate,
+  type CompositeTemplate,
+  type ContentTemplate,
+} from "../../src/domain/content-template";
 import type { ContentIssue } from "../../src/domain/errors";
 import type { ShotTemplate } from "../../src/domain/shot-template";
 import type { VideoPromptAdapterConfig } from "../../src/domain/video-adapter-config";
@@ -35,18 +40,32 @@ export async function loadRealTemplates(): Promise<ShotTemplate[]> {
   return templates;
 }
 
-/** Real validated templates AND adapter-content configs in one pass. */
+/** Real validated templates (both forms), composites and adapter configs in one pass. */
 export async function loadRealContent(): Promise<{
+  contentTemplates: ContentTemplate[];
   templates: ShotTemplate[];
+  composites: CompositeTemplate[];
   adapterConfigs: VideoPromptAdapterConfig[];
 }> {
-  const { templates, adapterConfigs, issues } = await validateContent(realContentDir);
+  const { contentTemplates, templates, composites, adapterConfigs, issues } =
+    await validateContent(realContentDir);
   if (issues.length > 0) {
     throw new Error(
       `real content failed validation:\n${issues.map((issue) => `${issue.file}${issue.path}: ${issue.message}`).join("\n")}`,
     );
   }
-  return { templates, adapterConfigs };
+  return { contentTemplates, templates, composites, adapterConfigs };
+}
+
+/** Legacy-representable templates paired with their format-2 source. */
+export async function loadRealTemplatePairs(): Promise<
+  { legacy: ShotTemplate; content: ContentTemplate }[]
+> {
+  const { contentTemplates, templates } = await loadRealContent();
+  return templates.map((legacy) => ({
+    legacy,
+    content: contentTemplates.find((candidate) => candidate.id === legacy.id)!,
+  }));
 }
 
 let cachedContext: { validator: ValidateFunction; ruleIds: Set<string> } | undefined;
@@ -73,8 +92,15 @@ export async function validateFixture(fileName: string): Promise<ContentIssue[]>
   return issues;
 }
 
-/** Reads a fixture template that must be fully valid. */
+/** Reads a fixture template that must be fully valid; returns its legacy v1 view. */
 export async function loadValidFixture(fileName: string): Promise<ShotTemplate> {
+  const legacy = toLegacyShotTemplate(await loadValidContentFixture(fileName));
+  if (legacy === null) throw new Error(`fixture ${fileName} has no legacy view`);
+  return legacy;
+}
+
+/** Reads a fixture template that must be fully valid (format 2). */
+export async function loadValidContentFixture(fileName: string): Promise<ContentTemplate> {
   const context = await realValidationContext();
   const file = path.join(fixtureContentDir, fileName);
   const { issues, template } = await validateTemplateFile(

@@ -1,0 +1,54 @@
+formatVersion: 2
+id: pov_shot
+version: 1
+reviewStatus: engineering_ready
+
+display:
+  nameZh: 主观镜头
+  plainDescriptionZh: 相机位于视点人物的眼睛位置，画面看到被注视的人物；视点人物不出现在画面中
+  narrativePurposeZh: 待导演补充（工程占位，非专业内容）
+  emotionalEffectsZh:
+    - 待导演补充（工程占位，非专业内容）
+  whenToUseZh: 待导演补充（工程占位，非专业内容）
+  referenceImage: pending
+  referenceRightsNote: 参考图待登记（P9C3）；登记前须提供来源并核验权利
+
+scene:
+  presetId: dialogue_room
+  aspectRatio: "16:9"
+
+slots:
+  - id: slot_1
+    position: [-1.0, 0.0, 0.8]
+    rotationYDeg: 119
+    role: viewer
+  - id: slot_2
+    position: [0.8, 0.0, -0.2]
+    rotationYDeg: -60.9
+    lookAtSlot: slot_1
+
+camera:
+  position: [-1.0, 1.56, 0.8]
+  target: [0.8, 1.40, -0.2]
+  focalLengthMm: 35
+  shotSize: medium
+
+directorRuleIds: []
+
+promptSemantics:
+  subjects:
+    - slot_2_primary
+  composition:
+    - pov_shot
+    - slot_2_centered
+  optics:
+    - focal_35mm
+  motion:
+    - static_camera
+  continuity: []
+
+acceptance:
+  - 【工程自检，待导演确认】被注视者位于画面正中（NDC x≈0.00），双眼 y≈0.27，腰部 y≈−0.74（腰部以上入画 = 中景），正面朝镜头
+  - 视点人物（slot_1）不在相机画面中出现；俯视图仍显示其位置
+
+directorNotes: 来源为 docs/references/2026-10-22-director-iteration/2026-10-22_第一批模板3D参数草案_v0.1.md（Hermes 工程草案 v0.1，2026-10-22），经技术侧 P9C2 复核（docs/reviews/2026-10-25-p9c2-template-draft-review.md）后按原数值录入；未经导演评审，不是专业批准。slot_1 为视点人（role 为 viewer），相机即其眼睛；运行时相机由视点人位置与朝向推导，眼高随身高档变化。slot_2 看向 slot_1（lookAtSlot），rotationYDeg −60.9 仅在 slot_1 未入场时作为后备。 显示文案中的叙事目的、情绪效果与使用时机、directorRuleIds 与专业语义 token 尚无知识图谱原文，按规则不自行发明，待导演补充（docs/OPEN_QUESTIONS.md）。

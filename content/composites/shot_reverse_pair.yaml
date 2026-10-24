@@ -1,0 +1,18 @@
+formatVersion: 1
+id: shot_reverse_pair
+version: 1
+reviewStatus: engineering_ready
+
+display:
+  nameZh: 正反打组
+  plainDescriptionZh: 一次保存生成两个按顺序排列的过肩镜头（A 过肩拍 B，再 B 过肩拍 A）；不新增几何，直接复用两个过肩模板
+
+components:
+  - dialogue_ots_a_to_b
+  - dialogue_ots_b_to_a
+
+acceptance:
+  - 两镜视线方向在屏幕上相交（草案建议的验收线，待导演确认）
+  - 两镜复用的模板几何与各自批准版本一致
+
+directorNotes: 来源为 docs/references/2026-10-22-director-iteration/2026-10-22_第一批模板3D参数草案_v0.1.md §2.6（D046）。组合方式本身待导演确认；组合不批准任何新内容或几何，组件模板的批准状态各自独立。

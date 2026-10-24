@@ -29,6 +29,8 @@ import {
 } from "@/domain/video-adapter-config";
 
 import type { CompiledPrompt, VideoPromptAdapter } from "./types";
+import { compileStoryboardAdapter } from "./storyboard";
+import type { StoryboardShotState } from "@/domain/storyboard-shot";
 
 export const SEEDANCE_VIDEO_ADAPTER_ID = "seedance_video";
 export const SEEDANCE_VIDEO_ADAPTER_VERSION = "1.0.0";
@@ -90,6 +92,10 @@ export class SeedanceVideoPromptAdapter implements VideoPromptAdapter {
 
   get configVersion(): number {
     return this.config.version;
+  }
+
+  async compileStoryboard(input: StoryboardShotState) {
+    return compileStoryboardAdapter(input, this.config, this.id);
   }
 
   async compile(input: NormalizedShotSpec): Promise<CompiledPrompt> {

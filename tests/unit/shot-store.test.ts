@@ -33,7 +33,7 @@ describe("createShotStore — template selection through the development opt-in"
     expect(first.id).toBe("store-1");
     expect(first.template).toEqual({
       id: "dialogue_ots_a_to_b",
-      version: 3, // OTS v3 (D029 camera reposition; v2 was D025 75mm)
+      version: 4, // OTS v4 = D035 format migration of v3 (D029 camera reposition)
       reviewStatus: "approved", // D031 written approval 2026-10-11
     });
     expect(first.characters.map((c) => c.id).sort()).toEqual(["character_a", "character_b"]);
@@ -231,9 +231,10 @@ describe("createShotStore — resetToTemplate", () => {
 
   it("refuses reset when the session's template version no longer exists", async () => {
     const templates = await loadRealTemplates();
-    const templateV3 = templates.find((t) => t.id === "dialogue_ots_a_to_b")!; // real v3
-    const templateV4: ShotTemplate = { ...templateV3, version: 4 };
-    // Session created from v3, but current content only has v4.
+    const current = templates.find((t) => t.id === "dialogue_ots_a_to_b")!; // real v4
+    const templateV3: ShotTemplate = { ...current, version: 3 };
+    const templateV4: ShotTemplate = { ...current, version: 5 };
+    // Session created from an older version; current content only has a newer one.
     const store = createShotStore({
       templates: [templateV4],
       includeStatuses: DEVELOPMENT_STATUSES,

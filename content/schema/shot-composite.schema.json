@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://storyboard-director.local/schema/shot-composite.schema.json",
+  "title": "Storyboard Director Composite Preset (D046)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "id",
+    "version",
+    "reviewStatus",
+    "display",
+    "components",
+    "acceptance"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "reviewStatus": {
+      "enum": [
+        "draft",
+        "engineering_placeholder",
+        "engineering_ready",
+        "director_review",
+        "approved",
+        "deprecated"
+      ]
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nameZh",
+        "plainDescriptionZh"
+      ],
+      "properties": {
+        "nameZh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plainDescriptionZh": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+      }
+    },
+    "acceptance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "directorNotes": {
+      "type": "string"
+    }
+  }
+}

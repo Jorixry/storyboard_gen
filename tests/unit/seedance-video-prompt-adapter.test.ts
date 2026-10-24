@@ -181,7 +181,7 @@ describe("SeedanceVideoPromptAdapter determinism and purity", () => {
       // state content, not just the id/template identity.
       stateFingerprint: shotStateFingerprint(state),
       templateId: "dialogue_ots_b_to_a",
-      templateVersion: 3,
+      templateVersion: 4,
       templateReviewStatus: "approved", // D031 written approval 2026-10-11
     });
   });

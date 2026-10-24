@@ -1,237 +1,292 @@
 "use client";
 
 /**
- * Director studio home (Prompt 4 / Phase 1 Day 4; movement preview and raw
- * export from Prompt 5 / Phase 1 Day 5).
- *
- * Template gallery -> canonical ShotState -> simple semantic controls +
- * optional constrained 3D refinement -> live director/camera preview, with
- * browser-local session persistence. The movement preview feeds an ephemeral
- * interpolated camera pose into the stage (temporary UI state only), and the
- * raw export freezes one validated ShotState snapshot into a five-file ZIP.
- *
- * Development boundary: the gallery lists ONLY templates loaded through the
- * explicit development opt-in (engineering_ready). The production loader
- * still returns zero templates for the current content; no template is
- * director-approved and nothing here changes that.
+ * Creator home (P11C, D039/D040): storyboards stored in this browser,
+ * "新建分镜板" with the three required fields (opens the empty room
+ * directly), open a portable `.sbproj`, and a one-time offer to import the
+ * old single-shot session. The legacy advanced studio lives at /dev/studio.
  */
-import { useEffect, useMemo, useState } from "react";
-import { useStore } from "zustand/react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
-import { loadDevelopmentTemplates, loadProductionTemplates } from "@/content/loader";
-import { COMPILED_SHOT_TEMPLATES } from "@/content/compiled-content";
-import { verticalFovDeg } from "@/domain/camera-math";
-import { interpolateCameraPose } from "@/domain/movement";
-import { TransformRefinement } from "@/features/director-stage/TransformRefinement";
-import { EnhancedFrame } from "@/features/enhanced-frame/EnhancedFrame";
-import { FullExport } from "@/features/export-package/FullExport";
-import { RawExport } from "@/features/export-package/RawExport";
-import { DirectorStage, type DirectorStageView } from "@/features/rendering/DirectorStage";
+import { COMPILED_CONTENT_TEMPLATES } from "@/content/compiled-content";
+import { importLegacySession } from "@/domain/legacy-import";
+import { SESSION_STORAGE_KEY } from "@/domain/session-codec";
+import { createStoryboardProject, type StoryboardProject } from "@/domain/storyboard-project";
+import { openSbproj, SBPROJ_EXTENSION } from "@/features/storyboard-file/sbproj";
 import {
-  MovementPreview,
-  type MovementPreviewUiState,
-} from "@/features/movement-preview/MovementPreview";
-import { SimpleControls } from "@/features/simple-controls/SimpleControls";
-import { TemplateGallery } from "@/features/shot-library/TemplateGallery";
-import { appShotStore } from "@/state/app-shot-store";
-import {
-  attachSessionPersistence,
-  safeLocalStorage,
-  type PersistenceStatus,
-} from "@/state/session-persistence";
+  deleteStoryboardProject,
+  listStoryboardProjectsReport,
+  openStoryboardDatabase,
+  saveStoryboardProject,
+} from "@/state/storyboard-persistence";
+import { newId, storyboardStore } from "@/state/storyboard-store";
 
-const DEVELOPMENT_INCLUDE_STATUSES = ["engineering_ready", "approved"] as const;
-
-/** Non-canonical footer copy keyed by the real persistence outcome. */
-const PERSISTENCE_STATUS_COPY: Record<PersistenceStatus, string> = {
-  pending: "正在确认本地保存状态…",
-  saved: "已保存到此浏览器（localStorage）",
-  unavailable: "本地保存不可用；编辑仅保留在当前页面",
-  write_failed: "本地保存失败；编辑仍保留在当前页面",
-};
-
-function formatVec3(values: readonly number[]): string {
-  return `[${values.map((value) => value.toFixed(2)).join(", ")}]`;
+function readLegacySession(): string | null {
+  try {
+    return window.localStorage.getItem(SESSION_STORAGE_KEY);
+  } catch {
+    return null;
+  }
 }
 
 export default function Home() {
-  // The gallery's explicit development opt-in, identical to the test loaders.
-  const galleryTemplates = useMemo(
-    () =>
-      loadDevelopmentTemplates(COMPILED_SHOT_TEMPLATES, {
-        includeStatuses: DEVELOPMENT_INCLUDE_STATUSES,
-      }),
-    [],
-  );
-  // Production boundary evidence shown in the header: the approved count.
-  const productionTemplateCount = useMemo(
-    () => loadProductionTemplates(COMPILED_SHOT_TEMPLATES).length,
-    [],
-  );
+  const router = useRouter();
+  const [projects, setProjects] = useState<StoryboardProject[] | null>(null);
+  const [corrupt, setCorrupt] = useState(0);
+  const [status, setStatus] = useState("");
+  const [form, setForm] = useState({ name: "", aspectRatio: "16:9" as "16:9" | "9:16", scene: "" });
+  const [legacyAvailable, setLegacyAvailable] = useState(false);
 
-  const shotState = useStore(appShotStore, (state) => state.shotState);
-  const hydrated = useStore(appShotStore, (state) => state.hydrated);
-  const [view, setView] = useState<DirectorStageView>("director");
-  const [warning, setWarning] = useState("");
-  // UI/infrastructure state only — never camera, character, scene or any
-  // ShotState truth, so React local state is the right home for it.
-  const [persistenceStatus, setPersistenceStatus] = useState<PersistenceStatus>("pending");
-  // Movement preview progress is equally ephemeral UI state: the interpolated
-  // pose below is derived from ShotState.movement on every render and passed
-  // to the stage as a rendering override — never back into the store.
-  const [movementPreview, setMovementPreview] = useState<MovementPreviewUiState>({
-    enabled: false,
-    progress: 0,
-  });
-  const previewPose = useMemo(
-    () =>
-      shotState !== null && movementPreview.enabled
-        ? interpolateCameraPose(shotState.movement, movementPreview.progress)
-        : undefined,
-    [shotState, movementPreview],
-  );
+  async function refresh() {
+    try {
+      const report = await listStoryboardProjectsReport(await openStoryboardDatabase());
+      setProjects(report.projects.sort((a, b) => a.name.localeCompare(b.name, "zh")));
+      setCorrupt(report.corruptIds.length);
+    } catch (caught) {
+      setProjects([]);
+      setStatus(`无法读取本地分镜板：${caught instanceof Error ? caught.message : String(caught)}`);
+    }
+  }
 
-  // Session persistence: hydrate once on mount (never during SSR), then save
-  // every new canonical ShotState. `hydrated` still only means "the restore
-  // attempt has finished"; every footer status — including `unavailable` for
-  // an unusable storage — arrives through the adapter's real-outcome callback.
-  useEffect(
-    () =>
-      attachSessionPersistence(appShotStore, {
-        storage: safeLocalStorage(),
-        templates: COMPILED_SHOT_TEMPLATES,
-        onStatusChange: setPersistenceStatus,
-      }),
-    [],
-  );
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      const legacy = readLegacySession();
+      try {
+        const report = await listStoryboardProjectsReport(await openStoryboardDatabase());
+        if (cancelled) return;
+        setProjects(report.projects.sort((a, b) => a.name.localeCompare(b.name, "zh")));
+        setCorrupt(report.corruptIds.length);
+      } catch (caught) {
+        if (cancelled) return;
+        setProjects([]);
+        setStatus(
+          `无法读取本地分镜板：${caught instanceof Error ? caught.message : String(caught)}`,
+        );
+      }
+      if (!cancelled) setLegacyAvailable(legacy !== null && legacy.length > 0);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
-  const fovDeg =
-    shotState === null
-      ? null
-      : verticalFovDeg(shotState.camera.focalLengthMm, shotState.aspectRatio);
+  async function persistAndOpen(
+    project: StoryboardProject,
+    assets = new Map<string, Uint8Array>(),
+  ) {
+    await saveStoryboardProject(await openStoryboardDatabase(), project, assets);
+    storyboardStore.getState().openProject(project, assets);
+  }
+
+  async function create() {
+    const name = form.name.trim();
+    const scene = form.scene.trim();
+    if (!name || !scene) {
+      setStatus("名称和场景描述都必须填写");
+      return;
+    }
+    try {
+      const project = createStoryboardProject({
+        id: newId("board"),
+        firstShotId: newId("shot"),
+        name,
+        aspectRatio: form.aspectRatio,
+        sceneDescription: scene,
+      });
+      await persistAndOpen(project);
+      // D039: creating a storyboard opens the empty room directly.
+      router.push(
+        `/edit?project=${encodeURIComponent(project.id)}&mode=edit&shot=${encodeURIComponent(project.shots[0].state.id)}`,
+      );
+    } catch (caught) {
+      setStatus(`新建失败：${caught instanceof Error ? caught.message : String(caught)}`);
+    }
+  }
+
+  async function openFile(file: File) {
+    setStatus("正在校验工程文件…");
+    try {
+      const opened = await openSbproj(new Uint8Array(await file.arrayBuffer()));
+      const exists = projects?.some((project) => project.id === opened.project.id);
+      if (
+        exists &&
+        !window.confirm(`本地已有同一分镜板「${opened.project.name}」。用文件内容覆盖本地版本？`)
+      ) {
+        setStatus("已取消，本地分镜板未改动");
+        return;
+      }
+      await persistAndOpen(opened.project, opened.assets);
+      router.push(`/board?project=${encodeURIComponent(opened.project.id)}`);
+    } catch (caught) {
+      // Nothing was written: validation happens fully before any save.
+      setStatus(`无法打开：${caught instanceof Error ? caught.message : String(caught)}`);
+    }
+  }
+
+  async function importLegacy() {
+    const result = importLegacySession(readLegacySession(), COMPILED_CONTENT_TEMPLATES, {
+      projectId: newId("board"),
+      roleIds: [newId("role"), newId("role")],
+    });
+    if (!result.ok) {
+      setStatus(result.reason);
+      return;
+    }
+    try {
+      await persistAndOpen(result.project);
+      setLegacyAvailable(false);
+      router.push(`/board?project=${encodeURIComponent(result.project.id)}`);
+    } catch (caught) {
+      setStatus(
+        `导入失败（原数据未改动）：${caught instanceof Error ? caught.message : String(caught)}`,
+      );
+    }
+  }
 
   return (
-    <main className="studio-page" data-testid="studio-root">
-      <header className="studio-header">
-        <h1>Storyboard Director MVP — 导演工作台</h1>
-        <div className="studio-badges">
-          <span className="badge-development-fixture">DEVELOPMENT WORKSPACE</span>
-          <span className="badge-review-status">
-            review status per template（approved / engineering_ready）
-          </span>
-          <span className="badge-production-count" data-testid="production-template-count">
-            production gallery: {productionTemplateCount}
-          </span>
-        </div>
+    <main className="home" data-testid="home">
+      <header className="home-header">
+        <h1>分镜导演 · Storyboard Director</h1>
+        <p>
+          为外部视频模型准备白模构图与 Seedance prompt。数据只保存在此浏览器，可另存为 .sbproj
+          带走。
+        </p>
       </header>
 
-      <TemplateGallery
-        templates={galleryTemplates}
-        selectedTemplateId={shotState?.template.id ?? null}
-        onSelect={(templateId) => {
-          try {
-            appShotStore.getState().selectTemplate(templateId);
-            setWarning("");
-          } catch (error) {
-            setWarning(error instanceof Error ? error.message : String(error));
-          }
-        }}
-      />
-
-      {shotState === null ? (
-        <div className="studio-empty-wrap">
-          <p className="studio-empty" data-testid="studio-empty">
-            {hydrated
-              ? "尚未选择模板。选择一个开发模板以创建 ShotState 并开始调整。"
-              : "正在恢复本地会话…"}
-          </p>
-          {hydrated && (
-            <div className="onboarding-steps" data-testid="onboarding-steps">
-              使用流程（桌面 Chrome，无需账号）：
-              <ol>
-                <li>在上方画廊选择一个对话镜头模板（当前为开发用工程模板）；</li>
-                <li>用"简单调整"做近视/远摄、主体强调、焦距感受与画幅等语义化修改；</li>
-                <li>按需展开"高级 3D 调整"微调相机/人物（受工程安全范围约束），并预览起止运镜；</li>
-                <li>
-                  导出 raw ZIP 或完整输入包（含双 prompt 与可选增强首帧），到外部视频平台使用。
-                </li>
-              </ol>
-            </div>
-          )}
-        </div>
-      ) : (
-        <section className="studio-workspace" data-testid="studio-workspace">
-          <div className="studio-stage-pane">
-            <div className="director-stage-toolbar">
-              <div className="director-stage-toggle-group" role="group" aria-label="Stage view">
-                <button
-                  type="button"
-                  className="director-stage-toggle"
-                  data-testid="view-toggle-director"
-                  aria-pressed={view === "director"}
-                  onClick={() => setView("director")}
-                >
-                  Director view
-                </button>
-                <button
-                  type="button"
-                  className="director-stage-toggle"
-                  data-testid="view-toggle-camera"
-                  aria-pressed={view === "camera"}
-                  onClick={() => setView("camera")}
-                >
-                  Camera view
-                </button>
-              </div>
-              <p className="director-stage-view-help">
-                {view === "director"
-                  ? "Director view — 检查机位、假人与视锥（frustum）。"
-                  : "Camera view — 由 canonical ShotState 相机渲染。"}
-              </p>
-            </div>
-            <div className="studio-stage-frame-wrap">
-              <DirectorStage shotState={shotState} view={view} cameraPoseOverride={previewPose} />
-            </div>
-            <footer className="studio-stage-footer">
-              {/* Masked in visual baselines: the ShotState ID is unique per load. */}
-              <span data-testid="footer-shot-state">shot-state: {shotState.id}</span>
-              <span data-testid="footer-template">
-                {shotState.template.id} v{shotState.template.version} ·{" "}
-                {shotState.template.reviewStatus}
-              </span>
-              <span data-testid="footer-camera">
-                camera {formatVec3(shotState.camera.position)} →{" "}
-                {formatVec3(shotState.camera.target)} · {shotState.camera.focalLengthMm}mm (vFOV{" "}
-                {fovDeg?.toFixed(2)}°) · {shotState.aspectRatio}
-              </span>
-              <span data-testid="footer-characters">
-                A {formatVec3(shotState.characters[0].position)} /{" "}
-                {shotState.characters[0].rotationYDeg}° · B{" "}
-                {formatVec3(shotState.characters[1].position)} /{" "}
-                {shotState.characters[1].rotationYDeg}°
-              </span>
-              <span data-testid="footer-persisted">
-                {PERSISTENCE_STATUS_COPY[persistenceStatus]}
-              </span>
-            </footer>
-          </div>
-          <aside className="studio-controls-pane">
-            <SimpleControls onWarning={setWarning} />
-            <MovementPreview
-              shotState={shotState}
-              preview={movementPreview}
-              onPreviewChange={setMovementPreview}
+      <section className="home-card">
+        <h2>新建分镜板</h2>
+        <form
+          className="home-form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void create();
+          }}
+        >
+          <label>
+            名称
+            <input
+              aria-label="分镜板名称"
+              required
+              value={form.name}
+              onChange={(event) => setForm({ ...form, name: event.target.value })}
             />
-            <TransformRefinement onWarning={setWarning} />
-            <RawExport />
-            <FullExport />
-            <EnhancedFrame />
-            <p className="command-warning" data-testid="command-warning" hidden={warning === ""}>
-              {warning}
-            </p>
-          </aside>
+          </label>
+          <label>
+            画幅
+            <select
+              aria-label="画幅"
+              value={form.aspectRatio}
+              onChange={(event) =>
+                setForm({ ...form, aspectRatio: event.target.value as "16:9" | "9:16" })
+              }
+            >
+              <option value="16:9">16:9 横屏</option>
+              <option value="9:16">9:16 竖屏</option>
+            </select>
+          </label>
+          <label className="home-wide">
+            场景描述
+            <textarea
+              aria-label="场景描述"
+              required
+              rows={2}
+              value={form.scene}
+              onChange={(event) => setForm({ ...form, scene: event.target.value })}
+            />
+          </label>
+          <button type="submit" className="primary" data-testid="create-board">
+            新建并进入空房间
+          </button>
+        </form>
+      </section>
+
+      <section className="home-card">
+        <h2>我的分镜板</h2>
+        {projects === null ? (
+          <p>正在读取…</p>
+        ) : projects.length === 0 ? (
+          <p className="editor-note">此浏览器中还没有分镜板。</p>
+        ) : (
+          <ul className="home-list" data-testid="project-list">
+            {projects.map((project) => (
+              <li key={project.id}>
+                <button
+                  type="button"
+                  className="home-open"
+                  onClick={() => router.push(`/board?project=${encodeURIComponent(project.id)}`)}
+                >
+                  <strong>{project.name}</strong>
+                  <span>
+                    {project.aspectRatio} · {project.shots.length} 个镜头 · {project.roster.length}{" "}
+                    个角色
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  aria-label={`删除分镜板 ${project.name}`}
+                  onClick={() => {
+                    if (
+                      !window.confirm(
+                        `删除分镜板「${project.name}」？无法撤销（如需保留请先另存为 .sbproj）。`,
+                      )
+                    )
+                      return;
+                    void openStoryboardDatabase()
+                      .then((db) => deleteStoryboardProject(db, project.id))
+                      .then(refresh)
+                      .catch((caught: unknown) =>
+                        setStatus(
+                          `删除失败：${caught instanceof Error ? caught.message : String(caught)}`,
+                        ),
+                      );
+                  }}
+                >
+                  删除
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {corrupt > 0 && (
+          <p className="editor-error" data-testid="corrupt-note">
+            有 {corrupt} 个本地记录已损坏，未显示（数据未删除）。
+          </p>
+        )}
+        <label className="home-file">
+          打开工程文件（{SBPROJ_EXTENSION}）
+          <input
+            type="file"
+            data-testid="open-sbproj"
+            accept={`${SBPROJ_EXTENSION},application/zip`}
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              event.target.value = "";
+              if (file) void openFile(file);
+            }}
+          />
+        </label>
+      </section>
+
+      {legacyAvailable && (
+        <section className="home-card" data-testid="legacy-import">
+          <h2>旧版单镜头</h2>
+          <p>此浏览器里有旧版工作台保存的镜头，可以导入为一个新的分镜板（旧数据保留不动）。</p>
+          <button type="button" onClick={() => void importLegacy()}>
+            导入旧版镜头
+          </button>
         </section>
       )}
+
+      {status && (
+        <p role="status" className="home-status" data-testid="home-status">
+          {status}
+        </p>
+      )}
+      <footer className="home-footer">
+        <a href="/dev/studio">旧版高级模式（Raw / 完整导出包）</a>
+      </footer>
     </main>
   );
 }

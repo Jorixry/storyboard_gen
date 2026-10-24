@@ -91,13 +91,13 @@ describe("createShotStateFromTemplate", () => {
     expect(state.semantics).toEqual(template.promptSemantics);
   });
 
-  it("applies the initiator-confirmed 75mm OTS focal (D025) to both OTS templates at v3", async () => {
+  it("applies the initiator-confirmed 75mm OTS focal (D025) to both OTS templates at v4 (format-migrated v3 geometry)", async () => {
     const templates = await loadRealTemplates();
     for (const id of ["dialogue_ots_a_to_b", "dialogue_ots_b_to_a"]) {
       const template = templates.find((candidate) => candidate.id === id);
       const state = createShotStateFromTemplate(template!);
-      expect(template?.version).toBe(3);
-      expect(state.template.version).toBe(3);
+      expect(template?.version).toBe(4);
+      expect(state.template.version).toBe(4);
       expect(state.camera.focalLengthMm).toBe(75);
       expect(state.movement.start.focalLengthMm).toBe(75);
       expect(state.movement.end.focalLengthMm).toBe(75);

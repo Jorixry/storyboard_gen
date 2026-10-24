@@ -1,18 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://storyboard-director.local/schema/shot-template.schema.json",
-  "title": "Storyboard Director Shot Template",
+  "title": "Storyboard Director Shot Template (format 2: blocking slots)",
   "type": "object",
   "additionalProperties": false,
   "required": [
+    "formatVersion",
     "id",
     "version",
     "reviewStatus",
     "display",
     "scene",
-    "characters",
+    "slots",
     "camera",
-    "movement",
     "directorRuleIds",
     "promptSemantics",
     "acceptance"
@@ -20,32 +20,55 @@
   "$defs": {
     "vec3": {
       "type": "array",
-      "items": { "type": "number" },
+      "items": {
+        "type": "number"
+      },
       "minItems": 3,
       "maxItems": 3
     },
     "cameraPose": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["position", "target", "focalLengthMm"],
+      "required": [
+        "position",
+        "target",
+        "focalLengthMm"
+      ],
       "properties": {
-        "position": { "$ref": "#/$defs/vec3" },
-        "target": { "$ref": "#/$defs/vec3" },
-        "focalLengthMm": { "type": "number", "minimum": 12, "maximum": 200 }
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "target": {
+          "$ref": "#/$defs/vec3"
+        },
+        "focalLengthMm": {
+          "type": "number",
+          "minimum": 12,
+          "maximum": 200
+        }
       }
     },
     "semanticList": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "uniqueItems": true
     }
   },
   "properties": {
+    "formatVersion": {
+      "const": 2
+    },
     "id": {
       "type": "string",
       "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
     },
-    "version": { "type": "integer", "minimum": 1 },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
     "reviewStatus": {
       "enum": [
         "draft",
@@ -69,60 +92,131 @@
         "referenceRightsNote"
       ],
       "properties": {
-        "nameZh": { "type": "string", "minLength": 1 },
-        "plainDescriptionZh": { "type": "string", "minLength": 1 },
-        "narrativePurposeZh": { "type": "string", "minLength": 1 },
+        "nameZh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plainDescriptionZh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "narrativePurposeZh": {
+          "type": "string",
+          "minLength": 1
+        },
         "emotionalEffectsZh": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "minItems": 1
         },
-        "whenToUseZh": { "type": "string", "minLength": 1 },
-        "whenNotToUseZh": { "type": "string" },
-        "referenceImage": { "type": "string", "minLength": 1 },
-        "referenceRightsNote": { "type": "string", "minLength": 1 }
+        "whenToUseZh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "whenNotToUseZh": {
+          "type": "string"
+        },
+        "referenceImage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "referenceRightsNote": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "scene": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["presetId", "aspectRatio"],
+      "required": [
+        "presetId",
+        "aspectRatio"
+      ],
       "properties": {
-        "presetId": { "const": "dialogue_room" },
-        "aspectRatio": { "enum": ["9:16", "16:9"] }
+        "presetId": {
+          "const": "dialogue_room"
+        },
+        "aspectRatio": {
+          "enum": [
+            "9:16",
+            "16:9"
+          ]
+        }
       }
     },
-    "characters": {
+    "slots": {
       "type": "array",
-      "minItems": 2,
-      "maxItems": 2,
+      "maxItems": 3,
+      "description": "Blocking slots (D041/D042). Ordered slot_1..slot_n; templates never add cast automatically.",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "position", "rotationYDeg"],
+        "required": [
+          "id",
+          "position",
+          "rotationYDeg"
+        ],
         "properties": {
-          "id": { "enum": ["character_a", "character_b"] },
-          "position": { "$ref": "#/$defs/vec3" },
-          "rotationYDeg": { "type": "number", "minimum": -360, "maximum": 360 }
+          "id": {
+            "type": "string",
+            "pattern": "^slot_[1-9]$"
+          },
+          "position": {
+            "$ref": "#/$defs/vec3"
+          },
+          "rotationYDeg": {
+            "type": "number",
+            "minimum": -360,
+            "maximum": 360
+          },
+          "lookAtSlot": {
+            "type": "string",
+            "pattern": "^slot_[1-9]$"
+          },
+          "role": {
+            "enum": [
+              "subject",
+              "viewer"
+            ]
+          }
         }
       }
     },
     "camera": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["position", "target", "focalLengthMm", "shotSize"],
+      "required": [
+        "position",
+        "target",
+        "focalLengthMm",
+        "shotSize"
+      ],
       "properties": {
-        "position": { "$ref": "#/$defs/vec3" },
-        "target": { "$ref": "#/$defs/vec3" },
-        "focalLengthMm": { "type": "number", "minimum": 12, "maximum": 200 },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "target": {
+          "$ref": "#/$defs/vec3"
+        },
+        "focalLengthMm": {
+          "type": "number",
+          "minimum": 12,
+          "maximum": 200
+        },
         "shotSize": {
           "enum": [
             "wide",
             "full",
+            "medium_long",
             "medium_two_shot",
             "medium",
             "medium_close_up",
             "close_up",
+            "extreme_close_up",
             "insert"
           ]
         }
@@ -131,16 +225,42 @@
     "movement": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "start", "end", "durationSeconds", "easing"],
+      "required": [
+        "type",
+        "start",
+        "end",
+        "durationSeconds",
+        "easing"
+      ],
       "properties": {
         "type": {
-          "enum": ["static", "dolly_in", "dolly_out", "truck_left", "truck_right"]
+          "enum": [
+            "static",
+            "dolly_in",
+            "dolly_out",
+            "truck_left",
+            "truck_right"
+          ]
         },
-        "start": { "$ref": "#/$defs/cameraPose" },
-        "end": { "$ref": "#/$defs/cameraPose" },
-        "durationSeconds": { "type": "number", "minimum": 0.5, "maximum": 20 },
-        "easing": { "enum": ["linear", "ease_in_out"] }
-      }
+        "start": {
+          "$ref": "#/$defs/cameraPose"
+        },
+        "end": {
+          "$ref": "#/$defs/cameraPose"
+        },
+        "durationSeconds": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 20
+        },
+        "easing": {
+          "enum": [
+            "linear",
+            "ease_in_out"
+          ]
+        }
+      },
+      "description": "Optional legacy advanced-export movement (D037); the creator MVP is static."
     },
     "directorRuleIds": {
       "type": "array",
@@ -153,20 +273,64 @@
     "promptSemantics": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["subjects", "composition", "optics", "motion", "continuity"],
+      "required": [
+        "subjects",
+        "composition",
+        "optics",
+        "motion",
+        "continuity"
+      ],
       "properties": {
-        "subjects": { "$ref": "#/$defs/semanticList" },
-        "composition": { "$ref": "#/$defs/semanticList" },
-        "optics": { "$ref": "#/$defs/semanticList" },
-        "motion": { "$ref": "#/$defs/semanticList" },
-        "continuity": { "$ref": "#/$defs/semanticList" }
+        "subjects": {
+          "$ref": "#/$defs/semanticList"
+        },
+        "composition": {
+          "$ref": "#/$defs/semanticList"
+        },
+        "optics": {
+          "$ref": "#/$defs/semanticList"
+        },
+        "motion": {
+          "$ref": "#/$defs/semanticList"
+        },
+        "continuity": {
+          "$ref": "#/$defs/semanticList"
+        }
       }
     },
     "acceptance": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "minItems": 1
     },
-    "directorNotes": { "type": "string" }
+    "directorNotes": {
+      "type": "string"
+    },
+    "formatMigration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fromVersion",
+        "kind",
+        "evidence"
+      ],
+      "description": "D035 pure format migration: geometry carried unchanged from fromVersion.",
+      "properties": {
+        "fromVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "const": "format_only"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
   }
 }

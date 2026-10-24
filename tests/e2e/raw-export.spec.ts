@@ -262,7 +262,7 @@ const PORTRAIT = { width: 720, height: 1280 };
 test("movement preview scrubs eased start-to-end poses without touching the canonical camera", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await page.getByTestId("select-template-dialogue_ots_a_to_b").click();
   await page.getByTestId("view-toggle-camera").click();
   await waitForSnapshot(page, (snapshot) =>
@@ -317,7 +317,7 @@ test("template selection through raw export downloads the deterministic five-fil
 }) => {
   test.setTimeout(120_000); // full export + PNG decodes under parallel WebGL load
   const externalRequests = startExternalRequestLog(page);
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await page.getByTestId("select-template-dialogue_ots_a_to_b").click();
   await page.getByTestId("view-toggle-camera").click();
   await waitForSnapshot(page, (snapshot) =>
@@ -342,7 +342,7 @@ test("template selection through raw export downloads the deterministic five-fil
   expect(result.state.schemaVersion).toBe(1);
   expect(result.state.template).toEqual({
     id: "dialogue_ots_a_to_b",
-    version: 3,
+    version: 4, // D035 format migration of v3
     reviewStatus: "approved", // D031 written approval 2026-10-11
   });
   // The adjusted current camera — NOT the template default, NOT a preview pose.
@@ -396,7 +396,7 @@ test("P1-1 regression: a target-only edit exports the re-aimed composition, not 
   page,
 }) => {
   test.setTimeout(120_000);
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await page.getByTestId("select-template-dialogue_ots_a_to_b").click();
   // Advanced refinement: move ONLY the current camera target x 0.85 -> -0.8.
   await page.getByTestId("advanced-refinement").locator("summary").click();
@@ -454,7 +454,7 @@ async function verifyOtsExport(
   page: Page,
   testCase: (typeof OTS_EXPORT_CASES)[number],
 ): Promise<void> {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await page.getByTestId(`select-template-${testCase.id}`).click();
   const result = await exportAndRead(page, testCase.evidence);
 
@@ -493,7 +493,7 @@ test("the static template exports three identical poses without waiting for a ch
   page,
 }) => {
   test.setTimeout(120_000);
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await page.getByTestId("select-template-dialogue_medium_two_shot").click();
   const result = await exportAndRead(page, "static-medium-two-shot.zip");
 
@@ -524,7 +524,7 @@ test("the static template exports three identical poses without waiting for a ch
 
 test("a portrait export produces valid 720x1280 rasters and 9:16 metadata", async ({ page }) => {
   test.setTimeout(120_000);
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await page.getByTestId("select-template-dialogue_ots_b_to_a").click();
   await page.getByTestId("control-aspect-916").click();
   await expect(page.getByTestId("footer-camera")).toContainText("9:16");
@@ -542,7 +542,7 @@ test("a portrait export produces valid 720x1280 rasters and 9:16 metadata", asyn
 
 test("a preview parked mid-timeline never leaks into the exported package", async ({ page }) => {
   test.setTimeout(120_000);
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await page.getByTestId("select-template-dialogue_ots_a_to_b").click();
   await page.getByTestId("view-toggle-camera").click();
   await waitForSnapshot(page, (snapshot) =>
@@ -609,7 +609,7 @@ test("edits made during capture cannot pollute the frozen snapshot", async ({ pa
       }
     };
   });
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await page.getByTestId("select-template-dialogue_ots_a_to_b").click();
 
   // Hold PNG capture, then start exactly ONE export with the download listener
@@ -680,7 +680,7 @@ test("repeat exports from one session are stable except the generation timestamp
   page,
 }) => {
   test.setTimeout(150_000); // two full exports + PNG decodes
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await page.getByTestId("select-template-dialogue_medium_two_shot").click();
 
   const first = await exportAndRead(page, "repeat-1.zip");

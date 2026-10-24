@@ -10,7 +10,7 @@ import { loadRealContent } from "../helpers/content-test-utils";
 
 describe("compileContentToSource determinism", () => {
   it("produces identical output for two consecutive compilations of the same input", async () => {
-    const { templates, adapterConfigs } = await loadRealContent();
+    const { contentTemplates: templates, adapterConfigs } = await loadRealContent();
     const first = compileContentToSource(templates, adapterConfigs);
     const second = compileContentToSource(templates, adapterConfigs);
     expect(first).toBe(second);
@@ -19,7 +19,7 @@ describe("compileContentToSource determinism", () => {
   });
 
   it("sorts both exports by id, independent of filesystem enumeration order", async () => {
-    const { templates, adapterConfigs } = await loadRealContent();
+    const { contentTemplates: templates, adapterConfigs } = await loadRealContent();
     const sortedInput = compileContentToSource(templates, adapterConfigs);
     const shuffledInput = compileContentToSource(
       [...templates].reverse(),
@@ -34,7 +34,7 @@ describe("compileContentToSource determinism", () => {
   });
 
   it("embeds no timestamps, random values or machine absolute paths", async () => {
-    const { templates, adapterConfigs } = await loadRealContent();
+    const { contentTemplates: templates, adapterConfigs } = await loadRealContent();
     const source = compileContentToSource(templates, adapterConfigs);
     expect(source).not.toContain(path.resolve(process.cwd()));
     expect(source).not.toMatch(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/);
@@ -43,7 +43,7 @@ describe("compileContentToSource determinism", () => {
   });
 
   it("writes byte-identical files on consecutive compilations to a safe temp directory", async () => {
-    const { templates, adapterConfigs } = await loadRealContent();
+    const { contentTemplates: templates, adapterConfigs } = await loadRealContent();
     const dir = await mkdtemp(path.join(tmpdir(), "storyboard-compile-"));
     try {
       const firstPath = path.join(dir, "first.ts");
@@ -59,7 +59,7 @@ describe("compileContentToSource determinism", () => {
   });
 
   it("contains the typed exports for all validated templates and adapter configs", async () => {
-    const { templates, adapterConfigs } = await loadRealContent();
+    const { contentTemplates: templates, adapterConfigs } = await loadRealContent();
     const source = compileContentToSource(templates, adapterConfigs);
     expect(source).toContain("export const COMPILED_SHOT_TEMPLATES: readonly ShotTemplate[]");
     expect(source).toContain(
@@ -78,11 +78,13 @@ describe("compileContentToSource determinism", () => {
   });
 
   it("keeps template and adapter-config records unchanged by compilation", async () => {
-    const { templates, adapterConfigs } = await loadRealContent();
+    const { contentTemplates: templates, adapterConfigs } = await loadRealContent();
     const source = compileContentToSource(templates, adapterConfigs);
 
-    const templatesStart = source.indexOf("COMPILED_SHOT_TEMPLATES: readonly ShotTemplate[] = ");
-    const templatesEnd = source.indexOf(";\n\nexport const COMPILED_ADAPTER_CONFIGS");
+    const templatesStart = source.indexOf(
+      "COMPILED_CONTENT_TEMPLATES: readonly ContentTemplate[] = ",
+    );
+    const templatesEnd = source.indexOf(";\n\n/** Derived legacy views");
     const reparsedTemplates = JSON.parse(
       source.slice(
         source.indexOf("= [", templatesStart) + 2,

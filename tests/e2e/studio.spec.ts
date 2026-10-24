@@ -103,7 +103,7 @@ const positionEquals = (
  */
 
 test("gallery shows the three clearly labeled development templates", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await expect(page.getByTestId("studio-root")).toBeVisible();
   await expect(page.getByTestId("gallery-development-note")).toContainText("DEVELOPMENT GALLERY");
   await expect(page.getByTestId("gallery-development-note")).toContainText("not director approved");
@@ -115,9 +115,9 @@ test("gallery shows the three clearly labeled development templates", async ({ p
     const card = cards.nth(index);
     await expect(card).toHaveAttribute("data-template-id", expectedIds[index]);
     await expect(card.getByText("DEVELOPMENT", { exact: true })).toBeVisible();
-    // Medium bumped to v2 by the D030 chest-up reframe; OTS templates are v3
-    // since the D029 camera reposition.
-    const expectedVersions = [2, 3, 3];
+    // D035 format migration (2026-10-25): medium v2 -> v3, OTS v3 -> v4
+    // (geometry unchanged; D030 / D029 values).
+    const expectedVersions = [3, 4, 4];
     // D031: the OTS pair carries the 2026-10-11 written approval; the medium
     // template stays engineering_ready.
     const expectedStatuses = [
@@ -137,7 +137,7 @@ test("gallery shows the three clearly labeled development templates", async ({ p
 
 test("gallery reference images load locally with zero external requests", async ({ page }) => {
   const externalRequests = startExternalRequestLog(page);
-  await page.goto("/");
+  await page.goto("/dev/studio");
   const images = page.locator(".template-card-image-wrap img");
   await expect(images).toHaveCount(3);
   // All three local reference images decode successfully (no broken icons).
@@ -156,11 +156,11 @@ test("gallery reference images load locally with zero external requests", async 
 test("selecting a different template updates ShotState metadata and the camera preview", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await selectTemplate(page, "dialogue_medium_two_shot");
   await waitForReadyView(page, "director");
   await expect(page.getByTestId("footer-template")).toContainText(
-    "dialogue_medium_two_shot v2 · engineering_ready",
+    "dialogue_medium_two_shot v3 · engineering_ready",
   );
   await expect(page.getByTestId("footer-camera")).toContainText("35mm");
 
@@ -170,7 +170,7 @@ test("selecting a different template updates ShotState metadata and the camera p
 
   // Re-selecting a DIFFERENT template must drive the same stage immediately.
   await selectTemplate(page, "dialogue_ots_a_to_b");
-  await expect(page.getByTestId("footer-template")).toContainText("dialogue_ots_a_to_b v3");
+  await expect(page.getByTestId("footer-template")).toContainText("dialogue_ots_a_to_b v4");
   snapshot = await waitForSnapshot(
     page,
     (s) => s.view === "camera" && positionEquals(s.activeCamera.position, OTS_A_TO_B_CAMERA),
@@ -182,7 +182,7 @@ test("selecting a different template updates ShotState metadata and the camera p
 test("simple controls update the camera view immediately through canonical state", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await selectTemplate(page, "dialogue_medium_two_shot");
   await page.getByTestId("view-toggle-camera").click();
   const initial = await waitForSnapshot(page, (s) => s.view === "camera");
@@ -249,7 +249,7 @@ test("simple controls update the camera view immediately through canonical state
 test("aspect ratio switches between 16:9 and 9:16 with the correct film gates", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await selectTemplate(page, "dialogue_ots_a_to_b"); // 75mm (D025), 16:9
   await page.getByTestId("view-toggle-camera").click();
   const wide = await waitForSnapshot(page, (s) => s.view === "camera");
@@ -280,7 +280,7 @@ test("aspect ratio switches between 16:9 and 9:16 with the correct film gates", 
 });
 
 test("advanced refinement is collapsed by default and expands on demand", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await expect(page.getByTestId("advanced-refinement")).toBeHidden(); // no state yet
   await selectTemplate(page, "dialogue_ots_a_to_b");
   const refinement = page.getByTestId("advanced-refinement");
@@ -296,7 +296,7 @@ test("advanced refinement is collapsed by default and expands on demand", async 
 test("constrained transforms update the canonical ShotState and the 3D preview", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await selectTemplate(page, "dialogue_ots_a_to_b");
   await page.getByTestId("view-toggle-camera").click();
   await waitForSnapshot(page, (s) => s.view === "camera");
@@ -381,7 +381,7 @@ test("constrained transforms update the canonical ShotState and the 3D preview",
 test("an out-of-range draft is invalidated by reset, template switch and same-field updates, but not by unrelated edits (R2)", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await selectTemplate(page, "dialogue_medium_two_shot");
   await page.getByTestId("advanced-refinement").locator("summary").click();
   const focal = page.getByTestId("input-camera-focal-length");
@@ -428,7 +428,7 @@ test("an out-of-range draft is invalidated by reset, template switch and same-fi
 test("reset restores the template values while keeping the session ShotState ID", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await selectTemplate(page, "dialogue_ots_a_to_b");
   await page.getByTestId("view-toggle-camera").click();
   await waitForSnapshot(page, (s) => s.view === "camera");
@@ -453,7 +453,7 @@ test("reset restores the template values while keeping the session ShotState ID"
 });
 
 test("a page refresh restores the same session and ShotState ID", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await selectTemplate(page, "dialogue_ots_a_to_b");
   await page.getByTestId("control-focal-portrait").click();
   await page.getByTestId("control-aspect-916").click();
@@ -468,7 +468,7 @@ test("a page refresh restores the same session and ShotState ID", async ({ page 
   await page.reload();
   await expect(page.getByTestId("studio-workspace")).toBeVisible();
   await expect(page.getByTestId("footer-shot-state")).toHaveText(idBefore ?? "");
-  await expect(page.getByTestId("footer-template")).toContainText("dialogue_ots_a_to_b v3");
+  await expect(page.getByTestId("footer-template")).toContainText("dialogue_ots_a_to_b v4");
   // Edited values survive the round trip, not just the template defaults.
   await expect(page.getByTestId("footer-camera")).toContainText("50mm");
   await expect(page.getByTestId("footer-camera")).toContainText("9:16");
@@ -478,7 +478,7 @@ test("a page refresh restores the same session and ShotState ID", async ({ page 
 });
 
 test("selecting a template reports the local session as saved", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await selectTemplate(page, "dialogue_ots_a_to_b");
   await waitForReadyView(page, "director");
   await expect(page.getByTestId("footer-persisted")).toHaveText("已保存到此浏览器（localStorage）");
@@ -497,7 +497,7 @@ test("a disabled localStorage keeps the studio usable and reports unavailability
       },
     });
   });
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await expect(page.getByTestId("studio-root")).toBeVisible();
   await selectTemplate(page, "dialogue_ots_a_to_b");
   await waitForReadyView(page, "director");
@@ -523,7 +523,7 @@ test("a failing session write keeps editing alive and reports write_failed", asy
       originalSetItem(name, value);
     };
   }, SESSION_KEY);
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await selectTemplate(page, "dialogue_ots_a_to_b");
   await waitForReadyView(page, "director");
   await expect(page.getByTestId("footer-persisted")).toHaveText(
@@ -544,7 +544,7 @@ test("no hydration warnings across load, edit and reload", async ({ page }) => {
     }
   });
   page.on("pageerror", (error) => problems.push(String(error)));
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await selectTemplate(page, "dialogue_ots_a_to_b");
   await waitForReadyView(page, "director");
   await expect(page.getByTestId("footer-persisted")).toContainText("已保存到此浏览器");
@@ -558,7 +558,7 @@ test("malformed persisted sessions fall back safely without crashing", async ({ 
   await page.addInitScript((key) => {
     window.localStorage.setItem(key, "{ this is not valid session json");
   }, SESSION_KEY);
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await expect(page.getByTestId("studio-root")).toBeVisible();
   await expect(page.getByTestId("studio-empty")).toContainText("尚未选择模板");
   // The unusable data is cleaned up instead of being re-parsed forever.
@@ -581,7 +581,7 @@ test("version-mismatched persisted sessions fall back safely", async ({ page }) 
       }),
     );
   }, SESSION_KEY);
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await expect(page.getByTestId("studio-root")).toBeVisible();
   await expect(page.getByTestId("studio-empty")).toContainText("尚未选择模板");
 });
@@ -589,7 +589,7 @@ test("version-mismatched persisted sessions fall back safely", async ({ page }) 
 test("director and camera views keep their Prompt 3 semantics inside the studio", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await selectTemplate(page, "dialogue_ots_a_to_b");
 
   const director = await waitForSnapshot(page, (s) => s.view === "director");
@@ -609,7 +609,7 @@ test("director and camera views keep their Prompt 3 semantics inside the studio"
 
 test("the studio workflow makes no external network requests", async ({ page }) => {
   const externalRequests = startExternalRequestLog(page);
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await selectTemplate(page, "dialogue_medium_two_shot");
   await waitForReadyView(page, "director");
   await page.getByTestId("control-closer").click();
@@ -627,7 +627,7 @@ test("the studio workflow makes no external network requests", async ({ page }) 
 });
 
 test("matches the committed studio visual baselines", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await expect(page.getByTestId("template-gallery")).toBeVisible();
   const galleryImages = page.locator(".template-card-image-wrap img");
   await expect

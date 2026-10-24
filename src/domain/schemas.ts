@@ -34,10 +34,14 @@ export const focalLengthSchema = finiteNumber.min(FOCAL_LENGTH_MIN_MM).max(FOCAL
 export const shotSizeSchema = z.enum([
   "wide",
   "full",
+  /** 中全景 (knowledge graph L1.3; P9D enum completion). */
+  "medium_long",
   "medium_two_shot",
   "medium",
   "medium_close_up",
   "close_up",
+  /** 大特写 (knowledge graph L1; P9D). */
+  "extreme_close_up",
   "insert",
 ]);
 export type ShotSize = z.infer<typeof shotSizeSchema>;

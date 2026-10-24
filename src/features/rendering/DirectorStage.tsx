@@ -41,6 +41,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
 import type { ShotState } from "@/domain/shot-state";
+import type { StoryboardShotState } from "@/domain/storyboard-shot";
 import { applyShotCameraToPerspectiveCamera } from "./three-camera";
 import {
   aspectRatioToNumber,
@@ -162,10 +163,15 @@ function Room({ projection }: { projection: StageProjection }) {
 
 function Mannequin({ placement }: { placement: CharacterPlacement }) {
   const spec = MANNEQUIN;
-  const color = spec.colorByCharacterId[placement.id];
+  const color =
+    placement.color ??
+    (placement.id === "character_a"
+      ? spec.colorByCharacterId.character_a
+      : spec.colorByCharacterId.character_b);
   return (
     <group
       name={`mannequin-${placement.id}`}
+      scale={placement.scale ?? 1}
       position={placement.position}
       rotation-y={(placement.rotationYDeg * Math.PI) / 180}
     >
@@ -201,6 +207,45 @@ function Mannequin({ placement }: { placement: CharacterPlacement }) {
         <meshStandardMaterial color="#2c2c2c" />
       </mesh>
     </group>
+  );
+}
+
+/**
+ * Optional name label above a mannequin's head (P10C). Drawn into the WebGL
+ * scene as a sprite so a labeled export captures it; off by default so the
+ * white-model image carries no text unless the creator opts in.
+ */
+function NameLabel({ placement }: { placement: CharacterPlacement }) {
+  const text = placement.displayName ?? placement.id;
+  const texture = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 256;
+    canvas.height = 64;
+    const context = canvas.getContext("2d");
+    if (context) {
+      context.fillStyle = "rgba(20, 22, 26, 0.78)";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = "#ffffff";
+      context.font = "bold 34px sans-serif";
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.fillText(text, canvas.width / 2, canvas.height / 2, canvas.width - 16);
+    }
+    const result = new THREE.CanvasTexture(canvas);
+    result.colorSpace = THREE.SRGBColorSpace;
+    return result;
+  }, [text]);
+  useEffect(() => () => texture.dispose(), [texture]);
+  const scale = placement.scale ?? 1;
+  const top = (MANNEQUIN.head.centerY + MANNEQUIN.head.radius) * scale + 0.16;
+  return (
+    <sprite
+      name={`label-${placement.id}`}
+      position={[placement.position[0], top, placement.position[2]]}
+      scale={[0.48, 0.12, 1]}
+    >
+      <spriteMaterial map={texture} depthTest={false} transparent />
+    </sprite>
   );
 }
 
@@ -243,7 +288,7 @@ function StageReporter({
     const helper = scene.getObjectByName(SHOT_CAMERA_HELPER_NAME);
     const mannequins: string[] = [];
     scene.traverse((object) => {
-      if (object.name.startsWith("mannequin-character_")) {
+      if (object.name.startsWith("mannequin-")) {
         mannequins.push(object.name.replace("mannequin-", ""));
       }
     });
@@ -288,12 +333,14 @@ function FrustumHelper({ shotCamera }: { shotCamera: THREE.PerspectiveCamera }) 
 function StageContent({
   projection,
   view,
+  showLabels,
   shotCamera,
   effectiveShotCamera,
   onSnapshot,
 }: {
   projection: StageProjection;
   view: DirectorStageView;
+  showLabels: boolean;
   shotCamera: THREE.PerspectiveCamera;
   effectiveShotCamera: ShotCameraDescriptor;
   onSnapshot: (snapshot: StageSnapshot) => void;
@@ -305,9 +352,15 @@ function StageContent({
       <ambientLight intensity={1.05} />
       <directionalLight position={[2, 3, 3]} intensity={1.15} />
       <Room projection={projection} />
-      {projection.characters.map((placement) => (
-        <Mannequin key={placement.id} placement={placement} />
-      ))}
+      {projection.characters
+        .filter((placement) => view !== "camera" || !placement.hiddenInCamera)
+        .map((placement) => (
+          <Mannequin key={placement.id} placement={placement} />
+        ))}
+      {showLabels &&
+        projection.characters
+          .filter((placement) => view !== "camera" || !placement.hiddenInCamera)
+          .map((placement) => <NameLabel key={placement.id} placement={placement} />)}
       {view === "director" && (
         <>
           <primitive object={shotCamera}>
@@ -337,10 +390,13 @@ export function DirectorStage({
   shotState,
   view,
   cameraPoseOverride,
+  showLabels = false,
   onSnapshot,
 }: {
-  shotState: ShotState;
+  shotState: ShotState | StoryboardShotState;
   view: DirectorStageView;
+  /** Name labels above each visible mannequin (P10C); exports default to none. */
+  showLabels?: boolean;
   /**
    * Ephemeral derived pose (movement interpolation / export capture). Renders
    * in place of the canonical current camera; never written back anywhere.
@@ -428,6 +484,7 @@ export function DirectorStage({
             <StageContent
               projection={projection}
               view={view}
+              showLabels={showLabels}
               shotCamera={shotCamera}
               effectiveShotCamera={effectiveShotCamera}
               onSnapshot={reportSnapshot}

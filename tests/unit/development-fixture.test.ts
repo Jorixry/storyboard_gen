@@ -23,7 +23,7 @@ describe("resolveDevelopmentFixture — explicit opt-in", () => {
     expect(fixture.template.reviewStatus).toBe("approved"); // D031
     expect(fixture.shotState.template).toEqual({
       id: "dialogue_ots_a_to_b",
-      version: 3, // OTS v3 (D029 camera reposition; v2 was D025 75mm)
+      version: 4, // OTS v4 = D035 format migration of v3 (D029 camera reposition)
       reviewStatus: "approved", // D031 written approval 2026-10-11
     });
     expect(fixture.isDirectorApproved).toBe(true);

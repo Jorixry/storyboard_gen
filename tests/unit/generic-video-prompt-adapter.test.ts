@@ -165,7 +165,7 @@ describe("GenericVideoPromptAdapter metadata and determinism", () => {
       // state content, not just the id/template identity.
       stateFingerprint: shotStateFingerprint(state),
       templateId: "dialogue_ots_b_to_a",
-      templateVersion: 3, // OTS bumped to v3 by the D029 camera reposition
+      templateVersion: 4, // OTS v4: D035 format migration of the D029 v3 geometry
       templateReviewStatus: "approved", // D031 written approval 2026-10-11
     });
   });

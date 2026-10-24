@@ -48,6 +48,8 @@ import {
 } from "@/domain/video-adapter-config";
 
 import type { CompiledPrompt, VideoPromptAdapter } from "./types";
+import { compileStoryboardAdapter } from "./storyboard";
+import type { StoryboardShotState } from "@/domain/storyboard-shot";
 
 export const GENERIC_VIDEO_ADAPTER_ID = "generic_video";
 export const GENERIC_VIDEO_ADAPTER_VERSION = "1.0.0";
@@ -175,6 +177,10 @@ export class GenericVideoPromptAdapter implements VideoPromptAdapter {
 
   get configVersion(): number {
     return this.config.version;
+  }
+
+  async compileStoryboard(input: StoryboardShotState) {
+    return compileStoryboardAdapter(input, this.config, this.id);
   }
 
   async compile(input: NormalizedShotSpec): Promise<CompiledPrompt> {

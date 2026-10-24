@@ -65,7 +65,7 @@ test("director stage labels the approved development fixture (D031)", async ({ p
   await expect(
     page.getByText("approved · director approved (2026-10-11 written approval)"),
   ).toBeVisible();
-  await expect(page.getByText("dialogue_ots_a_to_b v3")).toBeVisible();
+  await expect(page.getByText("dialogue_ots_a_to_b v4")).toBeVisible();
   await expect(page.getByText(/75mm \(vFOV 15\.38°\) · 16:9/)).toBeVisible();
 });
 

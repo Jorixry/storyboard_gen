@@ -1,0 +1,52 @@
+formatVersion: 2
+id: centered_symmetry
+version: 1
+reviewStatus: engineering_ready
+
+display:
+  nameZh: 中心对称构图
+  plainDescriptionZh: 两人在画面中左右严格镜像，以后墙为对称背景，全身入画
+  narrativePurposeZh: 待导演补充（工程占位，非专业内容）
+  emotionalEffectsZh:
+    - 待导演补充（工程占位，非专业内容）
+  whenToUseZh: 待导演补充（工程占位，非专业内容）
+  referenceImage: pending
+  referenceRightsNote: 参考图待登记（P9C3）；登记前须提供来源并核验权利
+
+scene:
+  presetId: dialogue_room
+  aspectRatio: "16:9"
+
+slots:
+  - id: slot_1
+    position: [-0.6, 0.0, -1.5]
+    rotationYDeg: 0
+  - id: slot_2
+    position: [0.6, 0.0, -1.5]
+    rotationYDeg: 0
+
+camera:
+  position: [0.0, 1.40, 2.80]
+  target: [0.0, 1.15, -1.5]
+  focalLengthMm: 35
+  shotSize: full
+
+directorRuleIds: []
+
+promptSemantics:
+  subjects:
+    - slot_1_and_slot_2_equal_prominence
+  composition:
+    - centered_symmetry
+    - full_body_framing
+  optics:
+    - focal_35mm
+  motion:
+    - static_camera
+  continuity: []
+
+acceptance:
+  - 人物约占画面高度三分之二（知识图谱 LS 口径，引自草案）
+  - 【工程自检，待导演确认】两人 NDC x=±0.27 严格镜像；头顶 y≈0.42、脚 y≈−0.91，全身入画
+
+directorNotes: 来源为 docs/references/2026-10-22-director-iteration/2026-10-22_第一批模板3D参数草案_v0.1.md（Hermes 工程草案 v0.1，2026-10-22），经技术侧 P9C2 复核（docs/reviews/2026-10-25-p9c2-template-draft-review.md）后按原数值录入；未经导演评审，不是专业批准。待定：两人正面朝镜头（仪式感）还是侧身相对（对峙），草案取正面。 显示文案中的叙事目的、情绪效果与使用时机、directorRuleIds 与专业语义 token 尚无知识图谱原文，按规则不自行发明，待导演补充（docs/OPEN_QUESTIONS.md）。

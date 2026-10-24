@@ -1,0 +1,49 @@
+formatVersion: 2
+id: reaction_close_up
+version: 1
+reviewStatus: engineering_ready
+
+display:
+  nameZh: 反应镜头（近景）
+  plainDescriptionZh: 单人近景，面部为画面主体，人物视线看向画外的说话人
+  narrativePurposeZh: 待导演补充（工程占位，非专业内容）
+  emotionalEffectsZh:
+    - 待导演补充（工程占位，非专业内容）
+  whenToUseZh: 待导演补充（工程占位，非专业内容）
+  referenceImage: pending
+  referenceRightsNote: 参考图待登记（P9C3）；登记前须提供来源并核验权利
+
+scene:
+  presetId: dialogue_room
+  aspectRatio: "16:9"
+
+slots:
+  - id: slot_1
+    position: [0.0, 0.0, 0.0]
+    rotationYDeg: -30
+
+camera:
+  position: [0.45, 1.56, 1.40]
+  target: [0.0, 1.50, 0.0]
+  focalLengthMm: 85
+  shotSize: close_up
+
+directorRuleIds: []
+
+promptSemantics:
+  subjects:
+    - slot_1_primary
+  composition:
+    - reaction_close_up
+    - eyes_upper_third
+  optics:
+    - focal_85mm
+  motion:
+    - static_camera
+  continuity: []
+
+acceptance:
+  - 面部为绝对主体、头顶贴近上边缘；颈部与衣领少量入画（知识图谱 CU 口径，引自草案）
+  - 【工程自检，待导演确认】头顶 NDC y≈0.97、双眼 y≈0.34、胸部出画；面部与相机夹角约 48°（3/4 侧脸，视线朝画左）
+
+directorNotes: 来源为 docs/references/2026-10-22-director-iteration/2026-10-22_第一批模板3D参数草案_v0.1.md（Hermes 工程草案 v0.1，2026-10-22），经技术侧 P9C2 复核（docs/reviews/2026-10-25-p9c2-template-draft-review.md）后按原数值录入；未经导演评审，不是专业批准。待定：视线朝画左还是画右应与上一镜轴线一致，模板只给默认值（rotationYDeg −30）。 显示文案中的叙事目的、情绪效果与使用时机、directorRuleIds 与专业语义 token 尚无知识图谱原文，按规则不自行发明，待导演补充（docs/OPEN_QUESTIONS.md）。

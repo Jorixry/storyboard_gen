@@ -1,0 +1,136 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`storyboard adapter path > pins reviewed prompt text for 0 roles > generic_video-0 1`] = `
+{
+  "prompt": "通用镜头描述：由结构化镜头状态确定性编译。
+source: shot-state=s state-schema=v2 adapter=generic_video@2.0.0
+画面：单镜头，画幅 16:9。
+场景：午后的房间
+运镜：固定机位，画面保持稳定。
+主体：空镜，无出场角色。
+相机：position=[0,1.6,3] target=[0,1.4,0] focal=35mm
+
+动作：空房间，窗帘轻轻摆动。
+
+风格：自然光
+
+motion: static",
+  "warnings": [
+    "polish: requested but not implemented; deterministic output only",
+    "template: free composition; not professionally verified",
+  ],
+}
+`;
+
+exports[`storyboard adapter path > pins reviewed prompt text for 0 roles > seedance_video-0 1`] = `
+{
+  "prompt": "画面：单镜头，画幅 16:9。
+场景：午后的房间
+运镜：固定机位，画面保持稳定。
+主体：空镜，无出场角色。
+构图与人物站位遵循同源白模参考图。
+
+动作：空房间，窗帘轻轻摆动。
+
+风格：自然光
+
+motion: static",
+  "warnings": [
+    "template: free composition; not professionally verified",
+  ],
+}
+`;
+
+exports[`storyboard adapter path > pins reviewed prompt text for 1 roles > generic_video-1 1`] = `
+{
+  "prompt": "通用镜头描述：由结构化镜头状态确定性编译。
+source: shot-state=s state-schema=v2 adapter=generic_video@2.0.0
+画面：单镜头，画幅 16:9。
+场景：午后的房间
+运镜：固定机位，画面保持稳定。
+主体：林风（成人）。
+朝向：林风 yaw=0°。
+相机：position=[0,1.6,3] target=[0,1.4,0] focal=35mm
+站位：林风 [-1,0,0]
+
+动作：角色静静等待。
+
+风格：自然光
+
+motion: static",
+  "warnings": [
+    "polish: requested but not implemented; deterministic output only",
+    "template: free composition; not professionally verified",
+  ],
+}
+`;
+
+exports[`storyboard adapter path > pins reviewed prompt text for 1 roles > seedance_video-1 1`] = `
+{
+  "prompt": "画面：单镜头，画幅 16:9。
+场景：午后的房间
+运镜：固定机位，画面保持稳定。
+主体：林风（成人）。
+朝向：林风保持参考白模中的朝向。
+构图与人物站位遵循同源白模参考图。
+
+动作：角色静静等待。
+
+风格：自然光
+
+motion: static",
+  "warnings": [
+    "template: free composition; not professionally verified",
+  ],
+}
+`;
+
+exports[`storyboard adapter path > pins reviewed prompt text for 3 roles > generic_video-3 1`] = `
+{
+  "prompt": "通用镜头描述：由结构化镜头状态确定性编译。
+source: shot-state=s state-schema=v2 adapter=generic_video@2.0.0
+画面：单镜头，画幅 16:9。
+场景：午后的房间
+运镜：固定机位，画面保持稳定。
+主体：林风（成人）、小雨（成人）、阿文（儿童）。
+朝向：林风 yaw=0°。
+朝向：小雨 yaw=0°。
+朝向：阿文 yaw=0°。
+相机：position=[0,1.6,3] target=[0,1.4,0] focal=35mm
+站位：林风 [-1,0,0]
+站位：小雨 [0,0,0]
+站位：阿文 [1,0,0]
+
+动作：角色静静等待。
+
+风格：自然光
+
+motion: static",
+  "warnings": [
+    "polish: requested but not implemented; deterministic output only",
+    "template: free composition; not professionally verified",
+  ],
+}
+`;
+
+exports[`storyboard adapter path > pins reviewed prompt text for 3 roles > seedance_video-3 1`] = `
+{
+  "prompt": "画面：单镜头，画幅 16:9。
+场景：午后的房间
+运镜：固定机位，画面保持稳定。
+主体：林风（成人）、小雨（成人）、阿文（儿童）。
+朝向：林风保持参考白模中的朝向。
+朝向：小雨保持参考白模中的朝向。
+朝向：阿文保持参考白模中的朝向。
+构图与人物站位遵循同源白模参考图。
+
+动作：角色静静等待。
+
+风格：自然光
+
+motion: static",
+  "warnings": [
+    "template: free composition; not professionally verified",
+  ],
+}
+`;

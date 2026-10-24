@@ -14,6 +14,13 @@
 import { verticalFovDeg } from "@/domain/camera-math";
 import type { AspectRatio, CameraState, Vec3 } from "@/domain/schemas";
 import type { ShotState } from "@/domain/shot-state";
+import {
+  CAST_HEIGHT_SCALE,
+  resolveCastYaw,
+  resolveStoryboardCamera,
+  storyboardShotSchema,
+  type StoryboardShotState,
+} from "@/domain/storyboard-shot";
 
 /** Rendering clip planes in metres; not part of template truth. */
 export const SHOT_CAMERA_NEAR_M = 0.05;
@@ -58,7 +65,11 @@ export interface MannequinSpec {
 }
 
 export interface CharacterPlacement {
-  id: ShotState["characters"][number]["id"];
+  id: string;
+  color?: string;
+  scale?: number;
+  hiddenInCamera?: boolean;
+  displayName?: string;
   /** Copied verbatim from ShotState characters. */
   position: Vec3;
   /** Copied verbatim from ShotState characters (0 = facing +Z). */
@@ -156,7 +167,8 @@ export function shotCameraDescriptor(
  * Projects the canonical state into renderable scene data. Pure: mutating the
  * state afterwards never changes an existing projection.
  */
-export function projectShotStateToStage(state: ShotState): StageProjection {
+export function projectShotStateToStage(state: ShotState | StoryboardShotState): StageProjection {
+  if (state.schemaVersion === 2) return projectStoryboardShotToStage(state);
   if (state.scene.presetId !== "dialogue_room") {
     // scenePresetIdSchema is a literal; this guard documents the 1:1 mapping.
     throw new Error(`unsupported scene preset: ${state.scene.presetId}`);
@@ -176,6 +188,38 @@ export function projectShotStateToStage(state: ShotState): StageProjection {
       easing: state.movement.easing,
       start: shotCameraDescriptor(state.movement.start, state.aspectRatio),
       end: shotCameraDescriptor(state.movement.end, state.aspectRatio),
+    },
+    inspectionCamera: DIRECTOR_INSPECTION_CAMERA,
+  };
+}
+
+export function projectStoryboardShotToStage(input: StoryboardShotState): StageProjection {
+  const state = storyboardShotSchema.parse(input);
+  const camera = shotCameraDescriptor(resolveStoryboardCamera(state), state.aspectRatio);
+  const colors = [
+    MANNEQUIN.colorByCharacterId.character_a,
+    MANNEQUIN.colorByCharacterId.character_b,
+    "#9aa88a",
+  ];
+  return {
+    aspectRatio: state.aspectRatio,
+    room: DIALOGUE_ROOM,
+    characters: state.cast.map((member, index) => ({
+      id: member.rosterId,
+      displayName: member.displayName,
+      position: [...member.position] as Vec3,
+      rotationYDeg: resolveCastYaw(member, state.cast),
+      color: colors[index % colors.length],
+      scale: CAST_HEIGHT_SCALE[member.heightClass],
+      hiddenInCamera: member.rosterId === state.camera.viewpointRosterId,
+    })),
+    shotCamera: camera,
+    movement: {
+      type: "static",
+      durationSeconds: 1,
+      easing: "linear",
+      start: structuredClone(camera),
+      end: structuredClone(camera),
     },
     inspectionCamera: DIRECTOR_INSPECTION_CAMERA,
   };

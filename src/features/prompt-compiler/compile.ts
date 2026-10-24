@@ -15,6 +15,18 @@
 import type { VideoPromptAdapter, CompiledPrompt } from "@/adapters/video-prompts/types";
 import { normalizeShotState } from "@/domain/prompt-normalization";
 import type { ShotState } from "@/domain/shot-state";
+import type { StoryboardShotState } from "@/domain/storyboard-shot";
+import type {
+  StoryboardVideoPromptAdapter,
+  StoryboardCompiledPrompt,
+} from "@/adapters/video-prompts/storyboard";
+
+export async function compileStoryboardVideoPrompt(
+  state: StoryboardShotState,
+  adapter: StoryboardVideoPromptAdapter,
+): Promise<StoryboardCompiledPrompt> {
+  return adapter.compileStoryboard(state);
+}
 
 export async function compileVideoPrompt(
   state: ShotState,

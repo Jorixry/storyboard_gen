@@ -15,16 +15,20 @@
  * immutable shared data; the loaders return new arrays, not copies of the
  * template objects themselves.
  */
-import type { ReviewStatus, ShotTemplate } from "@/domain/shot-template";
+import type { ReviewStatus } from "@/domain/shot-template";
 
-export function isProductionLoadable(template: ShotTemplate): boolean {
+/** Anything with a template identity and review status (legacy views, format-2 templates, composites). */
+interface Reviewed {
+  id: string;
+  reviewStatus: ReviewStatus;
+}
+
+export function isProductionLoadable(template: Reviewed): boolean {
   return template.reviewStatus === "approved";
 }
 
 /** Production-facing loader: only director-approved templates, sorted by id. */
-export function loadProductionTemplates(
-  templates: readonly ShotTemplate[],
-): ShotTemplate[] {
+export function loadProductionTemplates<T extends Reviewed>(templates: readonly T[]): T[] {
   return templates.filter(isProductionLoadable).sort(byTemplateId);
 }
 
@@ -38,14 +42,14 @@ export interface DevelopmentLoadOptions {
 }
 
 /** Development/test loader: explicit opt-in only, sorted by id. */
-export function loadDevelopmentTemplates(
-  templates: readonly ShotTemplate[],
+export function loadDevelopmentTemplates<T extends Reviewed>(
+  templates: readonly T[],
   options: DevelopmentLoadOptions,
-): ShotTemplate[] {
+): T[] {
   const included = new Set(options.includeStatuses);
   return templates.filter((template) => included.has(template.reviewStatus)).sort(byTemplateId);
 }
 
-function byTemplateId(a: ShotTemplate, b: ShotTemplate): number {
+function byTemplateId(a: Reviewed, b: Reviewed): number {
   return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 }

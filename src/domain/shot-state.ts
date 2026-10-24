@@ -59,7 +59,7 @@ export function shotStateFingerprint(state: ShotState): string {
   return canonicalJson(state);
 }
 
-function canonicalJson(value: unknown): string {
+export function canonicalJson(value: unknown): string {
   if (Array.isArray(value)) {
     return `[${value.map(canonicalJson).join(",")}]`;
   }

@@ -21,7 +21,7 @@ function startExternalRequestLog(page: Page): string[] {
 }
 
 async function selectFirstTemplate(page: Page): Promise<void> {
-  await page.goto("/");
+  await page.goto("/dev/studio?enhanced=1");
   await expect(page.getByTestId("studio-root")).toBeVisible();
   await page.getByTestId("select-template-dialogue_medium_two_shot").click();
   await expect(page.getByTestId("studio-workspace")).toBeVisible();

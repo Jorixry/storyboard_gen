@@ -1,3 +1,4 @@
+formatVersion: 2
 id: fixture_invalid_single_character
 version: 1
 reviewStatus: engineering_placeholder
@@ -16,8 +17,8 @@ scene:
   presetId: dialogue_room
   aspectRatio: "16:9"
 
-characters:
-  - id: character_a
+slots:
+  - id: slot_1
     position: [-0.8, 0.0, 0.0]
     rotationYDeg: 90
 
@@ -45,7 +46,7 @@ directorRuleIds:
 
 promptSemantics:
   subjects:
-    - character_a_and_character_b_equal_prominence
+    - slot_1_and_slot_2_equal_prominence
   composition:
     - medium_two_shot
   optics:

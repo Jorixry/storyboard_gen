@@ -20,15 +20,39 @@ import Ajv2020, { type ErrorObject, type ValidateFunction } from "ajv/dist/2020"
 import { parse as parseYaml } from "yaml";
 
 import { formatZodPath, type ContentIssue } from "../../src/domain/errors";
-import { shotTemplateSchema, type ShotTemplate } from "../../src/domain/shot-template";
+import {
+  compositeTemplateSchema,
+  contentTemplateSchema,
+  toLegacyShotTemplate,
+  type CompositeTemplate,
+  type ContentTemplate,
+} from "../../src/domain/content-template";
+import {
+  CAMERA_POSITION_X_RANGE_M,
+  CAMERA_POSITION_Y_RANGE_M,
+  CAMERA_POSITION_Z_RANGE_M,
+  CHARACTER_POSITION_X_RANGE_M,
+  CHARACTER_POSITION_Z_RANGE_M,
+  MIN_CAMERA_TARGET_DISTANCE_M,
+  MIN_CHARACTER_SEPARATION_M,
+  type LinearRange,
+} from "../../src/domain/engineering-constraints";
+import type { ShotTemplate } from "../../src/domain/shot-template";
 import {
   videoPromptAdapterConfigSchema,
   type VideoPromptAdapterConfig,
 } from "../../src/domain/video-adapter-config";
 
 export interface ContentValidationResult {
-  /** Templates from files with zero issues, sorted by id. */
+  /** Format-2 slot templates from files with zero issues, sorted by id (source of truth). */
+  contentTemplates: ContentTemplate[];
+  /**
+   * Derived legacy views (two free-facing subject slots plus movement) for the
+   * advanced v1 path, sorted by id. Never edited or stored independently.
+   */
   templates: ShotTemplate[];
+  /** Composite presets (content/composites/) with zero issues, sorted by id. */
+  composites: CompositeTemplate[];
   /** Adapter-content configs (content/adapters/) with zero issues, sorted by id. */
   adapterConfigs: VideoPromptAdapterConfig[];
   /** Every issue found, in deterministic file/path order. */
@@ -41,6 +65,7 @@ export interface ContentValidationResult {
 
 const TEMPLATE_YAML_GLOB_DIR = "templates";
 const ADAPTER_YAML_GLOB_DIR = "adapters";
+const COMPOSITE_YAML_GLOB_DIR = "composites";
 
 function toPosix(relativePath: string): string {
   return relativePath.split(path.sep).join("/");
@@ -68,6 +93,13 @@ export async function collectYamlFiles(dir: string): Promise<string[]> {
 
 export async function loadShotTemplateSchema(contentDir: string): Promise<ValidateFunction> {
   const schemaPath = path.join(contentDir, "schema", "shot-template.schema.json");
+  const schema = JSON.parse(await readFile(schemaPath, "utf8")) as object;
+  const ajv = new Ajv2020({ allErrors: true, strict: true, verbose: true });
+  return ajv.compile(schema);
+}
+
+export async function loadCompositeSchema(contentDir: string): Promise<ValidateFunction> {
+  const schemaPath = path.join(contentDir, "schema", "shot-composite.schema.json");
   const schema = JSON.parse(await readFile(schemaPath, "utf8")) as object;
   const ajv = new Ajv2020({ allErrors: true, strict: true, verbose: true });
   return ajv.compile(schema);
@@ -171,7 +203,7 @@ function zodIssues(
 }
 
 function ruleReferenceIssues(
-  template: ShotTemplate,
+  template: ContentTemplate,
   ruleIds: Set<string>,
   relativePath: string,
 ): ContentIssue[] {
@@ -186,6 +218,69 @@ function ruleReferenceIssues(
   }));
 }
 
+function outside(value: number, range: LinearRange): boolean {
+  return value < range.min || value > range.max;
+}
+
+/**
+ * Engineering-constraint pass (engineering-constraints.ts): slots inside the
+ * character footprint box and mutually separated, camera and target inside
+ * the room, non-degenerate view direction. A viewer slot shares the camera
+ * position by design, so no camera-to-cast distance is required here.
+ */
+export function templateConstraintIssues(template: ContentTemplate, file: string): ContentIssue[] {
+  const issues: ContentIssue[] = [];
+  template.slots.forEach((slot, index) => {
+    if (
+      outside(slot.position[0], CHARACTER_POSITION_X_RANGE_M) ||
+      outside(slot.position[2], CHARACTER_POSITION_Z_RANGE_M)
+    ) {
+      issues.push({
+        file,
+        path: `/slots/${index}/position`,
+        message: "slot lies outside the room footprint (engineering constraint)",
+      });
+    }
+    template.slots.slice(index + 1).forEach((other, offset) => {
+      const distance = Math.hypot(
+        slot.position[0] - other.position[0],
+        slot.position[2] - other.position[2],
+      );
+      if (distance < MIN_CHARACTER_SEPARATION_M) {
+        issues.push({
+          file,
+          path: `/slots/${index + offset + 1}/position`,
+          message: `slots ${slot.id} and ${other.id} are closer than ${MIN_CHARACTER_SEPARATION_M} m`,
+        });
+      }
+    });
+  });
+  for (const key of ["position", "target"] as const) {
+    const point = template.camera[key];
+    if (
+      outside(point[0], CAMERA_POSITION_X_RANGE_M) ||
+      outside(point[1], CAMERA_POSITION_Y_RANGE_M) ||
+      outside(point[2], CAMERA_POSITION_Z_RANGE_M)
+    ) {
+      issues.push({
+        file,
+        path: `/camera/${key}`,
+        message: "camera point lies outside the room (engineering constraint)",
+      });
+    }
+  }
+  const [px, py, pz] = template.camera.position;
+  const [tx, ty, tz] = template.camera.target;
+  if (Math.hypot(tx - px, ty - py, tz - pz) < MIN_CAMERA_TARGET_DISTANCE_M) {
+    issues.push({
+      file,
+      path: "/camera/target",
+      message: `camera target is closer than ${MIN_CAMERA_TARGET_DISTANCE_M} m to the camera`,
+    });
+  }
+  return issues;
+}
+
 /**
  * Validates one parsed template record against the JSON Schema, the Zod
  * domain mirror and the rule universe. Returns every issue plus the typed
@@ -194,16 +289,19 @@ function ruleReferenceIssues(
 export function validateTemplateRecord(
   record: unknown,
   context: { file: string; validator: ValidateFunction; ruleIds: Set<string> },
-): { issues: ContentIssue[]; template: ShotTemplate | null } {
+): { issues: ContentIssue[]; template: ContentTemplate | null } {
   const { file, validator, ruleIds } = context;
   if (!validator(record)) {
     return { issues: ajvIssues(file, validator.errors ?? []), template: null };
   }
-  const zodResult = shotTemplateSchema.safeParse(record);
+  const zodResult = contentTemplateSchema.safeParse(record);
   if (!zodResult.success) {
     return { issues: zodIssues(file, zodResult.error), template: null };
   }
-  const issues = ruleReferenceIssues(zodResult.data, ruleIds, file);
+  const issues = [
+    ...ruleReferenceIssues(zodResult.data, ruleIds, file),
+    ...templateConstraintIssues(zodResult.data, file),
+  ];
   return { issues, template: issues.length === 0 ? zodResult.data : null };
 }
 
@@ -215,7 +313,7 @@ export async function validateTemplateFile(
   file: string,
   relativePath: string,
   context: { validator: ValidateFunction; ruleIds: Set<string> },
-): Promise<{ issues: ContentIssue[]; template: ShotTemplate | null }> {
+): Promise<{ issues: ContentIssue[]; template: ContentTemplate | null }> {
   let parsed: unknown;
   try {
     parsed = parseYaml(await readFile(file, "utf8"));
@@ -322,7 +420,7 @@ export async function validateContent(contentDir: string): Promise<ContentValida
 
   const templatesDir = path.join(contentDir, TEMPLATE_YAML_GLOB_DIR);
   const files = await collectYamlFiles(templatesDir);
-  const templates: ShotTemplate[] = [];
+  const templates: ContentTemplate[] = [];
   const seenTemplateIds = new Map<string, string>();
 
   for (const file of files) {
@@ -353,13 +451,92 @@ export async function validateContent(contentDir: string): Promise<ContentValida
   issues.push(...adapterResult.issues);
 
   templates.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const compositeResult = await validateComposites(contentDir, templates);
+  issues.push(...compositeResult.issues);
   return {
-    templates,
+    contentTemplates: templates,
+    templates: templates.flatMap((template) => toLegacyShotTemplate(template) ?? []),
+    composites: compositeResult.composites,
     adapterConfigs: adapterResult.adapterConfigs,
     issues,
     templateFileCount: files.length,
     adapterConfigFileCount: adapterResult.fileCount,
   };
+}
+
+/**
+ * Composite presets (D046): Ajv + Zod, unique ids, and every component must be
+ * a valid template. An approved composite may only reference approved
+ * templates; composites never certify their components.
+ */
+export async function validateComposites(
+  contentDir: string,
+  templates: readonly ContentTemplate[],
+): Promise<{ composites: CompositeTemplate[]; issues: ContentIssue[] }> {
+  let files: string[];
+  try {
+    files = await collectYamlFiles(path.join(contentDir, COMPOSITE_YAML_GLOB_DIR));
+  } catch {
+    return { composites: [], issues: [] };
+  }
+  const validator = await loadCompositeSchema(contentDir);
+  const issues: ContentIssue[] = [];
+  const composites: CompositeTemplate[] = [];
+  for (const file of files) {
+    const relativePath = toPosix(path.relative(contentDir, file));
+    let parsed: unknown;
+    try {
+      parsed = parseYaml(await readFile(file, "utf8"));
+    } catch (error) {
+      issues.push({
+        file: relativePath,
+        path: "",
+        message: `YAML parse error: ${error instanceof Error ? error.message : String(error)}`,
+      });
+      continue;
+    }
+    if (!validator(parsed)) {
+      issues.push(...ajvIssues(relativePath, validator.errors ?? []));
+      continue;
+    }
+    const result = compositeTemplateSchema.safeParse(parsed);
+    if (!result.success) {
+      issues.push(...zodIssues(relativePath, result.error));
+      continue;
+    }
+    const composite = result.data;
+    const local: ContentIssue[] = [];
+    composite.components.forEach((component, index) => {
+      const template = templates.find((candidate) => candidate.id === component);
+      if (template === undefined) {
+        local.push({
+          file: relativePath,
+          path: `/components/${index}`,
+          message: `unknown or invalid component template "${component}"`,
+        });
+      } else if (composite.reviewStatus === "approved" && template.reviewStatus !== "approved") {
+        local.push({
+          file: relativePath,
+          path: `/components/${index}`,
+          message: `approved composite cannot include ${template.reviewStatus} template "${component}"`,
+        });
+      }
+    });
+    if (templates.some((template) => template.id === composite.id)) {
+      local.push({
+        file: relativePath,
+        path: "/id",
+        message: `composite id "${composite.id}" collides with a template id`,
+      });
+    }
+    if (composites.some((existing) => existing.id === composite.id)) {
+      local.push({ file: relativePath, path: "/id", message: "duplicate composite id" });
+    }
+    issues.push(...local);
+    if (local.length === 0) composites.push(composite);
+  }
+  composites.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  return { composites, issues };
 }
 
 /** Output path of the generated compiled-content module. */
@@ -376,6 +553,7 @@ const COMPILED_HEADER = [
   "// src/domain/video-adapter-config.ts). Sorting and formatting are",
   "// deterministic: identical inputs always produce identical bytes.",
   "",
+  'import type { CompositeTemplate, ContentTemplate } from "../domain/content-template";',
   'import type { ShotTemplate } from "../domain/shot-template";',
   'import type { VideoPromptAdapterConfig } from "../domain/video-adapter-config";',
   "",
@@ -383,21 +561,35 @@ const COMPILED_HEADER = [
 ].join("\n");
 
 /**
- * Renders validated templates and adapter-content configs as one deterministic
- * TypeScript module. Both lists are sorted by id, so the output never depends
- * on filesystem enumeration order, timestamps or absolute paths.
+ * Renders validated format-2 templates (plus their derived legacy views),
+ * composites and adapter-content configs as one deterministic TypeScript
+ * module. Every list is sorted by id, so the output never depends on
+ * filesystem enumeration order, timestamps or absolute paths.
  */
 export function compileContentToSource(
-  templates: readonly ShotTemplate[],
+  contentTemplates: readonly ContentTemplate[],
   adapterConfigs: readonly VideoPromptAdapterConfig[],
+  composites: readonly CompositeTemplate[] = [],
 ): string {
-  const sortedTemplates = [...templates].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  const sortedAdapters = [...adapterConfigs].sort((a, b) =>
-    a.id < b.id ? -1 : a.id > b.id ? 1 : 0,
-  );
+  const byId = <T extends { id: string }>(a: T, b: T) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  const sortedContent = [...contentTemplates].sort(byId);
+  const sortedTemplates = sortedContent.flatMap((template) => toLegacyShotTemplate(template) ?? []);
+  const sortedComposites = [...composites].sort(byId);
+  const sortedAdapters = [...adapterConfigs].sort(byId);
   return (
-    `${COMPILED_HEADER}export const COMPILED_SHOT_TEMPLATES: readonly ShotTemplate[] = ${JSON.stringify(
+    `${COMPILED_HEADER}export const COMPILED_CONTENT_TEMPLATES: readonly ContentTemplate[] = ${JSON.stringify(
+      sortedContent,
+      null,
+      2,
+    )};\n\n` +
+    "/** Derived legacy views for the advanced v1 path; never edited independently. */\n" +
+    `export const COMPILED_SHOT_TEMPLATES: readonly ShotTemplate[] = ${JSON.stringify(
       sortedTemplates,
+      null,
+      2,
+    )};\n\n` +
+    `export const COMPILED_COMPOSITES: readonly CompositeTemplate[] = ${JSON.stringify(
+      sortedComposites,
       null,
       2,
     )};\n\n` +

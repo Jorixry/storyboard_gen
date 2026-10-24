@@ -43,7 +43,8 @@ async function loadAdapterConfigs() {
 }
 
 async function selectFirstTemplate(page: Page): Promise<void> {
-  await page.goto("/");
+  // D038: the enhanced-frame panel needs the explicit developer switch.
+  await page.goto("/dev/studio?enhanced=1");
   await expect(page.getByTestId("studio-root")).toBeVisible();
   await page.getByTestId("select-template-dialogue_medium_two_shot").click();
   await expect(page.getByTestId("studio-workspace")).toBeVisible();
@@ -103,7 +104,7 @@ async function expectPromptsMatchState(
 test("onboarding steps show before selection; full export without a frame records absent", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/dev/studio");
   await expect(page.getByTestId("onboarding-steps")).toBeVisible();
   await expect(page.getByTestId("onboarding-steps")).toContainText("使用流程");
 
@@ -197,7 +198,7 @@ test("a current mock enhanced frame ships in the package with full provenance", 
   // The v3 diff artifact rides along and names the edit vs the template
   // defaults (medium v2 default focal is 35mm).
   const diff = entries.get("template-diff.txt")!.toString("utf8");
-  expect(diff).toContain("template=dialogue_medium_two_shot@v2");
+  expect(diff).toContain("template=dialogue_medium_two_shot@v3");
   expect(diff).toContain("camera.focalLengthMm: 35 -> 50");
   // Every hashed entry (the frame included) matches its manifest record.
   for (const file of manifest.files) {

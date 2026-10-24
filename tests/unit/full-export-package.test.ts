@@ -183,7 +183,7 @@ describe("buildFullExportPackage happy paths", () => {
     expect(new TextDecoder().decode(entries.get("template-diff.txt")!)).toBe(
       [
         "template-diff: field-level deviations from the template defaults",
-        `source: shot-state=${FIXED_ID} template=dialogue_ots_a_to_b@v3 review-status=approved`,
+        `source: shot-state=${FIXED_ID} template=dialogue_ots_a_to_b@v4 review-status=approved`,
         TEMPLATE_DIFF_NO_DEVIATIONS,
       ].join("\n"),
     );

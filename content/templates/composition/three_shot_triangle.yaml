@@ -1,0 +1,55 @@
+formatVersion: 2
+id: three_shot_triangle
+version: 1
+reviewStatus: engineering_ready
+
+display:
+  nameZh: 三人镜头（三角构图）
+  plainDescriptionZh: 三人呈三角站位同框，左右两人侧身朝向中间，后方一人正对镜头
+  narrativePurposeZh: 待导演补充（工程占位，非专业内容）
+  emotionalEffectsZh:
+    - 待导演补充（工程占位，非专业内容）
+  whenToUseZh: 待导演补充（工程占位，非专业内容）
+  referenceImage: pending
+  referenceRightsNote: 参考图待登记（P9C3）；登记前须提供来源并核验权利
+
+scene:
+  presetId: dialogue_room
+  aspectRatio: "16:9"
+
+slots:
+  - id: slot_1
+    position: [-0.9, 0.0, 0.1]
+    rotationYDeg: 60
+  - id: slot_2
+    position: [0.9, 0.0, 0.1]
+    rotationYDeg: -60
+  - id: slot_3
+    position: [0.0, 0.0, -0.7]
+    rotationYDeg: 0
+
+camera:
+  position: [0.0, 1.60, 2.90]
+  target: [0.0, 1.40, -0.2]
+  focalLengthMm: 35
+  shotSize: medium_long
+
+directorRuleIds: []
+
+promptSemantics:
+  subjects:
+    - slot_3_apex
+  composition:
+    - three_shot_triangle
+    - eyes_level_band
+  optics:
+    - focal_35mm
+  motion:
+    - static_camera
+  continuity: []
+
+acceptance:
+  - 【工程自检，待导演确认】左右两人 NDC x=±0.63、顶点人 x=0.00；三人双眼 y≈0.17–0.18 同一水平带
+  - 【工程自检，待导演确认】左右两人膝部出画、腰部入画（中全景）；三人间距 1.2 / 1.2 / 1.8 m
+
+directorNotes: 来源为 docs/references/2026-10-22-director-iteration/2026-10-22_第一批模板3D参数草案_v0.1.md（Hermes 工程草案 v0.1，2026-10-22），经技术侧 P9C2 复核（docs/reviews/2026-10-25-p9c2-template-draft-review.md）后按原数值录入；未经导演评审，不是专业批准。待定：顶点人是“被两人夹击者”还是“主导者”，站位相同，差别只在 prompt 语义。 显示文案中的叙事目的、情绪效果与使用时机、directorRuleIds 与专业语义 token 尚无知识图谱原文，按规则不自行发明，待导演补充（docs/OPEN_QUESTIONS.md）。

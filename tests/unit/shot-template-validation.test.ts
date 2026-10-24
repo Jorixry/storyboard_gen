@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { loadRealTemplates, validateFixture } from "../helpers/content-test-utils";
+import { loadRealContent, loadRealTemplates, validateFixture } from "../helpers/content-test-utils";
 
 /**
  * Content-pipeline validation tests: the three real YAML templates must stay
@@ -20,26 +20,56 @@ describe("real repository content", () => {
   });
 
   it("keeps templates at their current versions and review statuses", async () => {
-    const templates = await loadRealTemplates();
+    const { contentTemplates } = await loadRealContent();
     const expectedVersions: Record<string, number> = {
-      // OTS bumped to v3 by the D029 director camera reposition (v2 was the
-      // D025 focal change 50mm -> 75mm); medium bumped to v2 by the D030
-      // director chest-up reframe (tightened blocking, 35mm kept).
-      dialogue_medium_two_shot: 2,
-      dialogue_ots_a_to_b: 3,
-      dialogue_ots_b_to_a: 3,
+      // OTS v3 (D029 camera reposition) -> v4 and medium v2 (D030) -> v3 are
+      // D035 pure format migrations (characters -> slots, geometry unchanged).
+      dialogue_medium_two_shot: 3,
+      dialogue_ots_a_to_b: 4,
+      dialogue_ots_b_to_a: 4,
+      // P9C3 first batch: engineering drafts, never approved by engineering.
+      centered_symmetry: 1,
+      negative_space: 1,
+      pov_shot: 1,
+      reaction_close_up: 1,
+      three_shot_triangle: 1,
     };
-    // D031: both OTS v3 templates carry the 2026-10-11 written approval;
-    // the medium v2 reframe is still awaiting re-review -> written approval.
-    const expectedStatuses: Record<string, string> = {
-      dialogue_medium_two_shot: "engineering_ready",
-      dialogue_ots_a_to_b: "approved",
-      dialogue_ots_b_to_a: "approved",
-    };
-    for (const template of templates) {
+    // D031 + D035: the OTS approval carries across the format-only migration;
+    // everything else awaits 3D review -> written approval.
+    const approved = new Set(["dialogue_ots_a_to_b", "dialogue_ots_b_to_a"]);
+    expect(contentTemplates.map((template) => template.id).sort()).toEqual(
+      Object.keys(expectedVersions).sort(),
+    );
+    for (const template of contentTemplates) {
       expect(template.version).toBe(expectedVersions[template.id]);
-      expect(template.reviewStatus).toBe(expectedStatuses[template.id]);
+      expect(template.reviewStatus).toBe(
+        approved.has(template.id) ? "approved" : "engineering_ready",
+      );
     }
+  });
+
+  it("records the D035 format migration on exactly the three legacy templates", async () => {
+    const { contentTemplates } = await loadRealContent();
+    const migrated = contentTemplates.filter((template) => template.formatMigration);
+    expect(
+      migrated.map((template) => [template.id, template.formatMigration?.fromVersion]),
+    ).toEqual([
+      ["dialogue_medium_two_shot", 2],
+      ["dialogue_ots_a_to_b", 3],
+      ["dialogue_ots_b_to_a", 3],
+    ]);
+    // Pure format migration must not add new behavior (look-at following).
+    for (const template of migrated) {
+      expect(template.slots.every((slot) => slot.lookAtSlot === undefined)).toBe(true);
+    }
+  });
+
+  it("validates the shot/reverse composite against existing component templates", async () => {
+    const { composites } = await loadRealContent();
+    expect(composites.map((composite) => [composite.id, composite.components])).toEqual([
+      ["shot_reverse_pair", ["dialogue_ots_a_to_b", "dialogue_ots_b_to_a"]],
+    ]);
+    expect(composites[0].reviewStatus).toBe("engineering_ready");
   });
 
   it("applies the D025-confirmed 75mm executable focal to both OTS templates", async () => {
@@ -97,26 +127,48 @@ describe("negative fixtures are rejected with actionable errors", () => {
     expect(issue).toBeDefined();
   });
 
-  it("rejects duplicate character_a entries (character_b missing)", async () => {
+  it("rejects duplicate / out-of-order slot ids (slots are slot_1..slot_n)", async () => {
     const issues = await validateFixture("invalid_duplicate_characters.yaml");
-    expect(issues.length).toBeGreaterThan(0);
-    const messages = issues.map((issue) => issue.message).join("\n");
-    expect(messages).toContain("character_a");
-    expect(messages).toContain("character_b");
+    const issue = issues.find((candidate) => candidate.path === "/slots/1/id");
+    expect(issue).toBeDefined();
+    expect(issue?.message).toContain("slot_2");
   });
 
-  it("rejects a single-character template (missing character_b)", async () => {
+  it("rejects semantics that reference a slot the template does not define", async () => {
     const issues = await validateFixture("invalid_single_character.yaml");
-    const issue = issues.find((candidate) => candidate.path === "/characters");
+    const issue = issues.find((candidate) => candidate.path === "/promptSemantics/subjects/0");
     expect(issue).toBeDefined();
+    expect(issue?.message).toContain("slot_2");
   });
 
-  it("rejects an unknown character id", async () => {
+  it("rejects a legacy character id as a slot id", async () => {
     const issues = await validateFixture("invalid_unknown_character_id.yaml");
-    const issue = issues.find((candidate) => candidate.path === "/characters/1/id");
+    const issue = issues.find((candidate) => candidate.path === "/slots/1/id");
     expect(issue).toBeDefined();
-    expect(issue?.message).toContain("character_a");
-    expect(issue?.message).toContain("character_b");
+    expect(issue?.message).toContain("pattern");
+  });
+
+  it("rejects legacy character_a/character_b semantic tokens in format 2", async () => {
+    const issues = await validateFixture("invalid_legacy_token.yaml");
+    const issue = issues.find((candidate) => candidate.path === "/promptSemantics/subjects/0");
+    expect(issue?.message).toContain("slot_1");
+  });
+
+  it("rejects more than three slots (MAX_CAST)", async () => {
+    const issues = await validateFixture("invalid_four_slots.yaml");
+    expect(issues.some((issue) => issue.path === "/slots")).toBe(true);
+  });
+
+  it("rejects a slot that looks at itself", async () => {
+    const issues = await validateFixture("invalid_look_at_self.yaml");
+    expect(issues.some((issue) => issue.path === "/slots/0/lookAtSlot")).toBe(true);
+  });
+
+  it("applies engineering constraints: room footprint and minimum separation", async () => {
+    const outside = await validateFixture("invalid_slot_outside_room.yaml");
+    expect(outside.some((issue) => issue.path === "/slots/1/position")).toBe(true);
+    const close = await validateFixture("invalid_slot_too_close.yaml");
+    expect(close.some((issue) => issue.message.includes("closer than 0.6"))).toBe(true);
   });
 
   it("rejects an unknown rule id that does not exist in content/rules/", async () => {
@@ -179,6 +231,11 @@ describe("negative fixtures are rejected with actionable errors", () => {
       "invalid_duplicate_characters.yaml",
       "invalid_single_character.yaml",
       "invalid_unknown_character_id.yaml",
+      "invalid_legacy_token.yaml",
+      "invalid_four_slots.yaml",
+      "invalid_look_at_self.yaml",
+      "invalid_slot_outside_room.yaml",
+      "invalid_slot_too_close.yaml",
       "invalid_unknown_rule_id.yaml",
       "invalid_duplicate_rule_id.yaml",
       "invalid_unknown_field.yaml",
