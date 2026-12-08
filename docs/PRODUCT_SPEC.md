@@ -2,7 +2,7 @@
 
 ## Current target: October director-feedback iteration
 
-D036–D047 and [the iteration execution plan](ITERATION_2026_10_PLAN.md) supersede the original single-shot flow below. Implementation is in progress; the historical sections describe the previous product baseline.
+D036–D047 and [the iteration execution plan](ITERATION_2026_10_PLAN.md) supersede the original single-shot flow below. Implementation is complete; director approval/trial gates remain open. The historical sections describe the previous product baseline.
 
 Create a storyboard with name, aspect ratio and scene description, enter an empty-room editor, add zero to three named standing roles, optionally apply a template, and refine blocking/camera through a top view and plain-language controls. Render and retain five versions per shot, select one for the ordered board, arrange shots in derived groups of nine, and export white-model PNGs plus Seedance prompts. Support local save and portable `.sbproj` files, editing/replacing/deleting shots, batch export and montage. Advanced legacy exports live at `/dev`; enhanced-frame and movement-preview entry points leave the creator product. The structured state remains canonical.
 

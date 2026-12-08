@@ -1,5 +1,9 @@
 # Open Questions and Evidence Gates
 
+## 2026-12-08 follow-up
+
+Current engineering closeout and external owners: [session ledger](reviews/2026-12-08-session-followup.md). Hermes' acceptance of the division and repository numbering is now evidenced by the [archived receipt](references/2026-10-25-hermes/receipt.md); older entries saying all collaborator replies are pending are superseded for Hermes only. The user authorized engineering closeout and branch integration in this session. G1/G2/G3 and Salmon's personal reply remain outstanding; [one review entry](reviews/2026-12-08-director-review-entry.md) collects the required evidence. The graph's existence/source leads are established by Hermes, but its actual text/images have not been received in this workspace.
+
 This list contains unresolved facts, not an invitation for Codex to guess.
 
 ## Director content

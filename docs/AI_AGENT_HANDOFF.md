@@ -1,5 +1,7 @@
 # AI Agent Handoff
 
+Latest follow-up (2026-12-08): [engineering closeout ledger](reviews/2026-12-08-session-followup.md) and [director review entry](reviews/2026-12-08-director-review-entry.md). Use these to distinguish completed engineering work from outstanding external approval/trial evidence.
+
 Last updated: 2026-10-25
 
 ## Current handoff baseline

@@ -24,6 +24,31 @@ function envelope(shotState: unknown, version: unknown = SESSION_ENVELOPE_VERSIO
 }
 
 describe("serializeSession", () => {
+  it("rejects invalid runtime values before producing an unrestorable session", async () => {
+    const state = await sampleState();
+    for (const focalLengthMm of [Number.NaN, Number.POSITIVE_INFINITY, 0, 500]) {
+      expect(() =>
+        serializeSession({
+          ...state,
+          camera: { ...state.camera, focalLengthMm },
+        }),
+      ).toThrow();
+    }
+    expect(() => serializeSession({ ...state, extra: true } as ShotState)).toThrow();
+  });
+
+  it("round-trips valid focal and aspect boundaries across every legacy template", async () => {
+    for (const template of await loadRealTemplates()) {
+      const state = createShotStateFromTemplate(template);
+      for (const aspectRatio of ["16:9", "9:16"] as const) {
+        for (const focalLengthMm of [12, 24, 35, 50, 75, 85, 200]) {
+          const variant = { ...state, aspectRatio, camera: { ...state.camera, focalLengthMm } };
+          expect(parseSession(serializeSession(variant))).toEqual(variant);
+        }
+      }
+    }
+  });
+
   it("round-trips a full canonical ShotState", async () => {
     const state = await sampleState();
     const restored = parseSession(serializeSession(state));

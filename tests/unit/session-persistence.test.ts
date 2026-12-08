@@ -111,7 +111,10 @@ describe("readPersistedSession", () => {
 
   it("falls back to null for schema-invalid payloads without partial state", async () => {
     const state = await otsState("persisted-3");
-    const invalid = serializeSession({ ...state, camera: { ...state.camera, focalLengthMm: 500 } });
+    const invalid = JSON.stringify({
+      ...JSON.parse(serializeSession(state)),
+      shotState: { ...state, camera: { ...state.camera, focalLengthMm: 500 } },
+    });
     const storage = memoryStorage({ [SESSION_STORAGE_KEY]: invalid });
     expect(readPersistedSession(storage, await realTemplates())).toBeNull();
   });
@@ -464,9 +467,9 @@ describe("attachSessionPersistence — status reporting (P2-1 fix)", () => {
       version: 99,
       shotState: state,
     });
-    const schemaInvalid = serializeSession({
-      ...state,
-      camera: { ...state.camera, focalLengthMm: 500 },
+    const schemaInvalid = JSON.stringify({
+      ...JSON.parse(serializeSession(state)),
+      shotState: { ...state, camera: { ...state.camera, focalLengthMm: 500 } },
     });
 
     for (const raw of ["{malformed", future, schemaInvalid]) {

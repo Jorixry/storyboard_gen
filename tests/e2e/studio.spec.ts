@@ -244,6 +244,12 @@ test("simple controls update the camera view immediately through canonical state
     (s) => Math.abs(s.activeCamera.fovDeg - VFOV_50MM_169) < 1e-6,
   );
   expect(portrait.activeCamera.fovDeg).toBeCloseTo(VFOV_50MM_169, 6);
+  const persistedSemantics = await page.evaluate((key) => {
+    return JSON.parse(localStorage.getItem(key)!).shotState.semantics;
+  }, SESSION_KEY);
+  expect(JSON.stringify(persistedSemantics)).toContain("character_b_primary");
+  expect(JSON.stringify(persistedSemantics)).toContain("focal_50mm");
+  expect(JSON.stringify(persistedSemantics)).not.toContain("focal_35mm");
 });
 
 test("aspect ratio switches between 16:9 and 9:16 with the correct film gates", async ({
@@ -568,6 +574,20 @@ test("malformed persisted sessions fall back safely without crashing", async ({ 
   // The studio still works normally afterwards.
   await selectTemplate(page, "dialogue_ots_a_to_b");
   await waitForReadyView(page, "director");
+});
+
+test("forged template approval cannot be restored from browser storage", async ({ page }) => {
+  await page.goto("/dev/studio");
+  await selectTemplate(page, "dialogue_medium_two_shot");
+  await expect(page.getByTestId("footer-persisted")).toContainText("已保存");
+  await page.evaluate((key) => {
+    const envelope = JSON.parse(localStorage.getItem(key)!);
+    envelope.shotState.template.reviewStatus = "approved";
+    localStorage.setItem(key, JSON.stringify(envelope));
+  }, SESSION_KEY);
+  await page.reload();
+  await expect(page.getByTestId("studio-empty")).toBeVisible();
+  expect(await page.evaluate((key) => localStorage.getItem(key), SESSION_KEY)).toBeNull();
 });
 
 test("version-mismatched persisted sessions fall back safely", async ({ page }) => {

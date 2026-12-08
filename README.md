@@ -2,20 +2,20 @@
 
 A desktop web tool that helps AIGC video creators turn visual intent into professional, structured inputs for external video-generation models.
 
-The user selects an understandable 2D shot example, adjusts a constrained 3D scene, and exports a raw composition, an optional AI-enhanced first frame, camera/movement metadata and a model-adapted prompt. The MVP does not generate video.
+Create a storyboard, place up to three named standing roles and a camera in a top-view editor, and export white-model PNGs plus Seedance prompts. The MVP does not generate video.
 
 ## Current status
 
-Prompts 1–8 are implemented and accepted (Prompt 8 export package merged into `main` on 2026-10-15). The application supports template selection, simple controls plus constrained 3D refinement, start/end movement preview, raw export, deterministic generic and Seedance-target prompt compilation, an optional enhanced first frame (mock by default; Seedream primary / Wan 2.7 backup, single-active per D027) and the full input package (manifest v4 with `template-diff.txt`).
+The October creator iteration (ITER-00–10) is implemented: ordered storyboards, five render versions per shot, IndexedDB persistence, portable `.sbproj` projects, and batch exports. Creator movement is static; legacy movement and enhanced-frame tools remain at `/dev/studio` (enhanced entry requires `?enhanced=1`).
 
-Templates: `dialogue_ots_a_to_b@v3` and `dialogue_ots_b_to_a@v3` are director-`approved` (D031, 75mm). `dialogue_medium_two_shot@v2` (chest-up reframe, 35mm, D030) remains `engineering_ready` pending the director's 3D re-review and written approval.
+OTS templates v4 retain director approval under D035's pure-format exception. Medium two-shot v3, five new templates and the reverse-shot composite remain `engineering_ready`. G1 acknowledgement, G2 professional approval and G3 director trial are still outstanding.
 
-Still open: live verification of the real providers (first fully delivered Seedream image and composition check, first Wan 2.7 call, Seedance account-level checks — paid calls need explicit developer authorization) and Prompt 9 target-user validation.
+[2026-12-08 engineering closeout](docs/reviews/2026-12-08-session-followup.md) records 616 unit tests and 64 Google Chrome browser tests passing. [Director review entry](docs/reviews/2026-12-08-director-review-entry.md) collects the remaining external evidence. Real-user and provider effectiveness claims remain unverified.
 
 ## Running locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -23,7 +23,7 @@ The dev and production servers bind `127.0.0.1` only. Open `http://localhost:300
 
 Image-provider settings (D034): open `http://localhost:3000/settings` — available on localhost only — to select the active image provider, write API keys, choose a model and tune documented parameters. Values are stored server-side in the git-ignored `.local/provider-settings.json` and override `.env.local` (see `.env.example`). Keys are never sent back to the browser. Real providers bill per generation.
 
-Checks: `npm run typecheck`, `npm run lint`, `npm test`, `npm run test:e2e`, `npm run build`.
+Browser tests use installed Google Chrome (`channel: "chrome"`); build before running them. Checks: `npm run typecheck`, `npm run lint`, `npm test`, `npm run test:e2e`, `npm run build`.
 
 The supplied `aigc_project.rar` is an audited Python proof of concept, not the product scaffold. It is intentionally ignored and must be selectively ported according to the integration review.
 
@@ -46,15 +46,10 @@ The supplied `aigc_project.rar` is an audited Python proof of concept, not the p
 ## Core workflow
 
 ```text
-Choose a 2D shot example
-        -> apply its structured shot template
-        -> make simple semantic adjustments
-        -> optionally refine the 3D scene
-        -> preview the start/end camera movement
-        -> render raw guide images
-        -> optionally generate an enhanced first frame
-        -> compile a target-model prompt
-        -> export the input package
+Create storyboard -> enter empty room -> add roles/camera
+        -> optionally apply a template -> refine composition
+        -> render/select versions -> arrange shots
+        -> save .sbproj -> export white-model PNG + Seedance prompt
 ```
 
 ## Content ownership

@@ -172,6 +172,18 @@ test("matches the committed visual baselines for director and camera views", asy
   await expect(page).toHaveScreenshot(baselineOptions);
 });
 
+test("director-view camera body has a tight visual regression region", async ({ page }) => {
+  await page.goto("/director");
+  await waitForStageView(page, "director");
+  // Fixed 1280x720 fixture: the dark camera body occupies a substantial part
+  // of this crop, so removing it cannot hide in the whole-page 1% budget.
+  await expect(page).toHaveScreenshot("camera-body.png", {
+    animations: "disabled",
+    clip: { x: 410, y: 310, width: 60, height: 40 },
+    maxDiffPixelRatio: 0.01,
+  });
+});
+
 test("director-view frustum wires are protected by a local visual assertion", async ({ page }) => {
   await page.goto("/director");
   await waitForStageView(page, "director");

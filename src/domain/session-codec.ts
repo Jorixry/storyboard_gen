@@ -43,7 +43,7 @@ export function serializeSession(shotState: ShotState): string {
     version: SESSION_ENVELOPE_VERSION,
     shotState,
   };
-  return JSON.stringify(envelope);
+  return JSON.stringify(sessionEnvelopeSchema.parse(envelope));
 }
 
 /**
