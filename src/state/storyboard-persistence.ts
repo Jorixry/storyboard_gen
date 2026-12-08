@@ -104,12 +104,22 @@ export async function saveStoryboardProject(
   const project = storyboardProjectSchema.parse(input);
   const referenced = referencedAssetIds(project);
   let missing: string | null = null;
+  let conflict: string | null = null;
   try {
     await run(database, [PROJECT_STORE, ASSET_STORE], "readwrite", (tx) => {
       const assets = tx.objectStore(ASSET_STORE);
       for (const [id, bytes] of newAssets) {
-        if (referenced.has(id))
+        if (!referenced.has(id)) continue;
+        const existing = assets.get(id);
+        existing.onsuccess = () => {
+          const record = existing.result as AssetRecord | undefined;
+          if (record && record.projectId !== project.id) {
+            conflict = id;
+            tx.abort();
+            return;
+          }
           assets.put({ id, projectId: project.id, bytes } satisfies AssetRecord);
+        };
       }
       const owned = assets.index(ASSET_PROJECT_INDEX).getAllKeys(project.id);
       owned.onsuccess = () => {
@@ -127,6 +137,7 @@ export async function saveStoryboardProject(
       return () => undefined;
     });
   } catch (error) {
+    if (conflict !== null) throw new Error(`图片资产 ID 与其他分镜板冲突：${conflict}，项目未保存`);
     if (missing !== null) throw new MissingAssetError(missing);
     throw error;
   }
@@ -182,7 +193,7 @@ export async function loadProjectAssets(
   });
   const assets = new Map<string, Uint8Array>();
   records.forEach((record, index) => {
-    if (!record) throw new MissingAssetError(ids[index]);
+    if (!record || record.projectId !== project.id) throw new MissingAssetError(ids[index]);
     assets.set(record.id, new Uint8Array(record.bytes));
   });
   return assets;

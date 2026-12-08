@@ -77,6 +77,13 @@ export async function buildSbproj(
       sha256: await sha256Hex(entry.data),
     })),
   );
+  const hashes = new Map(files.map((file) => [file.path, file.sha256]));
+  for (const version of project.shots.flatMap((shot) => shot.versions)) {
+    const id = version.image.assetId;
+    if (!isPng(assets.get(id)!)) throw new SbprojError(`图片不是 PNG：${id}`);
+    if (hashes.get(assetPath(id)) !== version.image.sha256)
+      throw new SbprojError(`图片与版本记录不一致：${id}`);
+  }
   const manifest: SbprojManifest = {
     format: SBPROJ_FORMAT,
     formatVersion: SBPROJ_FORMAT_VERSION,

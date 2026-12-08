@@ -10,6 +10,7 @@ import { readFile } from "node:fs/promises";
 
 import { readStoreZip } from "../helpers/zip-reader";
 import { decodePng } from "../helpers/png-decode";
+import { buildSbproj, openSbproj } from "../../src/features/storyboard-file/sbproj";
 
 async function createBoard(page: Page, name: string) {
   await page.goto("/");
@@ -192,6 +193,23 @@ test(".sbproj save-as reopens identically in a clean browser profile", async ({
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("工程文件测试.sbproj");
   const bytes = await readFile((await download.path())!);
+
+  // A different project reusing these asset IDs must not steal their ownership.
+  const cloned = await openSbproj(bytes);
+  cloned.project.id = "conflicting-project";
+  cloned.project.name = "冲突副本";
+  const conflictingBytes = await buildSbproj(cloned.project, cloned.assets, new Date());
+  await page.goto("/");
+  await page.getByTestId("open-sbproj").setInputFiles({
+    name: "conflict.sbproj",
+    mimeType: "application/zip",
+    buffer: Buffer.from(conflictingBytes),
+  });
+  await expect(page.getByTestId("home-status")).toContainText("与其他分镜板冲突");
+  await page.reload();
+  await expect(page.getByTestId("project-list").locator("li")).toHaveCount(1);
+  await page.getByTestId("project-list").getByRole("button").first().click();
+  await expect(page.getByTestId("cell-S01").locator("img")).toBeVisible();
 
   const fresh = await browser.newContext();
   const other = await fresh.newPage();

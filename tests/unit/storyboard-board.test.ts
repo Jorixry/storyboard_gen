@@ -105,7 +105,7 @@ describe("roster and board commands", () => {
     project = saveStoryboardEntry(project, draft("s3"), { replaceShotId: "s1b" });
     expect(project.shots.map((shot) => shot.state.id)).toEqual(["s1", "s3", "s2"]);
     project = appendStoryboardEntries(project, [draft("c1"), draft("c2")]);
-    expect(project.shots.map((shot, index) => shotLabel(index))).toEqual([
+    expect(project.shots.map((_, index) => shotLabel(index))).toEqual([
       "S01",
       "S02",
       "S03",
@@ -152,6 +152,24 @@ describe("legacy localStorage import", () => {
 
 describe("hardened ZIP reader", () => {
   const stamp = new Date("2026-10-25T00:00:00Z");
+  it("rejects inconsistent local metadata, unsupported flags and trailing bytes", () => {
+    const good = buildStoreZip([{ name: "a.txt", data: new Uint8Array([1, 2, 3]) }], stamp);
+    for (const offset of [6, 8, 14, 18, 22]) {
+      const damaged = good.slice();
+      damaged[offset] ^= 1;
+      expect(() => readStoreZipEntries(damaged), `local offset ${offset}`).toThrow(/不一致/);
+    }
+    const eocd = good.length - 22;
+    const central = new DataView(good.buffer).getUint32(eocd + 16, true);
+    for (const offset of [central + 8, central + 34, eocd + 20]) {
+      const damaged = good.slice();
+      damaged[offset] ^= 8;
+      expect(() => readStoreZipEntries(damaged), `archive offset ${offset}`).toThrow();
+    }
+    const trailing = new Uint8Array(good.length + 1);
+    trailing.set(good);
+    expect(() => readStoreZipEntries(trailing)).toThrow(/结尾/);
+  });
   it("round-trips the store writer and rejects tampering", () => {
     const zip = buildStoreZip(
       [
@@ -207,6 +225,15 @@ describe(".sbproj portable project file", () => {
     const { project, assets } = await full();
     assets.delete("asset-v2");
     await expect(buildSbproj(project, assets, stamp)).rejects.toThrow(/缺少图片资产/);
+  });
+  it("refuses to save bytes that disagree with a frozen version", async () => {
+    const { project, assets } = await full();
+    assets.set("asset-v1", PNG(99));
+    await expect(buildSbproj(project, assets, stamp)).rejects.toThrow(/版本记录不一致/);
+    const nonPng = new Uint8Array([1, 2, 3]);
+    assets.set("asset-v1", nonPng);
+    project.shots[0].versions[0].image.sha256 = await sha256Hex(nonPng);
+    await expect(buildSbproj(project, assets, stamp)).rejects.toThrow(/不是 PNG/);
   });
   it("rejects corrupt, foreign, future-version and inconsistent files explicitly", async () => {
     const { project, assets } = await full();

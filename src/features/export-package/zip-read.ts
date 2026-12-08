@@ -76,6 +76,8 @@ export function readStoreZipEntries(
     }
   }
   if (eocd < 0) throw new ZipReadError("不是有效的工程文件（找不到 ZIP 目录）");
+  if (eocd + 22 + read.u16(eocd + 20) !== bytes.byteLength)
+    throw new ZipReadError("ZIP 注释长度或文件结尾不一致");
   if (read.u16(eocd + 4) !== 0 || read.u16(eocd + 6) !== 0)
     throw new ZipReadError("不支持分卷 ZIP");
   const count = read.u16(eocd + 10);
@@ -100,6 +102,7 @@ export function readStoreZipEntries(
     const nameLength = read.u16(position + 28);
     const extraLength = read.u16(position + 30);
     const commentLength = read.u16(position + 32);
+    const disk = read.u16(position + 34);
     const localOffset = read.u32(position + 42);
     let name: string;
     try {
@@ -109,6 +112,8 @@ export function readStoreZipEntries(
     }
     position += 46 + nameLength + extraLength + commentLength;
     if (flags & 0x0001) throw new ZipReadError("不支持加密条目");
+    if (flags & ~0x0800) throw new ZipReadError("不支持的 ZIP 标志");
+    if (disk !== 0) throw new ZipReadError("不支持分卷 ZIP");
     if (method !== 0 || compressed !== size) throw new ZipReadError(`不支持的压缩方式：${name}`);
     if (compressed === 0xffffffff || localOffset === 0xffffffff)
       throw new ZipReadError("不支持 ZIP64");
@@ -120,11 +125,19 @@ export function readStoreZipEntries(
     if (read.u32(localOffset) !== LFH) throw new ZipReadError(`条目头损坏：${name}`);
     const localNameLength = read.u16(localOffset + 26);
     const localExtraLength = read.u16(localOffset + 28);
-    if (read.u16(localOffset + 8) !== 0 || read.u32(localOffset + 18) !== size)
+    if (
+      read.u16(localOffset + 6) !== flags ||
+      read.u16(localOffset + 8) !== method ||
+      read.u32(localOffset + 14) !== crc ||
+      read.u32(localOffset + 18) !== size ||
+      read.u32(localOffset + 22) !== size
+    )
       throw new ZipReadError(`条目头与目录不一致：${name}`);
     const localName = decoder.decode(read.slice(localOffset + 30, localNameLength));
     if (localName !== name) throw new ZipReadError(`条目名称不一致：${name}`);
-    const data = read.slice(localOffset + 30 + localNameLength + localExtraLength, size);
+    const dataOffset = localOffset + 30 + localNameLength + localExtraLength;
+    if (dataOffset + size > directoryOffset) throw new ZipReadError(`条目越过数据区：${name}`);
+    const data = read.slice(dataOffset, size);
     if (crc32(data) >>> 0 !== crc >>> 0) throw new ZipReadError(`校验失败：${name}`);
     entries.set(name, data.slice());
   }

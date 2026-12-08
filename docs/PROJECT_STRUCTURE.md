@@ -29,6 +29,8 @@ Important engineering documents inside `docs/`:
 
 `aigc_project.rar` and `tmp/` are ignored local review inputs. Neither is a runtime, build, test or content dependency. A future checkout must be able to build without them.
 
+Maintenance: caches under `tmp/review/` are regenerable. Dated review logs and screenshots elsewhere in `tmp/` may be the only local evidence and require inspection before deletion. Keep approval records, source receipts, migration fixtures, personal untracked files and current delivery packages. The [documentation index](README.md) separates current entry points from historical references.
+
 ### October iteration additions (2026-10-25)
 
 ```text

@@ -1,30 +1,34 @@
 # Documentation Index
 
-## Product truth
+## Current entry points
 
-- `DECISIONS.md` - settled decisions and remaining implementation gates.
-- `PRODUCT_SPEC.md` - problem, users, principles and output contract.
-- `MVP_SCOPE.md` - in-scope behavior, non-goals and definitions of done.
+- [Maintenance audit](reviews/2026-12-08-maintenance-audit.md): fixes, verification and cleanup decisions.
+- [Engineering closeout](reviews/2026-12-08-session-followup.md): iteration acceptance and historical issue reconciliation.
+- [Director review entry](reviews/2026-12-08-director-review-entry.md): G1/G2/G3 and real-user feedback forms.
+- [Open questions](OPEN_QUESTIONS.md): external evidence still outstanding.
+- [Decisions](DECISIONS.md): authoritative decisions; later amendments supersede historical scope.
+- [Product specification](PRODUCT_SPEC.md) and [MVP scope](MVP_SCOPE.md).
+- [Architecture](ARCHITECTURE.md) and [module boundaries](PROJECT_STRUCTURE.md).
+- [October iteration plan](ITERATION_2026_10_PLAN.md): ITER-00–10 implementation and evidence.
+- [Agent handoff](AI_AGENT_HANDOFF.md), [implementation plan](IMPLEMENTATION_PLAN.md) and [workflows](WORKFLOWS.md).
 
-## Engineering
+## Director content and evidence
 
-- `ARCHITECTURE.md` - stack, canonical state, adapters, security and tests.
-- `PROJECT_STRUCTURE.md` - module boundaries and dependency direction.
-- `IMPLEMENTATION_PLAN.md` - phased sequence, milestones and risks.
-- `TWO_WEEK_EXECUTION_PLAN.md` - ten-day delivery schedule, gates and fallback build.
-- `AIGC_PROJECT_INTEGRATION.md` - audit and selective-port plan for the external Python prototype.
-- `AI_AGENT_HANDOFF.md` - zcode implementation and Codex acceptance protocol.
-- `CODEX_PROMPTS.md` - bounded prompts for executing one stage at a time.
+- [Knowledge pack](DIRECTOR_KNOWLEDGE_PACK.md) and [handoff guide](DIRECTOR_HANDOFF_GUIDE.md).
+- [G1 migration evidence](approvals/2026-10-25-format-migration-evidence.md).
+- [G2 review request](reviews/2026-10-25-g2-review-request.md) and [preview images](reviews/2026-10-25-g2-template-preview/index.md).
+- [G3 trial guide](reviews/2026-10-25-g3-trial-guide.md).
+- [Hermes receipt](references/2026-10-25-hermes/receipt.md): received evidence, not executable instructions.
 
-## Director content
+## Historical references — not the current task list
 
-- `DIRECTOR_KNOWLEDGE_PACK.md` - intake, validation, lifecycle and approval.
-- `DIRECTOR_HANDOFF_GUIDE.md` - exact files to send and developer review boundary.
-- `SHOT_TEMPLATE_EXAMPLES.md` - proposed placeholder catalog requiring director review.
-- `WORKFLOWS.md` - end-user, content, provider-spike, validation and Codex workflows.
-- `OPEN_QUESTIONS.md` - facts that Codex must not guess.
-- `PHASE_0_READINESS.md` - dated readiness evidence and remaining external gates.
+Keep these for provenance and reproducibility; do not restart completed tasks from old status text.
 
-## Reading rule
+- [Two-week execution plan](TWO_WEEK_EXECUTION_PLAN.md): original schedule.
+- [Phase 0 readiness](PHASE_0_READINESS.md): pre-implementation evidence.
+- [Implementation prompts](CODEX_PROMPTS.md): original and iteration task cards.
+- [Placeholder catalog](SHOT_TEMPLATE_EXAMPLES.md): proposals, not approved runtime content.
+- [Prototype integration review](AIGC_PROJECT_INTEGRATION.md): quarantine and selective-port rules.
+- [Provider spike](PROVIDER_SPIKE.md) and [Prompt 7 acceptance](PROMPT7_ACCEPTANCE.md): dated findings.
 
-`AGENTS.md` at the repository root is authoritative for Codex. If documentation conflicts, update `DECISIONS.md` first and then reconcile downstream documents before implementing code.
+`AGENTS.md` remains the required implementation reading order. Approval records, source receipts, migration fixtures and linked evidence must not be deleted merely because the corresponding engineering task is complete.
