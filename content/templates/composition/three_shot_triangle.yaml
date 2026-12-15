@@ -1,17 +1,17 @@
 formatVersion: 2
 id: three_shot_triangle
 version: 1
-reviewStatus: engineering_ready
+reviewStatus: approved
 
 display:
   nameZh: 三人镜头（三角构图）
-  plainDescriptionZh: 三人呈三角站位同框，左右两人侧身朝向中间，后方一人正对镜头
-  narrativePurposeZh: 待导演补充（工程占位，非专业内容）
+  plainDescriptionZh: 后方顶点为被夹击者，三人呈三角站位同框，左右两人侧身朝向中间，后方一人正对镜头
+  narrativePurposeZh: "【待导演确认】三人同画天然形成三角形：画面自带一个顶点（权力/注意力的高位）与一条基底（被联合或被夹击的一方）。三角是群像调度的最小完整单元——总有一个人的位置由另外两人的关系来定义，构图本身就是人物关系图。"
   emotionalEffectsZh:
     - 待导演补充（工程占位，非专业内容）
-  whenToUseZh: 待导演补充（工程占位，非专业内容）
-  referenceImage: pending
-  referenceRightsNote: 参考图待登记（P9C3）；登记前须提供来源并核验权利
+  whenToUseZh: "【待导演确认】三角关系戏（裁决、结盟、背叛、家庭餐桌）；群像段落开场的\"关系总图\"；一人被两人质询/夹击的压迫构图（顶点对准被围者）。"
+  referenceImage: "/reference-images/L4-3-three-shot-01.jpg"
+  referenceRightsNote: "图谱 v1.2 §4.3 标注为本项目 AI 生成（即梦），自有资产，可商用。"
 
 scene:
   presetId: dialogue_room
@@ -38,7 +38,7 @@ directorRuleIds: []
 
 promptSemantics:
   subjects:
-    - slot_3_apex
+    - slot_3_apex_under_pressure
   composition:
     - three_shot_triangle
     - eyes_level_band
@@ -52,4 +52,4 @@ acceptance:
   - 【工程自检，待导演确认】左右两人 NDC x=±0.63、顶点人 x=0.00；三人双眼 y≈0.17–0.18 同一水平带
   - 【工程自检，待导演确认】左右两人膝部出画、腰部入画（中全景）；三人间距 1.2 / 1.2 / 1.8 m
 
-directorNotes: 来源为 docs/references/2026-10-22-director-iteration/2026-10-22_第一批模板3D参数草案_v0.1.md（Hermes 工程草案 v0.1，2026-10-22），经技术侧 P9C2 复核（docs/reviews/2026-10-25-p9c2-template-draft-review.md）后按原数值录入；未经导演评审，不是专业批准。待定：顶点人是“被两人夹击者”还是“主导者”，站位相同，差别只在 prompt 语义。 显示文案中的叙事目的、情绪效果与使用时机、directorRuleIds 与专业语义 token 尚无知识图谱原文，按规则不自行发明，待导演补充（docs/OPEN_QUESTIONS.md）。
+directorNotes: 来源为 docs/references/2026-10-22-director-iteration/2026-10-22_第一批模板3D参数草案_v0.1.md（Hermes 工程草案 v0.1，2026-10-22），经技术侧 P9C2 复核（docs/reviews/2026-10-25-p9c2-template-draft-review.md）后按原数值录入。KAY YAN 书面批准 v1 构图，后方顶点为被夹击者。见 docs/reviews/2026-12-15-g2/feedback.md（2026-12-08）。图谱预填文案另待确认。

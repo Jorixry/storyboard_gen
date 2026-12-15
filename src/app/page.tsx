@@ -9,7 +9,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { COMPILED_CONTENT_TEMPLATES } from "@/content/compiled-content";
+import { COMPILED_CONTENT_TEMPLATES, IMPORT_ONLY_TEMPLATES } from "@/content/compiled-content";
 import { importLegacySession } from "@/domain/legacy-import";
 import { SESSION_STORAGE_KEY } from "@/domain/session-codec";
 import { createStoryboardProject, type StoryboardProject } from "@/domain/storyboard-project";
@@ -126,10 +126,14 @@ export default function Home() {
   }
 
   async function importLegacy() {
-    const result = importLegacySession(readLegacySession(), COMPILED_CONTENT_TEMPLATES, {
-      projectId: newId("board"),
-      roleIds: [newId("role"), newId("role")],
-    });
+    const result = importLegacySession(
+      readLegacySession(),
+      [...COMPILED_CONTENT_TEMPLATES, ...IMPORT_ONLY_TEMPLATES],
+      {
+        projectId: newId("board"),
+        roleIds: [newId("role"), newId("role")],
+      },
+    );
     if (!result.ok) {
       setStatus(result.reason);
       return;

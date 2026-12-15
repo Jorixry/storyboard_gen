@@ -145,8 +145,9 @@ describe("legacy migration evidence", () => {
     expect(() => migrateLegacyShot({ ...old, schemaVersion: 99 }, content)).toThrow();
   });
   it("accepts a session saved against the pre-migration version (D035 format chain)", async () => {
-    for (const { legacy, content } of await loadRealTemplatePairs()) {
-      const fromVersion = content.formatMigration!.fromVersion;
+    for (const { legacy, content } of await loadRealTemplatePairs(true)) {
+      if (!content.formatMigration) continue;
+      const fromVersion = content.formatMigration.fromVersion;
       const old = createShotStateFromTemplate(
         { ...legacy, version: fromVersion },
         { generateId: () => "pre-migration" },

@@ -165,7 +165,7 @@ describe("createShotStore — command actions", () => {
     expect(store.getState().shotState).toBe(before);
 
     // Degenerate direct transform:
-    expect(() => store.getState().setCameraTarget([0.01, 1.62, 1.5])).toThrow(
+    expect(() => store.getState().setCameraTarget([0.01, 1.42, 1.5])).toThrow(
       DegenerateCameraGeometryError,
     );
     expect(store.getState().shotState).toBe(before);

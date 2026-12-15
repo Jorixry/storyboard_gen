@@ -1,17 +1,17 @@
 formatVersion: 2
 id: negative_space
 version: 1
-reviewStatus: engineering_ready
+reviewStatus: approved
 
 display:
   nameZh: 留白 / 负空间
   plainDescriptionZh: 人物位于画面一侧且占比很小，大面积空白承担情绪表达
-  narrativePurposeZh: 待导演补充（工程占位，非专业内容）
+  narrativePurposeZh: "【待导演确认】让\"空\"的面积远大于主体（可检验的参考：主体占比 ≤ 画面 15%，空白 ≥ 80%），空本身成为意义——孤独、渺小、等待，或威胁的潜伏之处。负空间是\"画外有戏\"的装置：观众会本能地等待什么东西进入这片空。其定义性结构是\"巨大而均匀的空域 × 唯一视觉锚点\"的对比——人物必须成为空域中唯一清晰可辨的正空间，包裹感与孤独感由此产生；人物朝向不是定义要素（2026-08-30 KAY YAN 审定口径）。它是 Test A 已验证的高频前置依赖（\"人被空间压住\"类需求的执行落点），故在本层提前补足。"
   emotionalEffectsZh:
     - 待导演补充（工程占位，非专业内容）
-  whenToUseZh: 待导演补充（工程占位，非专业内容）
-  referenceImage: pending
-  referenceRightsNote: 参考图待登记（P9C3）；登记前须提供来源并核验权利
+  whenToUseZh: "【待导演确认】孤独与放逐（人物挤在画面边缘或角落）；悬念（大片黑暗/空场=未知威胁的居所，配 L2 高角度效果叠加）；开场与结尾的呼吸感和余韵。AIGC 执行要点：留白方向必须写进 prompt（空在人物身后=被追赶，空在行进方向=走向未知）。"
+  referenceImage: "/reference-images/L4-11-negative-space-01.jpg"
+  referenceRightsNote: "图谱 v1.2 §4.11 标注为本项目 AI 生成（即梦），自有资产，可商用。"
 
 scene:
   presetId: dialogue_room
@@ -46,4 +46,4 @@ acceptance:
   - 主体 ≤ 15%、空白 ≥ 80%；留白方向必须写进 prompt（知识图谱口径，引自草案）
   - 【工程自检，待导演确认】人物居画右（NDC x≈0.53），身高约占画高 27%、面积约 1%
 
-directorNotes: 来源为 docs/references/2026-10-22-director-iteration/2026-10-22_第一批模板3D参数草案_v0.1.md（Hermes 工程草案 v0.1，2026-10-22），经技术侧 P9C2 复核（docs/reviews/2026-10-25-p9c2-template-draft-review.md）后按原数值录入；未经导演评审，不是专业批准。待定：留白方向。当前人物基本正对镜头（夹角约 3°）；若要“走向未知”，人物应朝画左（空的一侧）转。 显示文案中的叙事目的、情绪效果与使用时机、directorRuleIds 与专业语义 token 尚无知识图谱原文，按规则不自行发明，待导演补充（docs/OPEN_QUESTIONS.md）。
+directorNotes: 来源为 docs/references/2026-10-22-director-iteration/2026-10-22_第一批模板3D参数草案_v0.1.md（Hermes 工程草案 v0.1，2026-10-22），经技术侧 P9C2 复核（docs/reviews/2026-10-25-p9c2-template-draft-review.md）后按原数值录入。KAY YAN 书面批准 v1 构图。见 docs/reviews/2026-12-15-g2/feedback.md（2026-12-08）。图谱预填文案另待确认。

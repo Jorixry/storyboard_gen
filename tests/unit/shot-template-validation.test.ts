@@ -1,3 +1,5 @@
+import { MANNEQUIN } from "../../src/features/rendering/stage-projection";
+import { activeVerticalGateMm } from "../../src/domain/camera-math";
 import { describe, expect, it } from "vitest";
 
 import { loadRealContent, loadRealTemplates, validateFixture } from "../helpers/content-test-utils";
@@ -22,21 +24,23 @@ describe("real repository content", () => {
   it("keeps templates at their current versions and review statuses", async () => {
     const { contentTemplates } = await loadRealContent();
     const expectedVersions: Record<string, number> = {
-      // OTS v3 (D029 camera reposition) -> v4 and medium v2 (D030) -> v3 are
-      // D035 pure format migrations (characters -> slots, geometry unchanged).
-      dialogue_medium_two_shot: 3,
+      dialogue_medium_two_shot: 4,
       dialogue_ots_a_to_b: 4,
       dialogue_ots_b_to_a: 4,
-      // P9C3 first batch: engineering drafts, never approved by engineering.
       centered_symmetry: 1,
       negative_space: 1,
       pov_shot: 1,
-      reaction_close_up: 1,
+      reaction_close_up: 2,
       three_shot_triangle: 1,
     };
-    // D031 + D035: the OTS approval carries across the format-only migration;
-    // everything else awaits 3D review -> written approval.
-    const approved = new Set(["dialogue_ots_a_to_b", "dialogue_ots_b_to_a"]);
+    const approved = new Set([
+      "dialogue_ots_a_to_b",
+      "dialogue_ots_b_to_a",
+      "centered_symmetry",
+      "negative_space",
+      "pov_shot",
+      "three_shot_triangle",
+    ]);
     expect(contentTemplates.map((template) => template.id).sort()).toEqual(
       Object.keys(expectedVersions).sort(),
     );
@@ -48,13 +52,12 @@ describe("real repository content", () => {
     }
   });
 
-  it("records the D035 format migration on exactly the three legacy templates", async () => {
+  it("records the D035 format migration on only the unchanged OTS templates", async () => {
     const { contentTemplates } = await loadRealContent();
     const migrated = contentTemplates.filter((template) => template.formatMigration);
     expect(
       migrated.map((template) => [template.id, template.formatMigration?.fromVersion]),
     ).toEqual([
-      ["dialogue_medium_two_shot", 2],
       ["dialogue_ots_a_to_b", 3],
       ["dialogue_ots_b_to_a", 3],
     ]);
@@ -64,12 +67,33 @@ describe("real repository content", () => {
     }
   });
 
+  it("keeps the G2 reaction gaze slightly off camera and the head near two thirds of frame height", async () => {
+    const { contentTemplates } = await loadRealContent();
+    const shot = contentTemplates.find((t) => t.id === "reaction_close_up")!;
+    const [x, , z] = shot.camera.position;
+    const fraction =
+      (2 * MANNEQUIN.head.radius * shot.camera.focalLengthMm) /
+      (Math.hypot(x, z) * activeVerticalGateMm(shot.scene.aspectRatio));
+    expect(fraction).toBeCloseTo(2 / 3, 2);
+    const offset = Math.abs((Math.atan2(x, z) * 180) / Math.PI - shot.slots[0].rotationYDeg);
+    expect(offset).toBeGreaterThan(5);
+    expect(offset).toBeLessThan(10);
+  });
+
+  it("keeps the revised medium camera static at 1.42m", async () => {
+    const shot = (await loadRealTemplates()).find((t) => t.id === "dialogue_medium_two_shot")!;
+    for (const pose of [shot.camera, shot.movement.start, shot.movement.end]) {
+      expect(pose.position).toEqual([0, 1.42, 1.5]);
+      expect(pose.target).toEqual([0, 1.68, 0]);
+    }
+  });
+
   it("validates the shot/reverse composite against existing component templates", async () => {
     const { composites } = await loadRealContent();
     expect(composites.map((composite) => [composite.id, composite.components])).toEqual([
       ["shot_reverse_pair", ["dialogue_ots_a_to_b", "dialogue_ots_b_to_a"]],
     ]);
-    expect(composites[0].reviewStatus).toBe("engineering_ready");
+    expect(composites[0].reviewStatus).toBe("approved");
   });
 
   it("applies the D025-confirmed 75mm executable focal to both OTS templates", async () => {

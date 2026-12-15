@@ -42,30 +42,31 @@ export async function loadRealTemplates(): Promise<ShotTemplate[]> {
 
 /** Real validated templates (both forms), composites and adapter configs in one pass. */
 export async function loadRealContent(): Promise<{
+  importOnly: ContentTemplate[];
   contentTemplates: ContentTemplate[];
   templates: ShotTemplate[];
   composites: CompositeTemplate[];
   adapterConfigs: VideoPromptAdapterConfig[];
 }> {
-  const { contentTemplates, templates, composites, adapterConfigs, issues } =
+  const { importOnly, contentTemplates, templates, composites, adapterConfigs, issues } =
     await validateContent(realContentDir);
   if (issues.length > 0) {
     throw new Error(
       `real content failed validation:\n${issues.map((issue) => `${issue.file}${issue.path}: ${issue.message}`).join("\n")}`,
     );
   }
-  return { contentTemplates, templates, composites, adapterConfigs };
+  return { importOnly, contentTemplates, templates, composites, adapterConfigs };
 }
 
 /** Legacy-representable templates paired with their format-2 source. */
-export async function loadRealTemplatePairs(): Promise<
-  { legacy: ShotTemplate; content: ContentTemplate }[]
-> {
-  const { contentTemplates, templates } = await loadRealContent();
-  return templates.map((legacy) => ({
-    legacy,
-    content: contentTemplates.find((candidate) => candidate.id === legacy.id)!,
-  }));
+export async function loadRealTemplatePairs(
+  includeHistory = false,
+): Promise<{ legacy: ShotTemplate; content: ContentTemplate }[]> {
+  const { contentTemplates, importOnly } = await loadRealContent();
+  return [...contentTemplates, ...(includeHistory ? importOnly : [])].flatMap((content) => {
+    const legacy = toLegacyShotTemplate(content);
+    return legacy ? [{ legacy, content }] : [];
+  });
 }
 
 let cachedContext: { validator: ValidateFunction; ruleIds: Set<string> } | undefined;

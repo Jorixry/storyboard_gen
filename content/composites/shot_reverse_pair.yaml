@@ -1,7 +1,7 @@
 formatVersion: 1
 id: shot_reverse_pair
 version: 1
-reviewStatus: engineering_ready
+reviewStatus: approved
 
 display:
   nameZh: 正反打组
@@ -12,7 +12,7 @@ components:
   - dialogue_ots_b_to_a
 
 acceptance:
-  - 两镜视线方向在屏幕上相交（草案建议的验收线，待导演确认）
+  - 两镜视线在屏幕上相交
   - 两镜复用的模板几何与各自批准版本一致
 
-directorNotes: 来源为 docs/references/2026-10-22-director-iteration/2026-10-22_第一批模板3D参数草案_v0.1.md §2.6（D046）。组合方式本身待导演确认；组合不批准任何新内容或几何，组件模板的批准状态各自独立。
+directorNotes: KAY YAN 2026-12-08 书面批准组合与视线验收线，组件批准独立记录。见 docs/reviews/2026-12-15-g2/feedback.md。

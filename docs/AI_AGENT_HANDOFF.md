@@ -1,5 +1,7 @@
 # AI Agent Handoff
 
+[G1/G2 · 2026-12-15](reviews/2026-12-15-g2/README.md) supersedes the historical review queue. Keep the v3 medium YAML under content/legacy-import for importing old v2/v3 shots only. See the review packet for outstanding decisions.
+
 Maintenance follow-up (2026-12-08): [audit and cleanup record](reviews/2026-12-08-maintenance-audit.md). ZIP consistency, export asset integrity and cross-project asset ownership checks are hardened; no schema or database version change.
 
 Latest follow-up (2026-12-08): [engineering closeout ledger](reviews/2026-12-08-session-followup.md) and [director review entry](reviews/2026-12-08-director-review-entry.md). Use these to distinguish completed engineering work from outstanding external approval/trial evidence.

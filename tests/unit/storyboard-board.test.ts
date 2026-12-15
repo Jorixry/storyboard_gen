@@ -118,24 +118,35 @@ describe("roster and board commands", () => {
 
 describe("legacy localStorage import", () => {
   it("imports a v1 session (including a pre-format-migration version) as a one-shot board", async () => {
-    const { contentTemplates } = await loadRealContent();
-    for (const { legacy } of await loadRealTemplatePairs()) {
-      const fromVersion = contentTemplates.find((t) => t.id === legacy.id)!.formatMigration!
-        .fromVersion;
-      const state = createShotStateFromTemplate(
-        { ...legacy, version: fromVersion },
-        { generateId: () => "legacy-shot" },
-      );
-      const result = importLegacySession(serializeSession(state), contentTemplates, {
-        projectId: "imported",
-        roleIds: ["role-a", "role-b"],
-      });
-      expect(result.ok).toBe(true);
-      if (!result.ok) return;
-      expect(result.project.roster.map((role) => role.displayName)).toEqual(["角色 A", "角色 B"]);
-      expect(result.project.shots).toHaveLength(1);
-      expect(result.project.shots[0].legacySource).toEqual(state);
-      expect(result.project.shots[0].state.camera.position).toEqual(state.camera.position);
+    const { contentTemplates, importOnly } = await loadRealContent();
+    expect(importOnly.map((t) => [t.id, t.version, t.camera.position[1]])).toEqual([
+      ["dialogue_medium_two_shot", 3, 1.62],
+    ]);
+    for (const { legacy, content } of await loadRealTemplatePairs(true)) {
+      for (const fromVersion of [
+        content.version,
+        ...(content.formatMigration ? [content.formatMigration.fromVersion] : []),
+      ]) {
+        const state = createShotStateFromTemplate(
+          { ...legacy, version: fromVersion },
+          { generateId: () => "legacy-shot" },
+        );
+        const result = importLegacySession(
+          serializeSession(state),
+          [...contentTemplates, ...importOnly],
+          {
+            projectId: "imported",
+            roleIds: ["role-a", "role-b"],
+          },
+        );
+        expect(result.ok).toBe(true);
+        if (!result.ok) return;
+        expect(result.project.roster.map((role) => role.displayName)).toEqual(["角色 A", "角色 B"]);
+        expect(result.project.shots).toHaveLength(1);
+        expect(result.project.shots[0].legacySource).toEqual(state);
+        expect(result.project.shots[0].state.camera.position).toEqual(state.camera.position);
+        expect(result.project.shots[0].state.templateRef?.version).toBe(content.version);
+      }
     }
   });
   it("reports instead of throwing for missing, corrupt or unknown-version sessions", async () => {

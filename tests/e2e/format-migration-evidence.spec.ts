@@ -53,7 +53,11 @@ test("format-only migration renders pixel-identical white-model images (D035)", 
       await yamlFile(`tests/fixtures/legacy-templates/${id}.v${from}.yaml`),
     );
     const content = contentTemplateSchema.parse(
-      await yamlFile(`content/templates/dialogue/${id}.yaml`),
+      await yamlFile(
+        id === "dialogue_medium_two_shot"
+          ? `content/legacy-import/${id}.v3.yaml`
+          : `content/templates/dialogue/${id}.yaml`,
+      ),
     );
     expect(content.formatMigration).toEqual(expect.objectContaining({ fromVersion: from }));
     const legacyView = toLegacyShotTemplate(content)!;

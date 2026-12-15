@@ -1,6 +1,6 @@
 # Decision Log
 
-Last updated: 2026-10-25 (D048; D036–D047 implemented, external gates G1/G2/G3 pending)
+Last updated: 2026-12-15 (G1 confirmed, two G2 revisions and G3 pending)
 
 This file records decisions already settled in discussion. Codex should not reopen them during implementation unless new evidence creates a concrete conflict.
 
@@ -63,6 +63,10 @@ D036–D047 record the product direction relayed in the collaborator's 2026-10-2
 | D046 | One camera per shot; saving shot/reverse composite creates two ordered shots from component templates. Does not approve new content/geometry. | Implemented 2026-10-25 (`content/composites/shot_reverse_pair.yaml`, engineering_ready) |
 | D047 | Camera may pass above ceiling, hidden from camera view. Extra cast use rear-wall staging with one-time save reminder. Replace starts empty and overwrites original slot only on save; new storyboard has three fields, roles added in editor. High-angle preset batches remain later work. | Implemented 2026-10-25 except the high-angle preset batch (later, P12A) |
 | D048 | Technical decision (Jorixry role, 2026-10-25) implementing D041/D042/D046: content templates use **format 2** — `formatVersion: 2`, ordered `slots` (`slot_1..slot_n`, ≤3) with optional `lookAtSlot`/`role: viewer`, optional legacy `movement`, and `formatMigration {fromVersion, kind: format_only, evidence}` for D035 migrations. Prompt-semantic tokens reference slots. Legacy `character_a/b` exist only in the derived legacy view (`toLegacyShotTemplate`) used by `/dev/studio` and in the v1 migration boundary. Composites are separate files (`content/composites/`, `shot-composite.schema.json`) without geometry; an approved composite may reference only approved templates. Shot sizes gain `medium_long` (中全景) and `extreme_close_up` (大特写). P9D framing (`framing.ts`) and storyboard constraints (`storyboard-constraints.ts`, camera height up to 6 m per D047, 0.4 m camera–cast clearance) are engineering values pending director calibration. The v2 Seedance prompt text is paste-ready (no engineering header/source line); the D026 qualification travels in each export's `说明.txt`. | Implemented 2026-10-25 |
+
+## Director review · 2026-12-08 (recorded 2026-12-15)
+
+[G1/G2 · 2026-12-15](reviews/2026-12-15-g2/README.md) records KAY YAN’s written confirmation under D035 and D046. Both OTS v4 approvals stand. POV, symmetry, negative space, triangle and the reverse pair are approved at v1. The reaction v2 and medium v4 camera revisions require review. The latter is a geometry change outside D035.
 
 ## Open implementation gates
 

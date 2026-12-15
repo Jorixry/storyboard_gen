@@ -198,7 +198,7 @@ test("a current mock enhanced frame ships in the package with full provenance", 
   // The v3 diff artifact rides along and names the edit vs the template
   // defaults (medium v2 default focal is 35mm).
   const diff = entries.get("template-diff.txt")!.toString("utf8");
-  expect(diff).toContain("template=dialogue_medium_two_shot@v3");
+  expect(diff).toContain("template=dialogue_medium_two_shot@v4");
   expect(diff).toContain("camera.focalLengthMm: 35 -> 50");
   // Every hashed entry (the frame included) matches its manifest record.
   for (const file of manifest.files) {
@@ -253,5 +253,5 @@ test("safe-range feedback: an out-of-range refinement value stays visible, is no
   // Corrected in-range: the warning clears and the commit lands.
   await field.fill("2.5");
   await expect(fieldWarning).toHaveCount(0);
-  await expect(page.getByTestId("footer-camera")).toContainText("camera [2.50, 1.62, 1.50]");
+  await expect(page.getByTestId("footer-camera")).toContainText("camera [2.50, 1.42, 1.50]");
 });

@@ -1,19 +1,18 @@
 # Open Questions and Evidence Gates
 
-## 2026-12-08 follow-up
+## 2026-12-08 follow-up (historical, see updated director status below)
 
-Current engineering closeout and external owners: [session ledger](reviews/2026-12-08-session-followup.md). Hermes' acceptance of the division and repository numbering is now evidenced by the [archived receipt](references/2026-10-25-hermes/receipt.md); older entries saying all collaborator replies are pending are superseded for Hermes only. The user authorized engineering closeout and branch integration in this session. G1/G2/G3 and Salmon's personal reply remain outstanding; [one review entry](reviews/2026-12-08-director-review-entry.md) collects the required evidence. The graph's existence/source leads are established by Hermes, but its actual text/images have not been received in this workspace.
+Current engineering closeout and external owners: [session ledger](reviews/2026-12-08-session-followup.md). Hermes' acceptance of the division and repository numbering is now evidenced by the [archived receipt](references/2026-10-25-hermes/receipt.md); Salmon's [personal receipt](references/2026-12-08-salmon/receipt.md) also confirms the division, numbering and 7604c62 baseline. Older entries saying their personal replies are pending are superseded. The user authorized engineering closeout and branch integration in this session. G1/G2/G3 remain outstanding; [one review entry](reviews/2026-12-08-director-review-entry.md) collects the required evidence. The graph's existence/source leads are established by Hermes, but its actual text/images have not been received in this workspace.
 
 This list contains unresolved facts, not an invitation for Codex to guess.
 
 ## Director content
 
-- G1 PENDING (2026-10-25): the D035 format migration has been executed with numeric comparison and zero differing pixels ([evidence package](approvals/2026-10-25-format-migration-evidence.md)). OTS v4 keeps `approved` under D035; the director's acknowledgement of the evidence is outstanding. If the director objects, revert to the archived v3 YAML in `tests/fixtures/legacy-templates/`.
-- G2 PENDING: first-batch templates `reaction_close_up`, `pov_shot`, `centered_symmetry`, `negative_space`, `three_shot_triangle` (all v1) and composite `shot_reverse_pair@v1` are `engineering_ready` ([review request](reviews/2026-10-25-g2-review-request.md)). Open professional choices: reaction gaze side; symmetry facing (camera vs. each other); negative-space void direction and subject turn; triangle apex role; composite acceptance line "两镜视线在屏幕上相交". `dialogue_medium_two_shot@v3` still awaits its D030 re-review.
-- MISSING SOURCE TEXT: narrative purpose / emotional effect / when-to-use wording, rule IDs (e.g. a possible `negative_space_direction`) and acceptance wording for the five new templates are not in the repository (the complete 59-entry knowledge graph and the v2 UI mockup have not been received). Templates carry "待导演补充" placeholders and `directorRuleIds: []`; nothing was invented.
-- ENGINEERING VALUES AWAITING CALIBRATION: P9D shot-size frame heights and angle pitches (`src/domain/framing.ts`), camera height limit 6 m above the ceiling and 0.4 m camera–cast clearance (`src/domain/storyboard-constraints.ts`), creator style options (`STYLE_OPTIONS`, prompt-only) and child scale 0.72.
+- G1 confirmed and G2 partially approved. See [G1/G2 · 2026-12-15](reviews/2026-12-15-g2/README.md) for the written response, side-by-side previews and L4 sources. Review reaction v2 and medium v4 separately.
+- Awaiting director confirmation of L4 prefill and missing acceptance wording, emotional effects, and the medium chest/waist and eye-level framing discrepancy. No new rule IDs inferred.
+- No objection recorded to 0.72 child scale, shot/angle shortcuts, 6 m maximum and 0.4 m clearance. Style options remain engineering choices.
 - G3 PENDING: director trial of the new MVP ([trial guide](reviews/2026-10-25-g3-trial-guide.md)); feedback to be archived and triaged here.
-- COLLABORATION PENDING: Jorixry's answers to the task decomposition §6 ([draft reply](reviews/2026-10-25-p02-division-reply-draft.md)), Salmon/Hermes acknowledgement, and adoption of repository decision numbering (D035–D048) in collaborator documents.
+- COLLABORATION RECEIPTS RECEIVED (2026-12-08): Hermes and Salmon accepted the division and repository numbering; both originals are linked above. The prior [P0.2 draft](reviews/2026-10-25-p02-division-reply-draft.md) remains historical, not evidence of separately signed acceptance of every draft detail. New assignments follow task cards recognized by Jorixry.
 
 - ITER-01 engineering preview: child mannequin uniform scale is provisionally 0.72 (adult eye 1.56 m → child eye 1.1232 m) in `/dev/cast`; needs director visual review. This is not a professional proportion rule. Domain POV camera and renderer share these values so future prompt output must derive from the same camera.
 

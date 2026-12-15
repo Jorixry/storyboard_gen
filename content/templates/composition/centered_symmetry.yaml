@@ -1,17 +1,17 @@
 formatVersion: 2
 id: centered_symmetry
 version: 1
-reviewStatus: engineering_ready
+reviewStatus: approved
 
 display:
   nameZh: 中心对称构图
   plainDescriptionZh: 两人在画面中左右严格镜像，以后墙为对称背景，全身入画
-  narrativePurposeZh: 待导演补充（工程占位，非专业内容）
+  narrativePurposeZh: "【待导演确认】主体置于画面几何中心、两侧镜像平衡，产生秩序、仪式感与纪念碑性；也因为过于稳定，对称可以读作压抑、病态或滑稽。对称是对\"完美秩序\"的强制宣告——叙事上它属于体制、家族、权力的空间，而**打破对称**本身就是事件。"
   emotionalEffectsZh:
     - 待导演补充（工程占位，非专业内容）
-  whenToUseZh: 待导演补充（工程占位，非专业内容）
-  referenceImage: pending
-  referenceRightsNote: 参考图待登记（P9C3）；登记前须提供来源并核验权利
+  whenToUseZh: "【待导演确认】权力空间（宫殿、教堂、公司大堂）的仪式感开场；人物被体制\"框死\"的视觉隐喻；先建立对称再亲手打破它，用构图的失衡标记秩序崩塌的瞬间。"
+  referenceImage: "/reference-images/L4-10-symmetry-01.jpg"
+  referenceRightsNote: "图谱 v1.2 §4.10 标注为本项目 AI 生成（即梦），自有资产，可商用。"
 
 scene:
   presetId: dialogue_room
@@ -49,4 +49,4 @@ acceptance:
   - 人物约占画面高度三分之二（知识图谱 LS 口径，引自草案）
   - 【工程自检，待导演确认】两人 NDC x=±0.27 严格镜像；头顶 y≈0.42、脚 y≈−0.91，全身入画
 
-directorNotes: 来源为 docs/references/2026-10-22-director-iteration/2026-10-22_第一批模板3D参数草案_v0.1.md（Hermes 工程草案 v0.1，2026-10-22），经技术侧 P9C2 复核（docs/reviews/2026-10-25-p9c2-template-draft-review.md）后按原数值录入；未经导演评审，不是专业批准。待定：两人正面朝镜头（仪式感）还是侧身相对（对峙），草案取正面。 显示文案中的叙事目的、情绪效果与使用时机、directorRuleIds 与专业语义 token 尚无知识图谱原文，按规则不自行发明，待导演补充（docs/OPEN_QUESTIONS.md）。
+directorNotes: 来源为 docs/references/2026-10-22-director-iteration/2026-10-22_第一批模板3D参数草案_v0.1.md（Hermes 工程草案 v0.1，2026-10-22），经技术侧 P9C2 复核（docs/reviews/2026-10-25-p9c2-template-draft-review.md）后按原数值录入。KAY YAN 书面批准 v1 构图。见 docs/reviews/2026-12-15-g2/feedback.md（2026-12-08）。图谱预填文案另待确认。

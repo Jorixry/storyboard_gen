@@ -83,14 +83,14 @@ describe("slot application", () => {
       expect(contentTemplateToSlotPreset(content)).toEqual(legacyTemplateToSlotPreset(legacy));
     }
   });
-  it("applies POV viewer and look-at slots from the first-batch draft template", async () => {
+  it("applies POV viewer and look-at slots from the approved POV template", async () => {
     const pov = (await loadRealContent()).contentTemplates.find((t) => t.id === "pov_shot")!;
     const { state, warnings } = applySlotPreset(stateWith(2), contentTemplateToSlotPreset(pov));
     expect(warnings).toEqual([]);
     expect(state.camera.viewpointRosterId).toBe("id-0");
     expect(state.cast[1].facing).toEqual({ mode: "lookAt", rosterId: "id-0" });
     expect(state.axisRoleIds).toBeUndefined();
-    expect(state.templateRef?.reviewStatus).toBe("engineering_ready");
+    expect(state.templateRef?.reviewStatus).toBe("approved");
   });
   it("applies a three-slot template and sets the default axis to the first two roles", async () => {
     const tri = (await loadRealContent()).contentTemplates.find(

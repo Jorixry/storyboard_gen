@@ -75,7 +75,7 @@ describe("makeCloser / makeFarther — derived from the CURRENT camera/target ge
     const state = await stateFrom("dialogue_medium_two_shot");
     const next = makeFarther(state);
     expect(next.camera.position[0]).toBeCloseTo(0, 12);
-    expect(next.camera.position[1]).toBeCloseTo(1.62 + 0.2 * -0.06, 12);
+    expect(next.camera.position[1]).toBeCloseTo(1.42 + 0.2 * -0.26, 12);
     expect(next.camera.position[2]).toBeCloseTo(1.5 + 0.2 * 1.5, 12);
     expect(distance(next)).toBeCloseTo(distance(state) * 1.2, 12);
   });

@@ -45,6 +45,7 @@ import {
 
 export interface ContentValidationResult {
   /** Format-2 slot templates from files with zero issues, sorted by id (source of truth). */
+  importOnly: ContentTemplate[];
   contentTemplates: ContentTemplate[];
   /**
    * Derived legacy views (two free-facing subject slots plus movement) for the
@@ -444,6 +445,16 @@ export async function validateContent(contentDir: string): Promise<ContentValida
     }
   }
 
+  // Historical geometry is only for restoring old sessions. Never offer it as a preset.
+  const importOnly: ContentTemplate[] = [];
+  const archive = "legacy-import/dialogue_medium_two_shot.v3.yaml";
+  const archived = await validateTemplateFile(path.join(contentDir, archive), archive, {
+    validator,
+    ruleIds,
+  });
+  issues.push(...archived.issues);
+  if (archived.template) importOnly.push(archived.template);
+
   const adapterResult = await validateAdapterConfigs(
     path.join(contentDir, ADAPTER_YAML_GLOB_DIR),
     contentDir,
@@ -454,6 +465,7 @@ export async function validateContent(contentDir: string): Promise<ContentValida
   const compositeResult = await validateComposites(contentDir, templates);
   issues.push(...compositeResult.issues);
   return {
+    importOnly,
     contentTemplates: templates,
     templates: templates.flatMap((template) => toLegacyShotTemplate(template) ?? []),
     composites: compositeResult.composites,
@@ -570,6 +582,7 @@ export function compileContentToSource(
   contentTemplates: readonly ContentTemplate[],
   adapterConfigs: readonly VideoPromptAdapterConfig[],
   composites: readonly CompositeTemplate[] = [],
+  importOnly: readonly ContentTemplate[] = [],
 ): string {
   const byId = <T extends { id: string }>(a: T, b: T) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   const sortedContent = [...contentTemplates].sort(byId);
@@ -593,6 +606,7 @@ export function compileContentToSource(
       null,
       2,
     )};\n\n` +
+    `export const IMPORT_ONLY_TEMPLATES: readonly ContentTemplate[] = ${JSON.stringify(importOnly, null, 2)};\n\n` +
     `export const COMPILED_ADAPTER_CONFIGS: readonly VideoPromptAdapterConfig[] = ${JSON.stringify(
       sortedAdapters,
       null,

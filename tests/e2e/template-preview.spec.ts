@@ -1,7 +1,7 @@
 /**
  * P9C4 / G2: every content template renders a camera-view white-model image
  * and a top view. With WRITE_EVIDENCE=1 the PNG/SVG pairs and an index are
- * written to docs/reviews/2026-10-25-g2-template-preview/ for the director.
+ * written to docs/reviews/2026-12-15-g2/ for the director.
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -10,7 +10,7 @@ import { expect, test } from "@playwright/test";
 
 import { decodePng } from "../helpers/png-decode";
 
-const OUT = path.resolve(__dirname, "../../docs/reviews/2026-10-25-g2-template-preview");
+const OUT = path.resolve(__dirname, "../../docs/reviews/2026-12-15-g2");
 
 test("renders every template for the G2 director review package", async ({ page }) => {
   test.setTimeout(180_000);

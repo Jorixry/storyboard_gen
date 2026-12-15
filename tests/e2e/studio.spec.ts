@@ -34,7 +34,7 @@ const VFOV_75MM_916 = 26.991466561591626; // 2*atan(36/150), 9:16 gate
 
 /** Canonical template camera values (from the committed template YAML). */
 const OTS_A_TO_B_CAMERA: [number, number, number] = [-2.15, 1.45, 0.8];
-const MEDIUM_CAMERA: [number, number, number] = [0, 1.62, 1.5];
+const MEDIUM_CAMERA: [number, number, number] = [0, 1.42, 1.5];
 
 const SESSION_KEY = "storyboard-director.session.v1";
 
@@ -115,9 +115,8 @@ test("gallery shows the three clearly labeled development templates", async ({ p
     const card = cards.nth(index);
     await expect(card).toHaveAttribute("data-template-id", expectedIds[index]);
     await expect(card.getByText("DEVELOPMENT", { exact: true })).toBeVisible();
-    // D035 format migration (2026-10-25): medium v2 -> v3, OTS v3 -> v4
-    // (geometry unchanged; D030 / D029 values).
-    const expectedVersions = [3, 4, 4];
+    // G2 medium camera revision and D035 OTS pair.
+    const expectedVersions = [4, 4, 4];
     // D031: the OTS pair carries the 2026-10-11 written approval; the medium
     // template stays engineering_ready.
     const expectedStatuses = [
@@ -160,7 +159,7 @@ test("selecting a different template updates ShotState metadata and the camera p
   await selectTemplate(page, "dialogue_medium_two_shot");
   await waitForReadyView(page, "director");
   await expect(page.getByTestId("footer-template")).toContainText(
-    "dialogue_medium_two_shot v3 · engineering_ready",
+    "dialogue_medium_two_shot v4 · engineering_ready",
   );
   await expect(page.getByTestId("footer-camera")).toContainText("35mm");
 
@@ -200,7 +199,7 @@ test("simple controls update the camera view immediately through canonical state
   );
   // 20% closer along the current position->target geometry; target unchanged.
   expect(closer.activeCamera.position[0]).toBeCloseTo(0, 6);
-  expect(closer.activeCamera.position[1]).toBeCloseTo(1.632, 6);
+  expect(closer.activeCamera.position[1]).toBeCloseTo(1.472, 6);
   expect(closer.activeCamera.position[2]).toBeCloseTo(1.2, 6);
   const closerDistance = Math.hypot(
     0 - closer.activeCamera.position[0],

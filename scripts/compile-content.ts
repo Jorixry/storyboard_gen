@@ -27,7 +27,7 @@ import {
 async function main(): Promise<void> {
   const projectRoot = process.cwd();
   const contentDir = path.resolve(projectRoot, "content");
-  const { contentTemplates, composites, adapterConfigs, issues, templateFileCount } =
+  const { importOnly, contentTemplates, composites, adapterConfigs, issues, templateFileCount } =
     await validateContent(contentDir);
 
   if (issues.length > 0) {
@@ -40,7 +40,7 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  const source = compileContentToSource(contentTemplates, adapterConfigs, composites);
+  const source = compileContentToSource(contentTemplates, adapterConfigs, composites, importOnly);
   const target = compiledContentPath(projectRoot);
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, source, "utf8");
