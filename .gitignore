@@ -25,6 +25,8 @@ tmp/
 
 # OS/editor files
 .DS_Store
+__MACOSX/
+._*
 Thumbs.db
 .idea/
 .vscode/

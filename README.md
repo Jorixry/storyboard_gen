@@ -8,9 +8,9 @@ Create a storyboard, place up to three named standing roles and a camera in a to
 
 The October creator iteration (ITER-00–10) is implemented: ordered storyboards, five render versions per shot, IndexedDB persistence, portable `.sbproj` projects, and batch exports. Creator movement is static; legacy movement and enhanced-frame tools remain at `/dev/studio` (enhanced entry requires `?enhanced=1`).
 
-OTS templates v4 retain director approval under D035's pure-format exception. Medium two-shot v3, five new templates and the reverse-shot composite remain `engineering_ready`. G1 acknowledgement, G2 professional approval and G3 director trial are still outstanding.
+The [December 15 director review](docs/reviews/2026-12-15-g2/README.md) confirms G1. Six of eight shot templates and the reverse-shot composite have director approval. G2 still needs separate decisions on the reaction close-up v2 and medium two-shot v4. The [G3 director trial](docs/reviews/2026-10-25-g3-trial-guide.md) is pending.
 
-[2026-12-08 engineering closeout](docs/reviews/2026-12-08-session-followup.md) records 616 unit tests and 64 Google Chrome browser tests passing. [Director review entry](docs/reviews/2026-12-08-director-review-entry.md) collects the remaining external evidence. Real-user and provider effectiveness claims remain unverified.
+See [open questions](docs/OPEN_QUESTIONS.md) for outstanding evidence, including real-user validation and provider effectiveness.
 
 ## Running locally
 
@@ -29,6 +29,7 @@ The supplied `aigc_project.rar` is an audited Python proof of concept, not the p
 
 ## Read first
 
+- [Documentation index and historical records](docs/README.md)
 - [Codex instructions](AGENTS.md)
 - [Decision log](docs/DECISIONS.md)
 - [Product specification](docs/PRODUCT_SPEC.md)
@@ -38,10 +39,7 @@ The supplied `aigc_project.rar` is an audited Python proof of concept, not the p
 - [Director handoff guide](docs/DIRECTOR_HANDOFF_GUIDE.md)
 - [Workflows](docs/WORKFLOWS.md)
 - [Implementation plan](docs/IMPLEMENTATION_PLAN.md)
-- [Two-week execution plan](docs/TWO_WEEK_EXECUTION_PLAN.md)
-- [External prototype integration review](docs/AIGC_PROJECT_INTEGRATION.md)
 - [AI agent handoff](docs/AI_AGENT_HANDOFF.md)
-- [Staged Codex prompts](docs/CODEX_PROMPTS.md)
 
 ## Core workflow
 
@@ -54,6 +52,6 @@ Create storyboard -> enter empty room -> add roles/camera
 
 ## Content ownership
 
-The project initiator/director supplies and approves the director knowledge pack. Current shot examples are engineering placeholders only. The developer currently owns the development code; legal/IP terms are outside the present technical-design scope.
+The project initiator/director supplies and approves the director knowledge pack. Check each template’s `reviewStatus` and version before treating it as approved. The developer currently owns the development code. Legal and IP terms are outside the present technical-design scope.
 
-The shareable intake packet for the project initiator is under [`handoff/director/`](handoff/director/README.md).
+Use the [director intake packet](handoff/director/README.md) for new submissions. The [September returns](docs/references/2026-09-06-director/README.md) are archived for reference.

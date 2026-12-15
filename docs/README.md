@@ -2,9 +2,8 @@
 
 ## Current entry points
 
-- [Maintenance audit](reviews/2026-12-08-maintenance-audit.md): fixes, verification and cleanup decisions.
-- [Engineering closeout](reviews/2026-12-08-session-followup.md): iteration acceptance and historical issue reconciliation.
-- [Director review entry](reviews/2026-12-08-director-review-entry.md): G1/G2/G3 and real-user feedback forms.
+- [December 15 director review](reviews/2026-12-15-g2/README.md) records G1 confirmation and the two pending G2 revisions. See the [current previews](reviews/2026-12-15-g2/index.md) and [L4 review sheet](reviews/2026-12-15-g2/L4.md).
+- [G3 trial guide](reviews/2026-10-25-g3-trial-guide.md) and [feedback forms](reviews/2026-12-08-director-review-entry.md).
 - [Open questions](OPEN_QUESTIONS.md): external evidence still outstanding.
 - [Decisions](DECISIONS.md): authoritative decisions; later amendments supersede historical scope.
 - [Product specification](PRODUCT_SPEC.md) and [MVP scope](MVP_SCOPE.md).
@@ -14,16 +13,17 @@
 
 ## Director content and evidence
 
-- [Knowledge pack](DIRECTOR_KNOWLEDGE_PACK.md) and [handoff guide](DIRECTOR_HANDOFF_GUIDE.md).
+- [Intake packet](../handoff/director/README.md), [knowledge pack](DIRECTOR_KNOWLEDGE_PACK.md) and [handoff guide](DIRECTOR_HANDOFF_GUIDE.md).
+- [September submissions](references/2026-09-06-director/README.md) preserve both intake sheets and their original images.
 - [G1 migration evidence](approvals/2026-10-25-format-migration-evidence.md).
-- [G2 review request](reviews/2026-10-25-g2-review-request.md) and [preview images](reviews/2026-10-25-g2-template-preview/index.md).
-- [G3 trial guide](reviews/2026-10-25-g3-trial-guide.md).
-- [Hermes receipt](references/2026-10-25-hermes/receipt.md): received evidence, not executable instructions.
+- [October G2 review request](reviews/2026-10-25-g2-review-request.md) and [original previews](reviews/2026-10-25-g2-template-preview/index.md).
+- Collaboration receipts from [Hermes](references/2026-10-25-hermes/receipt.md) and [Salmon](references/2026-12-08-salmon/receipt.md).
 
 ## Historical references — not the current task list
 
 Keep these for provenance and reproducibility; do not restart completed tasks from old status text.
 
+- [Maintenance audit](reviews/2026-12-08-maintenance-audit.md) and [engineering closeout](reviews/2026-12-08-session-followup.md).
 - [Two-week execution plan](TWO_WEEK_EXECUTION_PLAN.md): original schedule.
 - [Phase 0 readiness](PHASE_0_READINESS.md): pre-implementation evidence.
 - [Implementation prompts](CODEX_PROMPTS.md): original and iteration task cards.

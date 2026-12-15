@@ -6,9 +6,10 @@
 AGENTS.md                  Codex scope and implementation rules
 README.md                  Human entry point
 docs/                      Product, architecture, plans and prompts
+docs/references/           Original submissions and collaboration receipts
+handoff/director/          Shareable intake form, example and instructions
 content/                   Director-authored runtime knowledge
-public/reference-images/   Approved visual shot examples
-public/3d-assets/          Generic room/mannequin GLB assets
+public/reference-images/   Reference images available to the application
 scripts/                   Content compilation and validation
 src/domain/                Framework-independent canonical types/rules
 src/content/               Compiled-content loader
@@ -20,12 +21,7 @@ tests/                     Deterministic fixtures, unit and browser tests
 .env.example               Documented names of server-side settings (no secrets)
 ```
 
-Important engineering documents inside `docs/`:
-
-- `AIGC_PROJECT_INTEGRATION.md`: external prototype inventory and selective-port boundary;
-- `TWO_WEEK_EXECUTION_PLAN.md`: day-by-day delivery plan and fallback;
-- `AI_AGENT_HANDOFF.md`: zcode writer/Codex reviewer protocol;
-- `PHASE_0_READINESS.md`: current evidence and external gates.
+Use the [director packet](../handoff/director/README.md) for new submissions. The [September archive](references/2026-09-06-director/README.md) preserves the two original returns. Runtime templates and their review status live under `content/`.
 
 `aigc_project.rar` and `tmp/` are ignored local review inputs. Neither is a runtime, build, test or content dependency. A future checkout must be able to build without them.
 
@@ -35,7 +31,8 @@ Maintenance: caches under `tmp/review/` are regenerable. Dated review logs and s
 
 ```text
 content/composites/                 composite presets (D046), shot-composite.schema.json
-content/templates/composition/      first-batch format-2 templates (engineering_ready)
+content/templates/composition/      format-2 templates with individual review status
+content/legacy-import/              older template versions for session import
 src/app/board/, src/app/edit/       creator board and shot editor routes
 src/app/dev/studio/                 legacy v1 studio (Raw / full export, movement, enhanced frame behind ?enhanced=1)
 src/app/dev/template-preview/       G2 preview harness
