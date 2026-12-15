@@ -11,6 +11,34 @@ import { readFile } from "node:fs/promises";
 import { readStoreZip } from "../helpers/zip-reader";
 import { decodePng } from "../helpers/png-decode";
 import { buildSbproj, openSbproj } from "../../src/features/storyboard-file/sbproj";
+import { SESSION_STORAGE_KEY } from "../../src/domain/session-codec";
+
+test("home imports a saved studio shot on demand and keeps the original", async ({ page }) => {
+  await page.goto("/dev/studio");
+  await page.getByTestId("select-template-dialogue_ots_a_to_b").click();
+  await expect(page.getByTestId("footer-persisted")).toContainText("已保存到此浏览器");
+  const readSession = () => page.evaluate((key) => localStorage.getItem(key), SESSION_STORAGE_KEY);
+  const original = await readSession();
+  expect(original).toContain("dialogue_ots_a_to_b");
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "导入旧版镜头" }).click();
+  await expect(page.getByTestId("board-title")).toContainText("旧版镜头");
+  await expect(page.getByTestId("cell-S01")).toBeVisible();
+  expect(await readSession()).toBe(original);
+});
+
+test("home leaves a damaged legacy session available after import fails", async ({ page }) => {
+  await page.addInitScript((key) => localStorage.setItem(key, "{broken"), SESSION_STORAGE_KEY);
+  await page.goto("/");
+  const button = page.getByRole("button", { name: "导入旧版镜头" });
+  await button.click();
+  await expect(page.getByTestId("home-status")).toContainText("旧数据已损坏");
+  await expect(button).toBeEnabled();
+  expect(await page.evaluate((key) => localStorage.getItem(key), SESSION_STORAGE_KEY)).toBe(
+    "{broken",
+  );
+});
 
 async function createBoard(page: Page, name: string) {
   await page.goto("/");

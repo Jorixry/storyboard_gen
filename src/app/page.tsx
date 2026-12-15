@@ -9,8 +9,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { COMPILED_CONTENT_TEMPLATES, IMPORT_ONLY_TEMPLATES } from "@/content/compiled-content";
-import { importLegacySession } from "@/domain/legacy-import";
 import { SESSION_STORAGE_KEY } from "@/domain/session-codec";
 import { createStoryboardProject, type StoryboardProject } from "@/domain/storyboard-project";
 import { openSbproj, SBPROJ_EXTENSION } from "@/features/storyboard-file/sbproj";
@@ -37,6 +35,7 @@ export default function Home() {
   const [status, setStatus] = useState("");
   const [form, setForm] = useState({ name: "", aspectRatio: "16:9" as "16:9" | "9:16", scene: "" });
   const [legacyAvailable, setLegacyAvailable] = useState(false);
+  const [importingLegacy, setImportingLegacy] = useState(false);
 
   async function refresh() {
     try {
@@ -126,19 +125,23 @@ export default function Home() {
   }
 
   async function importLegacy() {
-    const result = importLegacySession(
-      readLegacySession(),
-      [...COMPILED_CONTENT_TEMPLATES, ...IMPORT_ONLY_TEMPLATES],
-      {
-        projectId: newId("board"),
-        roleIds: [newId("role"), newId("role")],
-      },
-    );
-    if (!result.ok) {
-      setStatus(result.reason);
-      return;
-    }
+    setImportingLegacy(true);
     try {
+      const session = readLegacySession();
+      const [{ importLegacySession }, { COMPILED_CONTENT_TEMPLATES, IMPORT_ONLY_TEMPLATES }] =
+        await Promise.all([import("@/domain/legacy-import"), import("@/content/compiled-content")]);
+      const result = importLegacySession(
+        session,
+        [...COMPILED_CONTENT_TEMPLATES, ...IMPORT_ONLY_TEMPLATES],
+        {
+          projectId: newId("board"),
+          roleIds: [newId("role"), newId("role")],
+        },
+      );
+      if (!result.ok) {
+        setStatus(result.reason);
+        return;
+      }
       await persistAndOpen(result.project);
       setLegacyAvailable(false);
       router.push(`/board?project=${encodeURIComponent(result.project.id)}`);
@@ -146,6 +149,8 @@ export default function Home() {
       setStatus(
         `导入失败（原数据未改动）：${caught instanceof Error ? caught.message : String(caught)}`,
       );
+    } finally {
+      setImportingLegacy(false);
     }
   }
 
@@ -277,8 +282,8 @@ export default function Home() {
         <section className="home-card" data-testid="legacy-import">
           <h2>旧版单镜头</h2>
           <p>此浏览器里有旧版工作台保存的镜头，可以导入为一个新的分镜板（旧数据保留不动）。</p>
-          <button type="button" onClick={() => void importLegacy()}>
-            导入旧版镜头
+          <button type="button" disabled={importingLegacy} onClick={() => void importLegacy()}>
+            {importingLegacy ? "正在导入…" : "导入旧版镜头"}
           </button>
         </section>
       )}
