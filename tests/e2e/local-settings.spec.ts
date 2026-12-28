@@ -1,12 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-/**
- * Local generation settings page (D034). The Playwright web server points
- * PROVIDER_SETTINGS_PATH at a scratch file; when an already-running server is
- * reused (local runs) the save scenario is skipped so the developer's real
- * settings — and keys — are never overwritten. No provider is ever called.
- */
-const SCRATCH_MARKER = "e2e-provider-settings";
+const scratchPath = /[\\/]test-results[\\/]e2e-provider-settings-[\da-f-]+\.json$/;
 const FIXTURE_KEY = ["fixture", "e2e", "dash", "key", "9876"].join("-");
 
 test("settings page renders on loopback with the mock default and no key material", async ({
@@ -21,6 +15,8 @@ test("settings page renders on loopback with the mock default and no key materia
   });
   await page.goto("/settings");
   await expect(page.getByRole("heading", { name: "本地生成设置" })).toBeVisible();
+  await expect(page.getByTestId("settings-active-provider")).toContainText("mock");
+  await expect(page.getByTestId("settings-storage-path")).toHaveText(scratchPath);
   await expect(page.getByTestId("provider-settings-form")).toBeVisible();
   await expect(page.getByTestId("seedream-model")).toBeVisible();
   await expect(page.getByTestId("wanxiang-size")).toBeVisible();
@@ -47,11 +43,9 @@ test("settings writes without a same-origin Origin are refused", async ({ reques
 
 test("saving stores parameters and masks the key", async ({ page }) => {
   await page.goto("/settings");
-  const storagePath = await page.getByTestId("settings-storage-path").textContent();
-  test.skip(
-    !(storagePath ?? "").includes(SCRATCH_MARKER),
-    "reused dev server is not using the scratch settings path",
-  );
+  await expect(page.getByTestId("settings-storage-path")).toHaveText(scratchPath);
+  await expect(page.getByTestId("seedream-key-status")).toContainText("未配置");
+  await expect(page.getByTestId("wanxiang-key-status")).toContainText("未配置");
 
   // Selecting a production provider without a key warns before saving. The
   // saved provider stays "mock": the enhanced-frame specs run in parallel

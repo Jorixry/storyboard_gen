@@ -2,10 +2,7 @@
  * Production/test template-loading boundary.
  *
  * - `loadProductionTemplates` is the only production-facing entry. It returns
- *   exclusively `reviewStatus === "approved"` templates. Since the 2026-10-11
- *   written approval (D031) both OTS v3 templates are approved and load here;
- *   `dialogue_medium_two_shot` stays engineering_ready and production-hidden
- *   until its own written approval.
+ *   exclusively `reviewStatus === "approved"` templates.
  * - `loadDevelopmentTemplates` is the explicit opt-in for tests and clearly
  *   labeled development APIs: the caller must name the non-production
  *   statuses it wants; nothing is included implicitly.
@@ -40,6 +37,11 @@ export interface DevelopmentLoadOptions {
    */
   includeStatuses: readonly ReviewStatus[];
 }
+
+/** Explicit opt-in shared by the creator preview, legacy studio and director fixture. */
+export const DEVELOPMENT_PREVIEW = {
+  includeStatuses: ["engineering_ready", "approved"],
+} as const satisfies DevelopmentLoadOptions;
 
 /** Development/test loader: explicit opt-in only, sorted by id. */
 export function loadDevelopmentTemplates<T extends Reviewed>(

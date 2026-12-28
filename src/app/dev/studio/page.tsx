@@ -15,17 +15,16 @@
  * browser-local session persistence. The movement preview feeds an ephemeral
  * interpolated camera pose into the stage (temporary UI state only), and the
  * raw export freezes one validated ShotState snapshot into a five-file ZIP.
- *
- * Development boundary: the gallery lists ONLY templates loaded through the
- * explicit development opt-in (engineering_ready). The production loader
- * still returns zero templates for the current content; no template is
- * director-approved and nothing here changes that.
  */
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useStore } from "zustand/react";
 
-import { loadDevelopmentTemplates, loadProductionTemplates } from "@/content/loader";
+import {
+  DEVELOPMENT_PREVIEW,
+  loadDevelopmentTemplates,
+  loadProductionTemplates,
+} from "@/content/loader";
 import { COMPILED_SHOT_TEMPLATES } from "@/content/compiled-content";
 import { verticalFovDeg } from "@/domain/camera-math";
 import { interpolateCameraPose } from "@/domain/movement";
@@ -47,8 +46,6 @@ import {
   type PersistenceStatus,
 } from "@/state/session-persistence";
 
-const DEVELOPMENT_INCLUDE_STATUSES = ["engineering_ready", "approved"] as const;
-
 /** Non-canonical footer copy keyed by the real persistence outcome. */
 const PERSISTENCE_STATUS_COPY: Record<PersistenceStatus, string> = {
   pending: "正在确认本地保存状态…",
@@ -68,12 +65,8 @@ function EnhancedFrameGate() {
 }
 
 export default function LegacyStudio() {
-  // The gallery's explicit development opt-in, identical to the test loaders.
   const galleryTemplates = useMemo(
-    () =>
-      loadDevelopmentTemplates(COMPILED_SHOT_TEMPLATES, {
-        includeStatuses: DEVELOPMENT_INCLUDE_STATUSES,
-      }),
+    () => loadDevelopmentTemplates(COMPILED_SHOT_TEMPLATES, DEVELOPMENT_PREVIEW),
     [],
   );
   // Production boundary evidence shown in the header: the approved count.

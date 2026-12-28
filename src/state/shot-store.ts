@@ -61,11 +61,7 @@ export class NoShotStateError extends Error {
 export interface ShotStoreDeps {
   /** Compiled template universe (injected; tests pass fixtures). */
   templates: readonly ShotTemplate[];
-  /**
-   * Explicit development-loader opt-in, exactly like tests. The application
-   * gallery passes ["engineering_ready"]; the production loader is never used
-   * by this store and keeps returning zero templates for current content.
-   */
+  /** Explicit opt-in for the legacy development gallery. */
   includeStatuses: readonly ReviewStatus[];
   /** Deterministic ID factory override for tests. */
   generateId?: ShotStateIdFactory;

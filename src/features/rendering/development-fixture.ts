@@ -2,15 +2,7 @@
  * Development fixture resolution for the static director stage (Prompt 3 /
  * Phase 1 Day 3).
  *
- * Engineering-ready templates may enter the stage ONLY through this explicit
- * development path: the caller must name `engineering_ready` in
- * `includeStatuses`, exactly like tests do. The production loader keeps
- * returning zero templates for the current content, so nothing here can leak
- * into a production-facing gallery.
- *
- * Dependency-injected like src/content/loader.ts: no module-level content
- * import, keeping `npm test` independent of the generated compiled-content
- * module.
+ * The caller supplies both the templates and the statuses visible in this preview.
  */
 import { defaultShotStateIdFactory, type ShotStateIdFactory } from "@/domain/ids";
 import type { ShotState } from "@/domain/shot-state";
@@ -21,7 +13,7 @@ import { loadDevelopmentTemplates } from "@/content/loader";
 export interface DevelopmentFixtureOptions {
   /** Template to load for the stage; must be reachable through the opt-in. */
   templateId: string;
-  /** Explicit non-production statuses, mirroring DevelopmentLoadOptions. */
+  /** Explicit statuses, mirroring DevelopmentLoadOptions. */
   includeStatuses: readonly ReviewStatus[];
   /**
    * Deterministic ID factory override for tests (e.g. a shared sequence
@@ -34,7 +26,6 @@ export interface DevelopmentFixtureOptions {
 export interface DevelopmentFixture {
   template: ShotTemplate;
   shotState: ShotState;
-  /** Always false today: no template may be treated as director-approved. */
   isDirectorApproved: boolean;
 }
 

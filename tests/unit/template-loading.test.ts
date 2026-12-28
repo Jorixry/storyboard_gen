@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import type { ShotTemplate } from "@/domain/shot-template";
-import { loadDevelopmentTemplates, loadProductionTemplates } from "@/content/loader";
+import { reviewStatusSchema, type ShotTemplate } from "@/domain/shot-template";
+import {
+  DEVELOPMENT_PREVIEW,
+  loadDevelopmentTemplates,
+  loadProductionTemplates,
+} from "@/content/loader";
 import { loadRealTemplates } from "../helpers/content-test-utils";
 
 /** In-memory template with an overridable review status (canonical content untouched). */
@@ -50,9 +54,7 @@ function templateWithStatus(id: string, reviewStatus: ShotTemplate["reviewStatus
 }
 
 describe("production loader boundary", () => {
-  it("returns exactly the two approved OTS templates for the current real content", async () => {
-    // Since D031 (2026-10-11 written approval) both OTS v3 templates are
-    // approved; dialogue_medium_two_shot stays engineering_ready.
+  it("returns the approved OTS pair from the legacy-compatible templates", async () => {
     const templates = await loadRealTemplates();
     expect(templates).toHaveLength(3);
     const production = loadProductionTemplates(templates);
@@ -63,18 +65,15 @@ describe("production loader boundary", () => {
     expect(production.every((template) => template.reviewStatus === "approved")).toBe(true);
   });
 
-  it("excludes every reviewStatus except approved", () => {
-    const nonApprovedStatuses: ShotTemplate["reviewStatus"][] = [
-      "draft",
-      "engineering_placeholder",
+  it("shows only approved entries in production and adds engineering-ready entries in preview", () => {
+    const templates = reviewStatusSchema.options.map((status) =>
+      templateWithStatus(status, status),
+    );
+    expect(loadProductionTemplates(templates).map((t) => t.id)).toEqual(["approved"]);
+    expect(loadDevelopmentTemplates(templates, DEVELOPMENT_PREVIEW).map((t) => t.id)).toEqual([
+      "approved",
       "engineering_ready",
-      "director_review",
-      "deprecated",
-    ];
-    for (const status of nonApprovedStatuses) {
-      const templates = [templateWithStatus(`template_${status}`, status)];
-      expect(loadProductionTemplates(templates), status).toEqual([]);
-    }
+    ]);
   });
 
   it("includes approved templates only", () => {
@@ -90,9 +89,7 @@ describe("production loader boundary", () => {
 describe("development/test loader boundary", () => {
   it("loads all three templates only with an explicit opt-in for both statuses", async () => {
     const templates = await loadRealTemplates();
-    const loaded = loadDevelopmentTemplates(templates, {
-      includeStatuses: ["engineering_ready", "approved"],
-    });
+    const loaded = loadDevelopmentTemplates(templates, DEVELOPMENT_PREVIEW);
     expect(loaded).toHaveLength(3);
     expect(loaded.map((template) => template.id)).toEqual([
       "dialogue_medium_two_shot",
@@ -140,9 +137,7 @@ describe("development/test loader boundary", () => {
 describe("loader determinism", () => {
   it("returns templates sorted by id regardless of input order", async () => {
     const templates = (await loadRealTemplates()).slice().reverse();
-    const loaded = loadDevelopmentTemplates(templates, {
-      includeStatuses: ["engineering_ready", "approved"],
-    });
+    const loaded = loadDevelopmentTemplates(templates, DEVELOPMENT_PREVIEW);
     expect(loaded.map((template) => template.id)).toEqual([
       "dialogue_medium_two_shot",
       "dialogue_ots_a_to_b",

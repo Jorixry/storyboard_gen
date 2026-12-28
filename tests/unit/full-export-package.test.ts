@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { GenericVideoPromptAdapter } from "../../src/adapters/video-prompts/generic";
-import { SeedanceVideoPromptAdapter } from "../../src/adapters/video-prompts/seedance";
 import { fullExportManifestSchema, sha256Hex } from "../../src/domain/artifacts";
 import {
   createShotStateFromTemplate,
@@ -20,6 +18,7 @@ import {
 } from "../../src/features/export-package/template-diff";
 import { readStoreZip } from "../helpers/zip-reader";
 import { loadRealContent } from "../helpers/content-test-utils";
+import { loadRealAdapters } from "../helpers/prompt-adapters";
 
 /**
  * Full input-package assembly (Prompt 8 / Phase 2 §2.3). Every test builds
@@ -29,19 +28,6 @@ import { loadRealContent } from "../helpers/content-test-utils";
  */
 
 const FIXED_ID = "shot-prompt8-full";
-
-async function realAdapters() {
-  const { adapterConfigs } = await loadRealContent();
-  const generic = adapterConfigs.find((c) => c.id === "generic_video");
-  const target = adapterConfigs.find((c) => c.id === "seedance_video");
-  if (generic === undefined || target === undefined) {
-    throw new Error("adapter configs missing");
-  }
-  return {
-    generic: new GenericVideoPromptAdapter(generic),
-    target: new SeedanceVideoPromptAdapter(target),
-  };
-}
 
 async function otsTemplate() {
   const { templates } = await loadRealContent();
@@ -54,7 +40,7 @@ async function frozenState(): Promise<ShotState> {
 }
 
 async function compilePrompts(state: ShotState) {
-  const adapters = await realAdapters();
+  const adapters = await loadRealAdapters();
   return {
     generic: await compileVideoPrompt(state, adapters.generic),
     target: await compileVideoPrompt(state, adapters.target),

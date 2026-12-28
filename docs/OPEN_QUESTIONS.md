@@ -1,10 +1,6 @@
 # Open Questions and Evidence Gates
 
-## 2026-12-08 follow-up (historical, see updated director status below)
-
-Current engineering closeout and external owners: [session ledger](reviews/2026-12-08-session-followup.md). Hermes' acceptance of the division and repository numbering is now evidenced by the [archived receipt](references/2026-10-25-hermes/receipt.md); Salmon's [personal receipt](references/2026-12-08-salmon/receipt.md) also confirms the division, numbering and 7604c62 baseline. Older entries saying their personal replies are pending are superseded. The user authorized engineering closeout and branch integration in this session. G1/G2/G3 remain outstanding; [one review entry](reviews/2026-12-08-director-review-entry.md) collects the required evidence. The graph's existence/source leads are established by Hermes, but its actual text/images have not been received in this workspace.
-
-This list contains unresolved facts, not an invitation for Codex to guess.
+The [December 8 ledger](reviews/2026-12-08-session-followup.md) records engineering closeout and the original requests. Use the later responses below for director review. The full knowledge graph and source images remain outstanding.
 
 ## Director content
 
@@ -12,7 +8,7 @@ This list contains unresolved facts, not an invitation for Codex to guess.
 - The shared white model has consistent height and eye anchors. Its round cross-sections exaggerate depth. Changing them would affect every shot, including approved views. No global geometry change or new directing rule was authorized.
 - No objection recorded to 0.72 child scale, shot/angle shortcuts, 6 m maximum and 0.4 m clearance. Style options remain engineering choices.
 - G3 PENDING: director trial of the new MVP ([trial guide](reviews/2026-10-25-g3-trial-guide.md)); feedback to be archived and triaged here.
-- COLLABORATION RECEIPTS RECEIVED (2026-12-08): Hermes and Salmon accepted the division and repository numbering; both originals are linked above. The prior [P0.2 draft](reviews/2026-10-25-p02-division-reply-draft.md) remains historical, not evidence of separately signed acceptance of every draft detail. New assignments follow task cards recognized by Jorixry.
+- [Hermes](references/2026-10-25-hermes/receipt.md) and [Salmon](references/2026-12-08-salmon/receipt.md) accepted the division and repository numbering. The [P0.2 draft](reviews/2026-10-25-p02-division-reply-draft.md) remains historical. New assignments follow task cards recognized by Jorixry.
 
 - ITER-01 engineering preview uses uniform scale 0.72 for children (adult eye 1.56 m → child eye 1.1232 m). The director recorded no objection on December 8. The value remains an engineering approximation.
 

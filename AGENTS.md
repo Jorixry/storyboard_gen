@@ -1,6 +1,6 @@
 # Storyboard Director MVP - Codex Instructions
 
-This repository is currently a documentation-first MVP workspace. Before planning or changing code, read the following files in order:
+This repository contains the implemented creator MVP. Before planning or changing code, read the following files in order:
 
 1. `docs/DECISIONS.md`
 2. `docs/PRODUCT_SPEC.md`
@@ -90,6 +90,17 @@ After implementation:
 1. Run the relevant unit, integration and browser checks.
 2. Summarize behavior and evidence.
 3. Update the relevant documentation if a decision or data shape changed.
+
+### Maintenance
+
+Use [ITER-10 gardener review](docs/WORKFLOWS.md#gardener-review) for recurring issues. Start with `npm run garden` for read-only Git checks. Run `npm run verify` for integrated acceptance.
+
+| Rule                                                                  | Enforcement                                                                                        |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Unit tests work without generated content                             | ESLint `no-restricted-imports` for tests and helpers. Use `loadRealContent` or `loadRealAdapters`. |
+| Development previews explicitly opt in. Production requires approval. | `src/content/loader.ts`, `template-loading.test.ts` and `creator-flow.spec.ts`                     |
+| Browser tests own a mock server and scratch settings                  | `playwright.config.ts` and `local-settings.spec.ts`                                                |
+| Archives preserve links and the reading list                          | `documentation.test.ts`                                                                            |
 
 <!-- BEGIN:nextjs-agent-rules -->
 

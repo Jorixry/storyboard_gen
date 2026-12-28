@@ -4,7 +4,25 @@
 
 Home → create (name/aspect/scene description) → empty-room editor → choose/create cast → optional template → top-view/camera refinement → render version → save selected version to board → reorder/edit/replace/delete → export selected shots/group/all as white-model images and Seedance prompts. Save/open `.sbproj` for portability. Replace only overwrites on save; cancel preserves the old shot. Nine-cell groups derive from shot order. Enhanced-frame and movement-preview steps in the historical workflow below no longer belong to the creator target.
 
-Execute [ITER-* work packets](ITERATION_2026_10_PLAN.md), retaining original Prompt 9 for user validation. Professional approval still follows the content workflow below, with D035's pure-format exception. Actual implementation and external gates are tracked separately.
+The [iteration plan](ITERATION_2026_10_PLAN.md) records engineering delivery. Follow the [director handoff](DIRECTOR_HANDOFF_GUIDE.md) for content decisions and D035 exceptions. Record the [G3 trial](reviews/2026-10-25-g3-trial-guide.md) separately from Prompt 9 user validation.
+
+## Gardener review
+
+Use ITER-10 / P11E after a batch of changes or when the same correction comes up again. Keep one writer per worktree.
+
+1. Run `npm run garden` at the repository root. It reports Git status, worktrees, a **dry run** of stale registration pruning, recent commits and whitespace errors. Check untracked work and inspect relevant diffs, PR feedback and dated reviews before choosing a change.
+2. Find two instances of the same mistake. Reproduce one and save the failure. Prefer one shared implementation or a narrower type. If the error can still recur, add a lint diagnostic that names the fix or a test for visible behavior. Use instructions for decisions that need judgment.
+3. Check the same example before and after the change. Run the relevant checks below, then `npm run verify` for integrated acceptance. Leave `WRITE_EVIDENCE` unset. Inspect any changed screenshots and keep approval decisions with the director.
+4. Hand off the diff, failure and passing evidence, skips, costs and outstanding decisions for [independent review](AI_AGENT_HANDOFF.md). Update the current entry once and link dated evidence. Move superseded working notes out of the active handoff.
+
+| What changed | Focused check | Evidence to inspect |
+| --- | --- | --- |
+| Templates, presets or import history | `npm run validate:content` and `npm test -- template-loading shot-template-validation storyboard-board` | Validation failures, approval boundary and old version recovery |
+| Creator, storage or exports | `npm run build` then `npm run test:e2e -- creator-flow storyboard-persistence` | Render selection, downloaded files, reopen and failed save |
+| Legacy exports or D035 migration | `npm run build` then `npm run test:e2e -- studio raw-export full-export format-migration-evidence` | Visual baselines, manifest and pixel comparison |
+| Documentation or archival | `npm test -- documentation` | Reading-list paths and relative Markdown file links |
+
+For cleanup, compare each candidate with its owner and consumers. Rebuild caches only after checking for active tools. Compare duplicates by relative path and hash. Move unique local evidence to the [local archive](PROJECT_STRUCTURE.md). Check resolved paths, links, nested repositories and tracked files before a move or removal. Inspect a missing worktree’s index and commit reachability before pruning its registration. Keep current deliveries, personal files, source receipts, approvals, import fixtures and the quarantined prototype.
 
 ## Historical workflows
 
@@ -103,14 +121,3 @@ Aggregate:
 - completion without developer assistance;
 - reuse intent on a named real project;
 - repeated blockers and template gaps.
-
-## 6. Codex development workflow
-
-1. Start with `AGENTS.md` and one task from `docs/IMPLEMENTATION_PLAN.md`.
-2. Read only the referenced domain/content files required for that task.
-3. State scope and expected file changes.
-4. Implement the smallest vertical behavior.
-5. Run deterministic tests and visual/browser QA where relevant.
-6. Report evidence and remaining risks.
-7. Update documentation when data shapes or decisions change.
-8. Stop before the next staged prompt; do not silently implement later scope.

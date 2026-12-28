@@ -3,7 +3,8 @@
 ## Current entry points
 
 - [December 28 G2 review packet](reviews/2026-12-28-g2/README.md) covers the adult mannequin check, medium v5 comparison and reaction v2 approval. See the [current previews](reviews/2026-12-28-g2/index.md), [confirmed L4 entries](reviews/2026-12-28-g2/L4.md) and [previous submission](reviews/2026-12-15-g2/README.md).
-- [G3 trial guide](reviews/2026-10-25-g3-trial-guide.md) and [feedback forms](reviews/2026-12-08-director-review-entry.md).
+- [G3 trial guide and feedback form](reviews/2026-10-25-g3-trial-guide.md). Use the [pilot worksheet](reviews/2026-12-08-director-review-entry.md#真实效果验证每位参与者一份) for the separate real-user study.
+- [Gardener review](WORKFLOWS.md#gardener-review) covers recurring mistakes, cleanup and verification. See the [December 28 maintenance record](reviews/2026-12-28-gardener.md).
 - [Open questions](OPEN_QUESTIONS.md): external evidence still outstanding.
 - [Decisions](DECISIONS.md): authoritative decisions; later amendments supersede historical scope.
 - [Product specification](PRODUCT_SPEC.md) and [MVP scope](MVP_SCOPE.md).
@@ -25,10 +26,10 @@ Keep these for provenance and reproducibility; do not restart completed tasks fr
 
 - [Maintenance audit](reviews/2026-12-08-maintenance-audit.md) and [engineering closeout](reviews/2026-12-08-session-followup.md).
 - [Two-week execution plan](TWO_WEEK_EXECUTION_PLAN.md): original schedule.
-- [Phase 0 readiness](PHASE_0_READINESS.md): pre-implementation evidence.
+- [Phase 0 readiness](archive/PHASE_0_READINESS.md) and [early agent handoffs](archive/AI_AGENT_HANDOFF_2026-10.md).
 - [Implementation prompts](CODEX_PROMPTS.md): original and iteration task cards.
-- [Placeholder catalog](SHOT_TEMPLATE_EXAMPLES.md): proposals, not approved runtime content.
+- [Placeholder catalog](archive/SHOT_TEMPLATE_EXAMPLES.md) preserves the early proposals.
 - [Prototype integration review](AIGC_PROJECT_INTEGRATION.md): quarantine and selective-port rules.
-- [Provider spike](PROVIDER_SPIKE.md) and [Prompt 7 acceptance](PROMPT7_ACCEPTANCE.md): dated findings.
+- [Provider spike](PROVIDER_SPIKE.md) and [Prompt 7 acceptance](archive/PROMPT7_ACCEPTANCE.md).
 
 `AGENTS.md` remains the required implementation reading order. Approval records, source receipts, migration fixtures and linked evidence must not be deleted merely because the corresponding engineering task is complete.

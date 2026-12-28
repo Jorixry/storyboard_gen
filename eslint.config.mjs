@@ -14,6 +14,23 @@ const eslintConfig = tseslint.config(
   next.configs["core-web-vitals"],
   reactHooks.configs.flat.recommended,
   {
+    files: ["tests/{unit,helpers}/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["**/content/compiled-content", "**/content/compiled-content.*"],
+              message:
+                "This file is absent on a fresh checkout. Use loadRealContent() or loadRealAdapters() from tests/helpers.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     ignores: [
       "node_modules/**",
       ".next/**",

@@ -2,9 +2,9 @@
 
 ## Active development plan
 
-As of 2026-10-23, execute [the director-feedback iteration plan](ITERATION_2026_10_PLAN.md), ITER-00 through ITER-10, under D036–D047. The developer authorized proceeding with this plan. The original milestones and the D035-only packet below remain historical records; their statements that the broader iteration is not enacted apply only to that earlier packet.
+The [creator iteration](ITERATION_2026_10_PLAN.md) is implemented. Use ITER-10 / P11E for [maintenance and verification](WORKFLOWS.md#gardener-review). Track the outstanding director review and trial in [Open Questions](OPEN_QUESTIONS.md). Prompt 9 covers real-user validation once baseline data is available.
 
-## Planning basis
+## Historical planning basis and milestones
 
 ### 2026-10-23 scoped follow-up: approval evidence (Phase 0.1)
 

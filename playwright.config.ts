@@ -1,4 +1,8 @@
+import { randomUUID } from "node:crypto";
 import { defineConfig, devices } from "@playwright/test";
+
+const port = 3100;
+const baseURL = `http://127.0.0.1:${port}`;
 
 /**
  * Browser-test foundation. Latest desktop Chrome only, per MVP decision D011.
@@ -25,16 +29,23 @@ export default defineConfig({
   use: {
     ...devices["Desktop Chrome"],
     channel: "chrome",
-    baseURL: "http://127.0.0.1:3000",
+    baseURL,
   },
   webServer: {
-    // The server binds 127.0.0.1 only (D034: the local settings page must not
-    // be reachable from the network).
-    command: "npm run start",
-    url: "http://127.0.0.1:3000",
-    // Browser tests never touch the developer's real .local settings (keys).
-    env: { PROVIDER_SETTINGS_PATH: "test-results/e2e-provider-settings.json" },
-    reuseExistingServer: !process.env.CI,
+    // Reusing a developer's server bypasses these overrides. File settings
+    // take precedence over the environment, so each run gets a fresh path.
+    command: `npm run start -- --port ${port}`,
+    url: baseURL,
+    reuseExistingServer: false,
+    env: {
+      PROVIDER_SETTINGS_PATH: `test-results/e2e-provider-settings-${randomUUID()}.json`,
+      IMAGE_PROVIDER: "mock",
+      ARK_API_KEY: "",
+      DASHSCOPE_API_KEY: "",
+      DASHSCOPE_BASE_URL: "",
+      SEEDREAM_MODEL: "",
+      SEEDREAM_SIZE: "",
+    },
     timeout: 180_000,
   },
 });

@@ -1,5 +1,7 @@
 # Two-Week MVP Execution Plan
 
+> Historical delivery schedule. The [creator iteration](ITERATION_2026_10_PLAN.md) supersedes the single-shot milestones below. Use the [active handoff](AI_AGENT_HANDOFF.md) for current tasks and review responsibilities.
+
 Last updated: 2026-09-05
 
 ## Commitment and interpretation

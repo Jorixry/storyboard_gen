@@ -3,21 +3,17 @@
 /**
  * Static director stage page (Prompt 3 / Phase 1 Day 3).
  *
- * Loads ONE clearly labeled development fixture (an `engineering_ready`
- * template) through the explicit development loader opt-in — never the
- * production loader — and projects the resulting canonical ShotState into the
- * 3D stage. This page is a development surface, not the Prompt 4 gallery:
- * there is no template selection, no editable controls, no persistence.
+ * Projects one development fixture into the 3D stage without editing or persistence.
  */
 import { useMemo, useState } from "react";
 
 import { COMPILED_SHOT_TEMPLATES } from "@/content/compiled-content";
+import { DEVELOPMENT_PREVIEW } from "@/content/loader";
 import { verticalFovDeg } from "@/domain/camera-math";
 import { DirectorStage, type DirectorStageView } from "@/features/rendering/DirectorStage";
 import { resolveDevelopmentFixture } from "@/features/rendering/development-fixture";
 
 const DEVELOPMENT_FIXTURE_TEMPLATE_ID = "dialogue_ots_a_to_b";
-const DEVELOPMENT_FIXTURE_INCLUDE_STATUSES = ["engineering_ready", "approved"] as const;
 
 const VIEW_HELP: Record<DirectorStageView, string> = {
   director:
@@ -35,7 +31,7 @@ export default function DirectorStagePage() {
     () =>
       resolveDevelopmentFixture(COMPILED_SHOT_TEMPLATES, {
         templateId: DEVELOPMENT_FIXTURE_TEMPLATE_ID,
-        includeStatuses: DEVELOPMENT_FIXTURE_INCLUDE_STATUSES,
+        ...DEVELOPMENT_PREVIEW,
       }),
     [],
   );

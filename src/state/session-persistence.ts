@@ -60,9 +60,7 @@ function clearSessionKey(storage: SessionStorage): void {
  * Returns null (and clears the key best-effort) when the data is malformed,
  * from an unknown envelope version, schema-invalid, or does not match the
  * current compiled content: the template must exist with the SAME id, version
- * AND reviewStatus. A forged `approved` (or any drifted status) therefore
- * never restores — the current content still has no director-approved
- * template, so nothing persisted can claim otherwise.
+ * AND reviewStatus. A persisted session cannot grant approval.
  */
 export function readPersistedSession(
   storage: SessionStorage,

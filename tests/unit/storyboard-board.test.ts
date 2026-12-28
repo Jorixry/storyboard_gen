@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { SeedanceVideoPromptAdapter } from "@/adapters/video-prompts/seedance";
-import { COMPILED_ADAPTER_CONFIGS } from "@/content/compiled-content";
 import { sha256Hex } from "@/domain/artifacts";
 import { importLegacySession } from "@/domain/legacy-import";
 import { serializeSession } from "@/domain/session-codec";
@@ -28,10 +26,9 @@ import { readStoreZipEntries, isSafeEntryName } from "@/features/export-package/
 import { buildStoreZip } from "@/features/export-package/zip-store";
 import { buildSbproj, openSbproj, sbprojFileName } from "@/features/storyboard-file/sbproj";
 import { loadRealContent, loadRealTemplatePairs } from "../helpers/content-test-utils";
+import { loadRealAdapters } from "../helpers/prompt-adapters";
 
-const adapter = new SeedanceVideoPromptAdapter(
-  COMPILED_ADAPTER_CONFIGS.find((config) => config.id === "seedance_video")!,
-);
+const { target: adapter } = await loadRealAdapters();
 const PNG = (seed: number) =>
   new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, seed, seed + 1, seed + 2]);
 

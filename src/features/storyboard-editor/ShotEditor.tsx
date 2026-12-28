@@ -16,7 +16,11 @@ import {
   COMPILED_COMPOSITES,
   COMPILED_CONTENT_TEMPLATES,
 } from "@/content/compiled-content";
-import { loadDevelopmentTemplates, loadProductionTemplates } from "@/content/loader";
+import {
+  DEVELOPMENT_PREVIEW,
+  loadDevelopmentTemplates,
+  loadProductionTemplates,
+} from "@/content/loader";
 import { sha256Hex } from "@/domain/artifacts";
 import {
   CAMERA_ANGLES,
@@ -151,18 +155,14 @@ export function ShotEditor({
   const templates = useMemo(
     () =>
       devTemplates
-        ? loadDevelopmentTemplates(COMPILED_CONTENT_TEMPLATES, {
-            includeStatuses: ["approved", "engineering_ready"],
-          })
+        ? loadDevelopmentTemplates(COMPILED_CONTENT_TEMPLATES, DEVELOPMENT_PREVIEW)
         : loadProductionTemplates(COMPILED_CONTENT_TEMPLATES),
     [devTemplates],
   );
   const composites = useMemo(
     () =>
       devTemplates
-        ? loadDevelopmentTemplates(COMPILED_COMPOSITES, {
-            includeStatuses: ["approved", "engineering_ready"],
-          })
+        ? loadDevelopmentTemplates(COMPILED_COMPOSITES, DEVELOPMENT_PREVIEW)
         : loadProductionTemplates(COMPILED_COMPOSITES),
     [devTemplates],
   );

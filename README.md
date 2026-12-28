@@ -23,7 +23,13 @@ The dev and production servers bind `127.0.0.1` only. Open `http://localhost:300
 
 Image-provider settings (D034): open `http://localhost:3000/settings` — available on localhost only — to select the active image provider, write API keys, choose a model and tune documented parameters. Values are stored server-side in the git-ignored `.local/provider-settings.json` and override `.env.local` (see `.env.example`). Keys are never sent back to the browser. Real providers bill per generation.
 
-Browser tests use installed Google Chrome (`channel: "chrome"`); build before running them. Checks: `npm run typecheck`, `npm run lint`, `npm test`, `npm run test:e2e`, `npm run build`.
+`npm run dev` compiles validated YAML on startup. After editing content, run `npm run compile:content` or restart the dev server. Unit tests read validated inputs directly.
+
+## Maintenance and verification
+
+- `npm run garden` gives a read-only Git overview, including a dry run of worktree pruning. Follow the [gardener review](docs/WORKFLOWS.md#gardener-review) to investigate recurring failures or archive files.
+- `npm run verify` runs lint, formatting checks, unit tests, a validated production build, TypeScript and desktop Chrome tests without retries. Install Google Chrome and leave port 3100 free. Playwright starts its own loopback server with a mock provider and disposable settings.
+- For a focused browser run, use `npm run build` followed by `npm run test:e2e -- creator-flow`. Keep `WRITE_EVIDENCE` unset during verification to preserve archived images.
 
 The supplied `aigc_project.rar` is an audited Python proof of concept, not the product scaffold. It is intentionally ignored and must be selectively ported according to the integration review.
 

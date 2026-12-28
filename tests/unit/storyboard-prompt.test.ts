@@ -1,7 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { COMPILED_ADAPTER_CONFIGS } from "@/content/compiled-content";
-import { GenericVideoPromptAdapter } from "@/adapters/video-prompts/generic";
-import { SeedanceVideoPromptAdapter } from "@/adapters/video-prompts/seedance";
 import {
   assertStoryboardPromptSource,
   normalizeStoryboardShot,
@@ -11,13 +8,9 @@ import { createEmptyStoryboardShot, type StoryboardShotState } from "@/domain/st
 import { applySlotPreset, legacyTemplateToSlotPreset } from "@/domain/slot-preset";
 import { compileStoryboardVideoPrompt } from "@/features/prompt-compiler/compile";
 import { loadRealTemplates } from "../helpers/content-test-utils";
+import { loadRealAdapters } from "../helpers/prompt-adapters";
 
-const seedance = new SeedanceVideoPromptAdapter(
-  COMPILED_ADAPTER_CONFIGS.find((config) => config.id === "seedance_video")!,
-);
-const generic = new GenericVideoPromptAdapter(
-  COMPILED_ADAPTER_CONFIGS.find((config) => config.id === "generic_video")!,
-);
+const { target: seedance, generic } = await loadRealAdapters();
 function stateWith(count: number): StoryboardShotState {
   const state = createEmptyStoryboardShot({
     id: "s",

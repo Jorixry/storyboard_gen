@@ -1,6 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { COMPILED_ADAPTER_CONFIGS } from "@/content/compiled-content";
-import { SeedanceVideoPromptAdapter } from "@/adapters/video-prompts/seedance";
 import {
   addRenderVersion,
   appendStoryboardShot,
@@ -15,10 +13,9 @@ import {
   updateStoryboardShot,
   type StoryboardProject,
 } from "@/domain/storyboard-project";
+import { loadRealAdapters } from "../helpers/prompt-adapters";
 
-const adapter = new SeedanceVideoPromptAdapter(
-  COMPILED_ADAPTER_CONFIGS.find((config) => config.id === "seedance_video")!,
-);
+const { target: adapter } = await loadRealAdapters();
 const create = () =>
   createStoryboardProject({
     id: "project",
