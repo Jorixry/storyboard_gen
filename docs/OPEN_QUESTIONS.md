@@ -8,13 +8,15 @@ This list contains unresolved facts, not an invitation for Codex to guess.
 
 ## Director content
 
-- G1 confirmed and G2 partially approved. See [G1/G2 · 2026-12-15](reviews/2026-12-15-g2/README.md) for the written response, side-by-side previews and L4 sources. Review reaction v2 and medium v4 separately.
-- Awaiting director confirmation of L4 prefill and missing acceptance wording, emotional effects, and the medium chest/waist and eye-level framing discrepancy. No new rule IDs inferred.
+- G1 confirmed. [G2 · 2026-12-28](reviews/2026-12-28-g2/README.md) records the reaction v2 approval, all eight L4 confirmations and the adult model check. The only outstanding G2 shot is `dialogue_medium_two_shot@v5`. Does the smaller projected size work? Should the crop stay near the waist or return to D030’s chest framing? Is the 3.6° upward pitch acceptable or should the axis be horizontal as in the comparison?
+- The shared white model has consistent height and eye anchors. Its round cross-sections exaggerate depth. Changing them would affect every shot, including approved views. No global geometry change or new directing rule was authorized.
 - No objection recorded to 0.72 child scale, shot/angle shortcuts, 6 m maximum and 0.4 m clearance. Style options remain engineering choices.
 - G3 PENDING: director trial of the new MVP ([trial guide](reviews/2026-10-25-g3-trial-guide.md)); feedback to be archived and triaged here.
 - COLLABORATION RECEIPTS RECEIVED (2026-12-08): Hermes and Salmon accepted the division and repository numbering; both originals are linked above. The prior [P0.2 draft](reviews/2026-10-25-p02-division-reply-draft.md) remains historical, not evidence of separately signed acceptance of every draft detail. New assignments follow task cards recognized by Jorixry.
 
-- ITER-01 engineering preview: child mannequin uniform scale is provisionally 0.72 (adult eye 1.56 m → child eye 1.1232 m) in `/dev/cast`; needs director visual review. This is not a professional proportion rule. Domain POV camera and renderer share these values so future prompt output must derive from the same camera.
+- ITER-01 engineering preview uses uniform scale 0.72 for children (adult eye 1.56 m → child eye 1.1232 m). The director recorded no objection on December 8. The value remains an engineering approximation.
+
+### Historical director questions (superseded by the status above)
 
 - Iteration tracking (2026-10-23): D036–D047 record the developer-authorized target and [ITER-*](ITERATION_2026_10_PLAN.md) tracks execution. Task decomposition v1.0 and the original 10-22 reply have been found/read; v2 mockup and complete knowledge graph are still missing. Baseline ancestry is resolved (`37e44af` → `0e16813`); collaborator work allocation/acknowledgment and new-template professional choices remain open. Earlier “broader scope remains to reconcile” notes describe the D035-only packet.
 

@@ -139,10 +139,15 @@ export const compositeTemplateSchema = z
     id: templateIdSchema,
     version: z.number().int().min(1),
     reviewStatus: reviewStatusSchema,
-    display: z.strictObject({
-      nameZh: z.string().min(1),
-      plainDescriptionZh: z.string().min(1),
-    }),
+    display: templateDisplaySchema
+      .pick({
+        nameZh: true,
+        plainDescriptionZh: true,
+        narrativePurposeZh: true,
+        emotionalEffectsZh: true,
+        whenToUseZh: true,
+      })
+      .partial({ narrativePurposeZh: true, emotionalEffectsZh: true, whenToUseZh: true }),
     components: z.array(templateIdSchema).min(2),
     acceptance: z.array(z.string().min(1)).min(1),
     directorNotes: z.string().optional(),

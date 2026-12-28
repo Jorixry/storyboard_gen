@@ -60,6 +60,20 @@ async function render(page: Page, expectedCount: number) {
   await expect(page.getByTestId(`version-${expectedCount}`)).toBeVisible({ timeout: 45_000 });
 }
 
+test("G2 releases reaction v2 while medium v5 is available only for review", async ({ page }) => {
+  await createBoard(page, "模板审核");
+  const select = page.getByTestId("template-select");
+  await expect(select.locator('option[value="dialogue_medium_two_shot"]')).toHaveCount(0);
+  await addRole(page, "林风");
+  await select.selectOption("reaction_close_up");
+  await expect(page.getByTestId("template-badge")).toContainText("reaction_close_up@v2");
+  await expect(page.getByTestId("template-badge")).toContainText("已批准");
+  await page.goto(`${page.url()}&dev=1`);
+  await select.selectOption("dialogue_medium_two_shot");
+  await expect(page.getByTestId("template-badge")).toContainText("dialogue_medium_two_shot@v5");
+  await expect(page.getByTestId("template-badge")).toContainText("未经导演批准");
+});
+
 test("replacement composite survives a failed save and stays adjacent after retry", async ({
   page,
 }) => {

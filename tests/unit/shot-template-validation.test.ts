@@ -1,8 +1,20 @@
-import { MANNEQUIN } from "../../src/features/rendering/stage-projection";
-import { activeVerticalGateMm } from "../../src/domain/camera-math";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { loadRealContent, loadRealTemplates, validateFixture } from "../helpers/content-test-utils";
+import { loadCompositeSchema } from "../../scripts/lib/content-validation";
+import { activeVerticalGateMm } from "../../src/domain/camera-math";
+import { compositeTemplateSchema } from "../../src/domain/content-template";
+import { ADULT_HEAD_TOP_M } from "../../src/domain/framing";
+import { ADULT_EYE_HEIGHT_M, CAST_HEIGHT_SCALE } from "../../src/domain/storyboard-shot";
+import { MANNEQUIN } from "../../src/features/rendering/stage-projection";
+import {
+  loadRealContent,
+  loadRealTemplates,
+  projectRoot,
+  realContentDir,
+  validateFixture,
+} from "../helpers/content-test-utils";
 
 /**
  * Content-pipeline validation tests: the three real YAML templates must stay
@@ -24,7 +36,7 @@ describe("real repository content", () => {
   it("keeps templates at their current versions and review statuses", async () => {
     const { contentTemplates } = await loadRealContent();
     const expectedVersions: Record<string, number> = {
-      dialogue_medium_two_shot: 4,
+      dialogue_medium_two_shot: 5,
       dialogue_ots_a_to_b: 4,
       dialogue_ots_b_to_a: 4,
       centered_symmetry: 1,
@@ -39,6 +51,7 @@ describe("real repository content", () => {
       "centered_symmetry",
       "negative_space",
       "pov_shot",
+      "reaction_close_up",
       "three_shot_triangle",
     ]);
     expect(contentTemplates.map((template) => template.id).sort()).toEqual(
@@ -80,11 +93,88 @@ describe("real repository content", () => {
     expect(offset).toBeLessThan(10);
   });
 
-  it("keeps the revised medium camera static at 1.42m", async () => {
-    const shot = (await loadRealTemplates()).find((t) => t.id === "dialogue_medium_two_shot")!;
-    for (const pose of [shot.camera, shot.movement.start, shot.movement.end]) {
-      expect(pose.position).toEqual([0, 1.42, 1.5]);
-      expect(pose.target).toEqual([0, 1.68, 0]);
+  it("aligns the adult stage dimensions with framing and POV without rescaling the mannequin", () => {
+    expect(CAST_HEIGHT_SCALE.adult).toBe(1);
+    const { baseDisc, head, torso, faceMarker } = MANNEQUIN;
+    expect(baseDisc.centerY - baseDisc.heightY / 2).toBe(0);
+    expect(head.centerY + head.radius).toBeCloseTo(ADULT_HEAD_TOP_M, 10);
+    expect(head.centerY).toBe(ADULT_EYE_HEIGHT_M);
+    expect(faceMarker.offset[1]).toBe(ADULT_EYE_HEIGHT_M);
+    expect([ADULT_HEAD_TOP_M, ADULT_EYE_HEIGHT_M, head.radius * 2, torso.radius * 2]).toEqual([
+      1.67, 1.56, 0.22, 0.34,
+    ]);
+  });
+
+  it("widens the static medium from v4 without changing the cast, camera height or lens", async () => {
+    const { contentTemplates, importOnly } = await loadRealContent();
+    const shot = contentTemplates.find((t) => t.id === "dialogue_medium_two_shot")!;
+    const v4 = importOnly.find((t) => t.id === shot.id && t.version === 4)!;
+    expect(v4.camera.position).toEqual([0, 1.42, 1.5]);
+    expect(v4.camera.target).toEqual([0, 1.68, 0]);
+    expect(shot.slots).toEqual(v4.slots);
+    expect(shot.scene).toEqual(v4.scene);
+    expect(shot.movement?.type).toBe("static");
+    for (const pose of [shot.camera, shot.movement?.start, shot.movement?.end]) {
+      expect(pose?.position).toEqual([0, 1.42, 2.25]);
+      expect(pose?.target).toEqual([0, ADULT_EYE_HEIGHT_M, 0]);
+      expect(pose?.focalLengthMm).toBe(35);
+    }
+    expect(shot.promptSemantics.composition).toContain("waist_up_framing");
+    expect(shot.promptSemantics.composition).not.toContain("side_eye_level_view");
+    expect(shot.promptSemantics.optics).not.toContain("eye_level");
+  });
+
+  it("maps all eight signed L4 entries verbatim, including both OTS directions and the pair", async () => {
+    const { contentTemplates, composites } = await loadRealContent();
+    const reviews = path.join(projectRoot, "docs/reviews");
+    const feedback = await readFile(path.join(reviews, "2026-12-28-g2/feedback.md"), "utf8");
+    const prefill = await readFile(path.join(reviews, "2026-12-15-g2/L4.md"), "utf8");
+    const entries = prefill.split(/^## /m).slice(1, 9);
+    expect(entries).toHaveLength(8);
+    const templates = [...contentTemplates, ...composites];
+    const mapped = new Set<string>();
+    for (const entry of entries) {
+      const [, section, names] = entry.match(/^(4\.\d+) (.+)/)!;
+      const purpose = entry.match(/^\*\*叙事目的\*\*　(.+)/m)![1];
+      const use = entry.match(/^\*\*使用时机\*\*　(.+)/m)![1];
+      const effect = feedback
+        .split(/\r?\n/)
+        .find((line) => line.startsWith(`- **${section} `))!
+        .split("**：")[1];
+      for (const id of names.split(" / ")) {
+        const template = templates.find((t) => t.id === id)!;
+        mapped.add(id);
+        expect(template.display.narrativePurposeZh).toBe(purpose);
+        expect(template.display.whenToUseZh).toBe(use);
+        expect(template.display.emotionalEffectsZh).toEqual([effect]);
+        if (entry.includes("该条未单列")) {
+          expect(purpose + use).toContain(template.acceptance[0]);
+          expect(template.acceptance.join("")).not.toMatch(/待导演|工程自检/);
+        }
+      }
+    }
+    expect(mapped).toEqual(new Set(templates.map((t) => t.id)));
+  });
+
+  it("accepts legacy composite display fields but rejects malformed L4 data in both schemas", async () => {
+    const validate = await loadCompositeSchema(realContentDir);
+    const {
+      composites: [pair],
+    } = await loadRealContent();
+    const { nameZh, plainDescriptionZh } = pair.display;
+    const old = { ...pair, display: { nameZh, plainDescriptionZh } };
+    expect(validate(old)).toBe(true);
+    expect(compositeTemplateSchema.safeParse(old).success).toBe(true);
+    for (const invalid of [
+      { emotionalEffectsZh: [] },
+      { emotionalEffectsZh: [""] },
+      { whenToUseZh: "" },
+      { narrativePurposeZh: "" },
+      { camera: {} },
+    ]) {
+      const bad = { ...pair, display: { ...pair.display, ...invalid } };
+      expect(validate(bad)).toBe(false);
+      expect(compositeTemplateSchema.safeParse(bad).success).toBe(false);
     }
   });
 

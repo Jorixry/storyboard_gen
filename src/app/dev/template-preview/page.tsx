@@ -17,7 +17,7 @@ import { TopView } from "@/features/storyboard-editor/TopView";
 
 declare global {
   interface Window {
-    __PREVIEW_RESULTS__?: Record<string, string>;
+    __PREVIEW_RESULTS__?: Record<string, { png: string; state: StoryboardShotState }>;
   }
 }
 
@@ -56,11 +56,14 @@ export default function TemplatePreviewPage() {
   const nextState = next ? states[templates.indexOf(next)] : null;
   const onComplete = useCallback(
     (png: Uint8Array) => {
-      if (!next) return;
-      window.__PREVIEW_RESULTS__ = { ...window.__PREVIEW_RESULTS__, [next.id]: toBase64(png) };
+      if (!next || !nextState) return;
+      window.__PREVIEW_RESULTS__ = {
+        ...window.__PREVIEW_RESULTS__,
+        [next.id]: { png: toBase64(png), state: nextState },
+      };
       setImages((current) => ({ ...current, [next.id]: png }));
     },
-    [next],
+    [next, nextState],
   );
 
   return (

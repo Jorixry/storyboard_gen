@@ -447,13 +447,23 @@ export async function validateContent(contentDir: string): Promise<ContentValida
 
   // Historical geometry is only for restoring old sessions. Never offer it as a preset.
   const importOnly: ContentTemplate[] = [];
-  const archive = "legacy-import/dialogue_medium_two_shot.v3.yaml";
-  const archived = await validateTemplateFile(path.join(contentDir, archive), archive, {
-    validator,
-    ruleIds,
-  });
-  issues.push(...archived.issues);
-  if (archived.template) importOnly.push(archived.template);
+  for (const version of [3, 4]) {
+    const archive = `legacy-import/dialogue_medium_two_shot.v${version}.yaml`;
+    const archived = await validateTemplateFile(path.join(contentDir, archive), archive, {
+      validator,
+      ruleIds,
+    });
+    issues.push(...archived.issues);
+    if (!archived.template) continue;
+    if (
+      archived.template.id !== "dialogue_medium_two_shot" ||
+      archived.template.version !== version
+    ) {
+      issues.push({ file: archive, path: "", message: "archived template id/version mismatch" });
+      continue;
+    }
+    importOnly.push(archived.template);
+  }
 
   const adapterResult = await validateAdapterConfigs(
     path.join(contentDir, ADAPTER_YAML_GLOB_DIR),

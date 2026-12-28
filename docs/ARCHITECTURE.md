@@ -2,6 +2,8 @@
 
 ## Current iteration contract
 
+G2 follow-up (2026-12-28). Composite format 1 accepts optional `display.narrativePurposeZh`, `display.whenToUseZh` and `display.emotionalEffectsZh` with the same non-empty constraints as single shots. The JSON Schema and Zod mirror accept older two-field displays. Rendering and prompt compilation still use the individual shot states. `IMPORT_ONLY_TEMPLATES` includes medium v3 (also v2 through D035) and v4. The current geometry is v5. Project, database and export formats are unchanged. [Review evidence](reviews/2026-12-28-g2/README.md).
+
 October iteration implementation (2026-10-25):
 
 - **Content** (`content/`): format-2 templates (`slots`, optional `lookAtSlot`/`role: viewer`, optional legacy `movement`, `formatMigration`) validated by Ajv + Zod + rule references + engineering constraints; composites in `content/composites/`. `compile:content` emits `COMPILED_CONTENT_TEMPLATES` (source), `COMPILED_SHOT_TEMPLATES` (derived legacy views for `/dev/studio`) and `COMPILED_COMPOSITES`.

@@ -6,12 +6,10 @@ reviewStatus: approved
 display:
   nameZh: 角色A过肩拍角色B
   plainDescriptionZh: 从角色A的肩后观察角色B，B是视觉重点，A的肩与后脑虚化作为前景
-  narrativePurposeZh: 强调B的表情反应，同时保持对两人空间关系与对视关系的感知；与 dialogue_ots_b_to_a 互为反打，构成对话戏的正反打结构，两镜通过视线匹配缝合为对视
+  narrativePurposeZh: "摄影机置于一个人物的肩后拍摄另一人：前景的肩与后脑虚化成为天然画框，视线落点明确。OTS 把\"对话\"拍成\"关系\"——观众始终知道谁在对谁说话、两人共享同一空间、以及谁被谁盯着。Arijon 将其视为对话场面三角形机位体系的核心单元。经典口径（本项目验收线）：前景后脑+肩占画面约 1/4–1/3、虚化、不露侧脸不露躯干；主体胸部以上、双眼位于画面上三分之一附近——区别于前景 ≤15% 的\"脏单人\"。"
   emotionalEffectsZh:
-    - 亲密
-    - 对峙
-    - 压迫
-  whenToUseZh: 两人对话中需要突出角色B的反应时；对峙或审讯场景中需要前景的肩构成物理压迫时
+    - "亲密中的压迫感——观众始终知道\"谁被谁盯着\"；前景的肩把对话变成关系，看不见脸的前景人本身就是威胁。"
+  whenToUseZh: "对话正反打的主体机位；审讯与对峙中前景的肩构成物理压迫；悬念片中\"看不见脸的前景人\"本身就是威胁（如本示例：枪口越肩，观众与前景威胁者同位）。"
   whenNotToUseZh: 需要完全孤立角色B或隐藏角色A时（应切B的单人镜头）；需要强调双方同等地位时（应用双人中景）
   referenceImage: /reference-images/dialogue_ots_a_to_b.png
   referenceRightsNote: 本项目 AI 生成资产（即梦，写实电影感）；原始合成图 dialogue_ots_pair_combined.jpg 由项目发起人提供并声明自有可商用，本图为拆分派生裁切（上半为 B→A、下半为 A→B，本图取下半）；approved 或公开使用前仍需独立法律核验
@@ -82,7 +80,7 @@ acceptance:
   - 前景A肩部位置全程保持一致
   - 与同场反打镜头 dialogue_ots_b_to_a 的视线方向在屏幕上相交
 
-directorNotes: 来源为 v2 导演交接包 shot-template-intake.csv。参考图溯源：/reference-images/dialogue_ots_a_to_b.png 已由项目发起人跟进的 dialogue_ots_pair_combined.jpg 成功拆分落盘（上半为 B→A，下半为 A→B，本模板取下半），是已交付的工程资产；该拆分配对图同时解决了v2交接条目原用 L4-4-srs-A.jpg 干净近景（前景无肩）的配对口径冲突。默认运镜暂定为约4秒缓慢推近（dolly_in，ease_in_out），起点保留更多A肩部、终点更强调B表情；v2交接同样允许固定机位，默认运镜待项目发起人确认。前景占比口径由v1的≤15%修正为经典OTS验收线1/4-1/3（≤15%为脏单人口径，知识图谱v1.1已明确区分）。屏幕方向以v2参考图为准（A肩在画面左侧），与v1包镜像相反。焦距：v2交接CSV原为50mm（知识图谱F3对话默认），项目发起人已于2026-09-10书面确认两套OTS模板实际执行焦距为75mm（docs/DECISIONS.md D025），v2（本版本）起 current/start/end 与 focal_75mm 语义 token 统一为75mm；50mm→75mm 仅改焦距，相机位置、target 与人物站位未随参考图调整，前景占比验收线是否因此需复核仍待项目发起人评审。与 dialogue_ots_b_to_a 构成正反打配对，机位镜像对称，两镜景别、焦距、曝光、白平衡、光线方向必须一致；曝光、白平衡、光线方向为固定场景与评审约束，不作为可编辑控制项。角色A（35岁男）与角色B（30岁女）的身份、年龄与定妆信息仅为提示词与参考图语境，3D场景使用通用假人，不支持身份一致性。本模板于 2026-10-11 经导演（KAY YAN）书面批准（IDs@versions 流程），批准文件归档于 docs/approvals/2026-10-11-ots-v3-written-approval.md（docs/DECISIONS.md D031）；批准范围限定为相机几何、blocking 与构图验收线达标状态，详细运动设计仍为导演后续意图（D029）。v3（2026-10-08）导演评审（docs/DECISIONS.md D029）：3D 预览中前景 A 肩位不达验收线（v2 机位偏近偏高、肩部占比失衡），按导演标定图将相机位置由 [-1.25, 1.7, 2.0] 调整为 [-2.15, 1.45, 0.8]、target 由 [0.8, 1.55, 0.0] 调整为 [0.85, 1.55, -0.2]；焦距保持 75mm、人物站位不动；默认运镜类型/时长/缓动与位移向量不变（dolly_in 终点按新起点等距平移为 [-1.95, 1.43, 0.2]）；走位调度与运动精修（blocking/movement 细化）为导演后续意图，待后续版本实现。 v4（2026-10-25，docs/DECISIONS.md D035）：纯格式迁移——characters(character_a/character_b) 改写为 slots(slot_1/slot_2)，promptSemantics 中的 character_a/character_b 同步改写为 slot_1/slot_2；站位、朝向、相机、焦距、画幅与运动数值均与 v3 逐字相同，未新增 lookAtSlot（看向跟随属新行为，另行评审）。迁移前后数值对照与白模逐像素比对见 docs/approvals/2026-10-25-format-migration-evidence.md。原 2026-10-11 书面批准按 D035 沿用，前提为证据中零像素差；导演 G1 对证据的确认待回执。
+directorNotes: 来源为 v2 导演交接包 shot-template-intake.csv。参考图溯源：/reference-images/dialogue_ots_a_to_b.png 已由项目发起人跟进的 dialogue_ots_pair_combined.jpg 成功拆分落盘（上半为 B→A，下半为 A→B，本模板取下半），是已交付的工程资产；该拆分配对图同时解决了v2交接条目原用 L4-4-srs-A.jpg 干净近景（前景无肩）的配对口径冲突。默认运镜暂定为约4秒缓慢推近（dolly_in，ease_in_out），起点保留更多A肩部、终点更强调B表情；v2交接同样允许固定机位，默认运镜待项目发起人确认。前景占比口径由v1的≤15%修正为经典OTS验收线1/4-1/3（≤15%为脏单人口径，知识图谱v1.1已明确区分）。屏幕方向以v2参考图为准（A肩在画面左侧），与v1包镜像相反。焦距：v2交接CSV原为50mm（知识图谱F3对话默认），项目发起人已于2026-09-10书面确认两套OTS模板实际执行焦距为75mm（docs/DECISIONS.md D025），v2（本版本）起 current/start/end 与 focal_75mm 语义 token 统一为75mm；50mm→75mm 仅改焦距，相机位置、target 与人物站位未随参考图调整，前景占比验收线是否因此需复核仍待项目发起人评审。与 dialogue_ots_b_to_a 构成正反打配对，机位镜像对称，两镜景别、焦距、曝光、白平衡、光线方向必须一致；曝光、白平衡、光线方向为固定场景与评审约束，不作为可编辑控制项。角色A（35岁男）与角色B（30岁女）的身份、年龄与定妆信息仅为提示词与参考图语境，3D场景使用通用假人，不支持身份一致性。本模板于 2026-10-11 经导演（KAY YAN）书面批准（IDs@versions 流程），批准文件归档于 docs/approvals/2026-10-11-ots-v3-written-approval.md（docs/DECISIONS.md D031）；批准范围限定为相机几何、blocking 与构图验收线达标状态，详细运动设计仍为导演后续意图（D029）。v3（2026-10-08）导演评审（docs/DECISIONS.md D029）：3D 预览中前景 A 肩位不达验收线（v2 机位偏近偏高、肩部占比失衡），按导演标定图将相机位置由 [-1.25, 1.7, 2.0] 调整为 [-2.15, 1.45, 0.8]、target 由 [0.8, 1.55, 0.0] 调整为 [0.85, 1.55, -0.2]；焦距保持 75mm、人物站位不动；默认运镜类型/时长/缓动与位移向量不变（dolly_in 终点按新起点等距平移为 [-1.95, 1.43, 0.2]）；走位调度与运动精修（blocking/movement 细化）为导演后续意图，待后续版本实现。 v4（2026-10-25，docs/DECISIONS.md D035）：纯格式迁移——characters(character_a/character_b) 改写为 slots(slot_1/slot_2)，promptSemantics 中的 character_a/character_b 同步改写为 slot_1/slot_2；站位、朝向、相机、焦距、画幅与运动数值均与 v3 逐字相同，未新增 lookAtSlot（看向跟随属新行为，另行评审）。迁移前后数值对照与白模逐像素比对见 docs/approvals/2026-10-25-format-migration-evidence.md。原 2026-10-11 书面批准按 D035 沿用，前提为证据中零像素差；导演于 2026-12-08 确认 G1。图谱 v1.2 §4.1 文案及情绪效果见 docs/reviews/2026-12-28-g2/feedback.md 与同目录 L4.md。
 
 formatMigration:
   fromVersion: 3

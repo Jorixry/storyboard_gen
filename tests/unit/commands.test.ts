@@ -75,8 +75,8 @@ describe("makeCloser / makeFarther — derived from the CURRENT camera/target ge
     const state = await stateFrom("dialogue_medium_two_shot");
     const next = makeFarther(state);
     expect(next.camera.position[0]).toBeCloseTo(0, 12);
-    expect(next.camera.position[1]).toBeCloseTo(1.42 + 0.2 * -0.26, 12);
-    expect(next.camera.position[2]).toBeCloseTo(1.5 + 0.2 * 1.5, 12);
+    expect(next.camera.position[1]).toBeCloseTo(1.42 + 0.2 * -0.14, 12);
+    expect(next.camera.position[2]).toBeCloseTo(2.25 + 0.2 * 2.25, 12);
     expect(distance(next)).toBeCloseTo(distance(state) * 1.2, 12);
   });
 
@@ -370,13 +370,14 @@ describe("focal commands synchronize the canonical focal semantics (no contradic
   it("setFocalFeel replaces the template focal token with the new one", async () => {
     const state = await stateFrom("dialogue_medium_two_shot"); // 35mm
     expect(state.semantics.optics).toContain("focal_35mm");
+    state.semantics.optics.push("soft_foreground");
     const next = setFocalFeel(state, "portrait");
     expect(next.camera.focalLengthMm).toBe(50);
     expect(next.semantics.optics).toContain("focal_50mm");
     // NEGATIVE: the stale token that contradicts the camera is gone.
     expect(next.semantics.optics).not.toContain("focal_35mm");
     // Non-focal optics tokens are preserved verbatim.
-    expect(next.semantics.optics).toContain("eye_level");
+    expect(next.semantics.optics).toContain("soft_foreground");
   });
 
   it("setCameraFocalLength keeps optics consistent for arbitrary clamped values", async () => {

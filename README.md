@@ -8,7 +8,7 @@ Create a storyboard, place up to three named standing roles and a camera in a to
 
 The October creator iteration (ITER-00–10) is implemented: ordered storyboards, five render versions per shot, IndexedDB persistence, portable `.sbproj` projects, and batch exports. Creator movement is static; legacy movement and enhanced-frame tools remain at `/dev/studio` (enhanced entry requires `?enhanced=1`).
 
-The [December 15 director review](docs/reviews/2026-12-15-g2/README.md) confirms G1. Six of eight shot templates and the reverse-shot composite have director approval. G2 still needs separate decisions on the reaction close-up v2 and medium two-shot v4. The [G3 director trial](docs/reviews/2026-10-25-g3-trial-guide.md) is pending.
+The [December 28 review packet](docs/reviews/2026-12-28-g2/README.md) records the director’s December 15 approval of reaction close-up v2 and all eight L4 entries. G1 is confirmed. Seven of eight shot templates and the reverse-shot composite have director approval. Only medium two-shot v5 awaits G2 review. The [G3 director trial](docs/reviews/2026-10-25-g3-trial-guide.md) is pending.
 
 See [open questions](docs/OPEN_QUESTIONS.md) for outstanding evidence, including real-user validation and provider effectiveness.
 

@@ -121,6 +121,7 @@ describe("legacy localStorage import", () => {
     const { contentTemplates, importOnly } = await loadRealContent();
     expect(importOnly.map((t) => [t.id, t.version, t.camera.position[1]])).toEqual([
       ["dialogue_medium_two_shot", 3, 1.62],
+      ["dialogue_medium_two_shot", 4, 1.42],
     ]);
     for (const { legacy, content } of await loadRealTemplatePairs(true)) {
       for (const fromVersion of [

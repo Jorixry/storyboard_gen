@@ -93,12 +93,15 @@ describe("createShotStore — command actions", () => {
     const before = store.getState().shotState!;
     store.getState().makeCloser();
     const closer = store.getState().shotState!;
-    expect(closer.camera.position[2]).toBeCloseTo(1.2, 10);
+    expect(closer.camera.position[2]).toBeCloseTo(before.camera.position[2] * 0.8, 10);
     expect(closer.camera.target).toEqual(before.camera.target);
     expect(closer.movement).toBe(before.movement);
 
     store.getState().makeFarther();
-    expect(store.getState().shotState!.camera.position[2]).toBeCloseTo(1.44, 10);
+    expect(store.getState().shotState!.camera.position[2]).toBeCloseTo(
+      closer.camera.position[2] * 1.2,
+      10,
+    );
   });
 
   it("emphasize and focal feel write their typed fields", async () => {
@@ -165,7 +168,7 @@ describe("createShotStore — command actions", () => {
     expect(store.getState().shotState).toBe(before);
 
     // Degenerate direct transform:
-    expect(() => store.getState().setCameraTarget([0.01, 1.42, 1.5])).toThrow(
+    expect(() => store.getState().setCameraTarget([0.01, 1.42, 2.25])).toThrow(
       DegenerateCameraGeometryError,
     );
     expect(store.getState().shotState).toBe(before);

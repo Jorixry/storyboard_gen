@@ -6,6 +6,10 @@ reviewStatus: approved
 display:
   nameZh: 正反打组
   plainDescriptionZh: 一次保存生成两个按顺序排列的过肩镜头（A 过肩拍 B，再 B 过肩拍 A）；不新增几何，直接复用两个过肩模板
+  narrativePurposeZh: "沿对话轴线两侧互拍：A 看画右、B 看画左，剪辑把两个镜头缝合成\"对视\"。可检验的规则是**视线匹配**——两人的视线方向必须在屏幕上相交；其前提是摄影机不越过动作轴（180° 规则），越轴则视线翻转、空间关系瞬间崩塌。它是好莱坞连续性剪辑体系的基石。配对验收线：两镜的景别、焦距、曝光、白平衡与光线方向必须一致。"
+  emotionalEffectsZh:
+    - "缝合的对视产生亲密与张力——正反打把\"对视\"缝给观众，越切越近则对峙升级，剪辑节奏本身就是情绪的油门。"
+  whenToUseZh: "一切对话戏的默认结构；用正反打的景别变化控制亲密度（对峙升级=越切越近）；视线匹配还可跨场景缝合\"看\"与\"被看\"（POV 与反应镜头的连接件）。"
 
 components:
   - dialogue_ots_a_to_b
@@ -14,5 +18,7 @@ components:
 acceptance:
   - 两镜视线在屏幕上相交
   - 两镜复用的模板几何与各自批准版本一致
+  - 摄影机不越过动作轴（180° 规则）
+  - 两镜的景别、焦距、曝光、白平衡与光线方向必须一致。
 
-directorNotes: KAY YAN 2026-12-08 书面批准组合与视线验收线，组件批准独立记录。见 docs/reviews/2026-12-15-g2/feedback.md。
+directorNotes: KAY YAN 2026-12-08 书面批准组合与视线验收线，组件批准独立记录。见 docs/reviews/2026-12-15-g2/feedback.md。图谱 v1.2 §4.4 文案及情绪效果见 docs/reviews/2026-12-28-g2/feedback.md 与同目录 L4.md。

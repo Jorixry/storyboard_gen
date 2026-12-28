@@ -2,7 +2,7 @@
 
 ## Current entry points
 
-- [December 15 director review](reviews/2026-12-15-g2/README.md) records G1 confirmation and the two pending G2 revisions. See the [current previews](reviews/2026-12-15-g2/index.md) and [L4 review sheet](reviews/2026-12-15-g2/L4.md).
+- [December 28 G2 review packet](reviews/2026-12-28-g2/README.md) covers the adult mannequin check, medium v5 comparison and reaction v2 approval. See the [current previews](reviews/2026-12-28-g2/index.md), [confirmed L4 entries](reviews/2026-12-28-g2/L4.md) and [previous submission](reviews/2026-12-15-g2/README.md).
 - [G3 trial guide](reviews/2026-10-25-g3-trial-guide.md) and [feedback forms](reviews/2026-12-08-director-review-entry.md).
 - [Open questions](OPEN_QUESTIONS.md): external evidence still outstanding.
 - [Decisions](DECISIONS.md): authoritative decisions; later amendments supersede historical scope.

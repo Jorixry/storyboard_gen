@@ -1,15 +1,15 @@
 formatVersion: 2
 id: reaction_close_up
 version: 2
-reviewStatus: engineering_ready
+reviewStatus: approved
 
 display:
   nameZh: 反应镜头（近景）
-  plainDescriptionZh: 单人近景，面部为画面主体，人物视线看向画外的说话人
-  narrativePurposeZh: "【待导演确认】拍\"看的人\"而不是\"被看的东西\"。观众的情绪往往不是由事件本身完成，而是由角色的脸替我们完成——库勒肖夫实验证明：同一张脸接上不同内容，观众会读出不同的意义。反应镜头就是剪辑把意义\"贴\"到脸上的装置。"
+  plainDescriptionZh: 单人近景，面部为画面主体，人物朝向略偏离镜头
+  narrativePurposeZh: "拍\"看的人\"而不是\"被看的东西\"。观众的情绪往往不是由事件本身完成，而是由角色的脸替我们完成——库勒肖夫实验证明：同一张脸接上不同内容，观众会读出不同的意义。反应镜头就是剪辑把意义\"贴\"到脸上的装置。"
   emotionalEffectsZh:
-    - 待导演补充（工程占位，非专业内容）
-  whenToUseZh: "【待导演确认】信息揭示后的情绪落点（戏在脸上不在事件上）；悬念中\"他看到了什么\"比\"那个东西\"更重要时；喜剧的节拍器——包袱之后的脸就是笑点本身。"
+    - "情绪由脸替观众完成——意义不在事件上而在脸上；同一张脸接上不同内容，观众读出不同的意义。"
+  whenToUseZh: "信息揭示后的情绪落点（戏在脸上不在事件上）；悬念中\"他看到了什么\"比\"那个东西\"更重要时；喜剧的节拍器——包袱之后的脸就是笑点本身。"
   referenceImage: "/reference-images/L4-6-reaction-01.jpg"
   referenceRightsNote: "图谱 v1.2 §4.6 标注为本项目 AI 生成（即梦），自有资产，可商用。"
 
@@ -43,7 +43,8 @@ promptSemantics:
   continuity: []
 
 acceptance:
+  - 拍"看的人"而不是"被看的东西"。
   - 面部为绝对主体、头顶贴近上边缘；颈部与衣领少量入画（知识图谱 CU 口径，引自草案）
   - 视线朝镜头方向但稍微偏一点（非正对镜头），头部占画高约 2/3
 
-directorNotes: 来源为 docs/references/2026-10-22-director-iteration/2026-10-22_第一批模板3D参数草案_v0.1.md（Hermes 工程草案 v0.1，2026-10-22），经技术侧 P9C2 复核（docs/reviews/2026-10-25-p9c2-template-draft-review.md）后按原数值录入。v2 按导演意见推近，工程试值为朝向 10°、视线偏离镜头约 8°，待复看。见 docs/reviews/2026-12-15-g2/feedback.md（2026-12-08）。图谱预填文案另待确认。
+directorNotes: 来源为 docs/references/2026-10-22-director-iteration/2026-10-22_第一批模板3D参数草案_v0.1.md（Hermes 工程草案 v0.1，2026-10-22），经技术侧 P9C2 复核（docs/reviews/2026-10-25-p9c2-template-draft-review.md）后录入 v1。v2 按导演意见推近，朝向 10°，与镜头方向相差约 8°。见 docs/reviews/2026-12-15-g2/feedback.md（2026-12-08）。KAY YAN 于 2026-12-15 书面批准 v2，头部约占画高 67%。图谱 v1.2 §4.6 文案及情绪效果见 docs/reviews/2026-12-28-g2/feedback.md 与同目录 L4.md。

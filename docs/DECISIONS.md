@@ -1,6 +1,6 @@
 # Decision Log
 
-Last updated: 2026-12-15 (G1 confirmed, two G2 revisions and G3 pending)
+Last updated: 2026-12-28 (G1 confirmed, G2 medium v5 and G3 pending)
 
 This file records decisions already settled in discussion. Codex should not reopen them during implementation unless new evidence creates a concrete conflict.
 
@@ -67,6 +67,12 @@ D036–D047 record the product direction relayed in the collaborator's 2026-10-2
 ## Director review · 2026-12-08 (recorded 2026-12-15)
 
 [G1/G2 · 2026-12-15](reviews/2026-12-15-g2/README.md) records KAY YAN’s written confirmation under D035 and D046. Both OTS v4 approvals stand. POV, symmetry, negative space, triangle and the reverse pair are approved at v1. The reaction v2 and medium v4 camera revisions require review. The latter is a geometry change outside D035.
+
+## Director review · 2026-12-15 (recorded 2026-12-28)
+
+[KAY YAN’s written response](reviews/2026-12-28-g2/feedback.md) approves `reaction_close_up@v2` as rendered, confirms the [eight L4 entries](reviews/2026-12-28-g2/L4.md) and supplies their emotional effects. For the five entries without separate acceptance lines, use testable excerpts from the confirmed v1.2 text. The specific rear-apex role for the triangle still follows the December 8 response.
+
+The director returned `dialogue_medium_two_shot@v4` for a smaller subject presence and requested a proportion check. [The v5 proposal](reviews/2026-12-28-g2/README.md) preserves the shared mannequin, blocking, height and lens. The new distance, target, framing and pitch are engineering choices for written review. D035 does not cover these geometry changes.
 
 ## Open implementation gates
 

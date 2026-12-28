@@ -1,6 +1,6 @@
 # AI Agent Handoff
 
-[G1/G2 · 2026-12-15](reviews/2026-12-15-g2/README.md) supersedes the historical review queue. Keep the v3 medium YAML under content/legacy-import for importing old v2/v3 shots only. See the review packet for outstanding decisions.
+[ITER-04 / G2 · 2026-12-28](reviews/2026-12-28-g2/README.md) supersedes the historical review queue. KAY YAN approved reaction v2 and confirmed all eight L4 entries. Medium v5 is an engineering proposal awaiting written review. The shared mannequin is unchanged. Keep both medium archives under `content/legacy-import`. The v3 file restores v2/v3 shots under D035 and the v4 file restores v4 only. Neither belongs in the preset list. The G3 trial remains external.
 
 Maintenance follow-up (2026-12-08): [audit and cleanup record](reviews/2026-12-08-maintenance-audit.md). ZIP consistency, export asset integrity and cross-project asset ownership checks are hardened; no schema or database version change.
 

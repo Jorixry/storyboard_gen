@@ -1,0 +1,1543 @@
+{
+  "centered_symmetry": {
+    "id": "preview-centered_symmetry",
+    "schemaVersion": 2,
+    "aspectRatio": "16:9",
+    "scene": {
+      "presetId": "dialogue_room"
+    },
+    "sceneDescription": "",
+    "sceneTag": "",
+    "camera": {
+      "position": [
+        0,
+        1.4,
+        2.8
+      ],
+      "target": [
+        0,
+        1.15,
+        -1.5
+      ],
+      "focalLengthMm": 35,
+      "shotSize": "full",
+      "safeRanges": {
+        "focalLengthMm": [
+          12,
+          200
+        ]
+      }
+    },
+    "cast": [
+      {
+        "rosterId": "role-1",
+        "displayName": "角色1",
+        "heightClass": "adult",
+        "position": [
+          -0.6,
+          0,
+          -1.5
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": 0
+        },
+        "staged": false
+      },
+      {
+        "rosterId": "role-2",
+        "displayName": "角色2",
+        "heightClass": "adult",
+        "position": [
+          0.6,
+          0,
+          -1.5
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": 0
+        },
+        "staged": false
+      }
+    ],
+    "movement": "static",
+    "actionText": "",
+    "styleTokens": [],
+    "semantics": {
+      "subjects": [
+        "slot_1_and_slot_2_equal_prominence"
+      ],
+      "composition": [
+        "centered_symmetry",
+        "full_body_framing"
+      ],
+      "optics": [
+        "focal_35mm"
+      ],
+      "motion": [],
+      "continuity": []
+    },
+    "templateRef": {
+      "id": "centered_symmetry",
+      "version": 1,
+      "reviewStatus": "approved",
+      "expectedCastCount": 2,
+      "templateAspectRatio": "16:9",
+      "slotBindings": [
+        {
+          "slotId": "slot_1",
+          "rosterId": "role-1"
+        },
+        {
+          "slotId": "slot_2",
+          "rosterId": "role-2"
+        }
+      ],
+      "appliedSnapshot": {
+        "aspectRatio": "16:9",
+        "camera": {
+          "position": [
+            0,
+            1.4,
+            2.8
+          ],
+          "target": [
+            0,
+            1.15,
+            -1.5
+          ],
+          "focalLengthMm": 35,
+          "shotSize": "full",
+          "safeRanges": {
+            "focalLengthMm": [
+              12,
+              200
+            ]
+          }
+        },
+        "cast": [
+          {
+            "rosterId": "role-1",
+            "displayName": "角色1",
+            "heightClass": "adult",
+            "position": [
+              -0.6,
+              0,
+              -1.5
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": 0
+            },
+            "staged": false
+          },
+          {
+            "rosterId": "role-2",
+            "displayName": "角色2",
+            "heightClass": "adult",
+            "position": [
+              0.6,
+              0,
+              -1.5
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": 0
+            },
+            "staged": false
+          }
+        ],
+        "semantics": {
+          "subjects": [
+            "slot_1_and_slot_2_equal_prominence"
+          ],
+          "composition": [
+            "centered_symmetry",
+            "full_body_framing"
+          ],
+          "optics": [
+            "focal_35mm"
+          ],
+          "motion": [],
+          "continuity": []
+        }
+      }
+    },
+    "axisRoleIds": [
+      "role-1",
+      "role-2"
+    ]
+  },
+  "dialogue_medium_two_shot": {
+    "id": "preview-dialogue_medium_two_shot",
+    "schemaVersion": 2,
+    "aspectRatio": "16:9",
+    "scene": {
+      "presetId": "dialogue_room"
+    },
+    "sceneDescription": "",
+    "sceneTag": "",
+    "camera": {
+      "position": [
+        0,
+        1.42,
+        2.25
+      ],
+      "target": [
+        0,
+        1.56,
+        0
+      ],
+      "focalLengthMm": 35,
+      "shotSize": "medium_two_shot",
+      "safeRanges": {
+        "focalLengthMm": [
+          12,
+          200
+        ]
+      }
+    },
+    "cast": [
+      {
+        "rosterId": "role-1",
+        "displayName": "角色1",
+        "heightClass": "adult",
+        "position": [
+          -0.5,
+          0,
+          0
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": 90
+        },
+        "staged": false
+      },
+      {
+        "rosterId": "role-2",
+        "displayName": "角色2",
+        "heightClass": "adult",
+        "position": [
+          0.5,
+          0,
+          0
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": -90
+        },
+        "staged": false
+      }
+    ],
+    "movement": "static",
+    "actionText": "",
+    "styleTokens": [],
+    "semantics": {
+      "subjects": [
+        "slot_1_and_slot_2_equal_prominence"
+      ],
+      "composition": [
+        "medium_two_shot",
+        "waist_up_framing",
+        "heads_at_same_height",
+        "balanced_left_right"
+      ],
+      "optics": [
+        "focal_35mm"
+      ],
+      "motion": [],
+      "continuity": [
+        "maintain_axis",
+        "preserve_eyeline",
+        "balanced_two_shot"
+      ]
+    },
+    "templateRef": {
+      "id": "dialogue_medium_two_shot",
+      "version": 5,
+      "reviewStatus": "engineering_ready",
+      "expectedCastCount": 2,
+      "templateAspectRatio": "16:9",
+      "slotBindings": [
+        {
+          "slotId": "slot_1",
+          "rosterId": "role-1"
+        },
+        {
+          "slotId": "slot_2",
+          "rosterId": "role-2"
+        }
+      ],
+      "appliedSnapshot": {
+        "aspectRatio": "16:9",
+        "camera": {
+          "position": [
+            0,
+            1.42,
+            2.25
+          ],
+          "target": [
+            0,
+            1.56,
+            0
+          ],
+          "focalLengthMm": 35,
+          "shotSize": "medium_two_shot",
+          "safeRanges": {
+            "focalLengthMm": [
+              12,
+              200
+            ]
+          }
+        },
+        "cast": [
+          {
+            "rosterId": "role-1",
+            "displayName": "角色1",
+            "heightClass": "adult",
+            "position": [
+              -0.5,
+              0,
+              0
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": 90
+            },
+            "staged": false
+          },
+          {
+            "rosterId": "role-2",
+            "displayName": "角色2",
+            "heightClass": "adult",
+            "position": [
+              0.5,
+              0,
+              0
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": -90
+            },
+            "staged": false
+          }
+        ],
+        "semantics": {
+          "subjects": [
+            "slot_1_and_slot_2_equal_prominence"
+          ],
+          "composition": [
+            "medium_two_shot",
+            "waist_up_framing",
+            "heads_at_same_height",
+            "balanced_left_right"
+          ],
+          "optics": [
+            "focal_35mm"
+          ],
+          "motion": [],
+          "continuity": [
+            "maintain_axis",
+            "preserve_eyeline",
+            "balanced_two_shot"
+          ]
+        }
+      }
+    },
+    "axisRoleIds": [
+      "role-1",
+      "role-2"
+    ]
+  },
+  "dialogue_ots_a_to_b": {
+    "id": "preview-dialogue_ots_a_to_b",
+    "schemaVersion": 2,
+    "aspectRatio": "16:9",
+    "scene": {
+      "presetId": "dialogue_room"
+    },
+    "sceneDescription": "",
+    "sceneTag": "",
+    "camera": {
+      "position": [
+        -2.15,
+        1.45,
+        0.8
+      ],
+      "target": [
+        0.85,
+        1.55,
+        -0.2
+      ],
+      "focalLengthMm": 75,
+      "shotSize": "medium_close_up",
+      "safeRanges": {
+        "focalLengthMm": [
+          12,
+          200
+        ]
+      }
+    },
+    "cast": [
+      {
+        "rosterId": "role-1",
+        "displayName": "角色1",
+        "heightClass": "adult",
+        "position": [
+          -0.8,
+          0,
+          0
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": 90
+        },
+        "staged": false
+      },
+      {
+        "rosterId": "role-2",
+        "displayName": "角色2",
+        "heightClass": "adult",
+        "position": [
+          0.8,
+          0,
+          0
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": -90
+        },
+        "staged": false
+      }
+    ],
+    "movement": "static",
+    "actionText": "",
+    "styleTokens": [],
+    "semantics": {
+      "subjects": [
+        "slot_2_primary",
+        "slot_1_shoulder_soft_foreground"
+      ],
+      "composition": [
+        "over_the_shoulder",
+        "slot_1_shoulder_left_foreground",
+        "slot_2_chest_up_framing",
+        "eyes_upper_third"
+      ],
+      "optics": [
+        "medium_close_up",
+        "focal_75mm",
+        "soft_foreground"
+      ],
+      "motion": [],
+      "continuity": [
+        "maintain_axis",
+        "preserve_eyeline",
+        "foreground_shoulder_frame",
+        "matched_reverse_pair"
+      ]
+    },
+    "templateRef": {
+      "id": "dialogue_ots_a_to_b",
+      "version": 4,
+      "reviewStatus": "approved",
+      "expectedCastCount": 2,
+      "templateAspectRatio": "16:9",
+      "slotBindings": [
+        {
+          "slotId": "slot_1",
+          "rosterId": "role-1"
+        },
+        {
+          "slotId": "slot_2",
+          "rosterId": "role-2"
+        }
+      ],
+      "appliedSnapshot": {
+        "aspectRatio": "16:9",
+        "camera": {
+          "position": [
+            -2.15,
+            1.45,
+            0.8
+          ],
+          "target": [
+            0.85,
+            1.55,
+            -0.2
+          ],
+          "focalLengthMm": 75,
+          "shotSize": "medium_close_up",
+          "safeRanges": {
+            "focalLengthMm": [
+              12,
+              200
+            ]
+          }
+        },
+        "cast": [
+          {
+            "rosterId": "role-1",
+            "displayName": "角色1",
+            "heightClass": "adult",
+            "position": [
+              -0.8,
+              0,
+              0
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": 90
+            },
+            "staged": false
+          },
+          {
+            "rosterId": "role-2",
+            "displayName": "角色2",
+            "heightClass": "adult",
+            "position": [
+              0.8,
+              0,
+              0
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": -90
+            },
+            "staged": false
+          }
+        ],
+        "semantics": {
+          "subjects": [
+            "slot_2_primary",
+            "slot_1_shoulder_soft_foreground"
+          ],
+          "composition": [
+            "over_the_shoulder",
+            "slot_1_shoulder_left_foreground",
+            "slot_2_chest_up_framing",
+            "eyes_upper_third"
+          ],
+          "optics": [
+            "medium_close_up",
+            "focal_75mm",
+            "soft_foreground"
+          ],
+          "motion": [],
+          "continuity": [
+            "maintain_axis",
+            "preserve_eyeline",
+            "foreground_shoulder_frame",
+            "matched_reverse_pair"
+          ]
+        }
+      }
+    },
+    "axisRoleIds": [
+      "role-1",
+      "role-2"
+    ]
+  },
+  "dialogue_ots_b_to_a": {
+    "id": "preview-dialogue_ots_b_to_a",
+    "schemaVersion": 2,
+    "aspectRatio": "16:9",
+    "scene": {
+      "presetId": "dialogue_room"
+    },
+    "sceneDescription": "",
+    "sceneTag": "",
+    "camera": {
+      "position": [
+        2.15,
+        1.45,
+        0.8
+      ],
+      "target": [
+        -0.85,
+        1.55,
+        -0.2
+      ],
+      "focalLengthMm": 75,
+      "shotSize": "medium_close_up",
+      "safeRanges": {
+        "focalLengthMm": [
+          12,
+          200
+        ]
+      }
+    },
+    "cast": [
+      {
+        "rosterId": "role-1",
+        "displayName": "角色1",
+        "heightClass": "adult",
+        "position": [
+          -0.8,
+          0,
+          0
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": 90
+        },
+        "staged": false
+      },
+      {
+        "rosterId": "role-2",
+        "displayName": "角色2",
+        "heightClass": "adult",
+        "position": [
+          0.8,
+          0,
+          0
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": -90
+        },
+        "staged": false
+      }
+    ],
+    "movement": "static",
+    "actionText": "",
+    "styleTokens": [],
+    "semantics": {
+      "subjects": [
+        "slot_1_primary",
+        "slot_2_shoulder_soft_foreground"
+      ],
+      "composition": [
+        "over_the_shoulder",
+        "slot_2_shoulder_right_foreground",
+        "slot_1_chest_up_framing",
+        "eyes_upper_third"
+      ],
+      "optics": [
+        "medium_close_up",
+        "focal_75mm",
+        "soft_foreground"
+      ],
+      "motion": [],
+      "continuity": [
+        "maintain_axis",
+        "preserve_eyeline",
+        "foreground_shoulder_frame",
+        "matched_reverse_pair"
+      ]
+    },
+    "templateRef": {
+      "id": "dialogue_ots_b_to_a",
+      "version": 4,
+      "reviewStatus": "approved",
+      "expectedCastCount": 2,
+      "templateAspectRatio": "16:9",
+      "slotBindings": [
+        {
+          "slotId": "slot_1",
+          "rosterId": "role-1"
+        },
+        {
+          "slotId": "slot_2",
+          "rosterId": "role-2"
+        }
+      ],
+      "appliedSnapshot": {
+        "aspectRatio": "16:9",
+        "camera": {
+          "position": [
+            2.15,
+            1.45,
+            0.8
+          ],
+          "target": [
+            -0.85,
+            1.55,
+            -0.2
+          ],
+          "focalLengthMm": 75,
+          "shotSize": "medium_close_up",
+          "safeRanges": {
+            "focalLengthMm": [
+              12,
+              200
+            ]
+          }
+        },
+        "cast": [
+          {
+            "rosterId": "role-1",
+            "displayName": "角色1",
+            "heightClass": "adult",
+            "position": [
+              -0.8,
+              0,
+              0
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": 90
+            },
+            "staged": false
+          },
+          {
+            "rosterId": "role-2",
+            "displayName": "角色2",
+            "heightClass": "adult",
+            "position": [
+              0.8,
+              0,
+              0
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": -90
+            },
+            "staged": false
+          }
+        ],
+        "semantics": {
+          "subjects": [
+            "slot_1_primary",
+            "slot_2_shoulder_soft_foreground"
+          ],
+          "composition": [
+            "over_the_shoulder",
+            "slot_2_shoulder_right_foreground",
+            "slot_1_chest_up_framing",
+            "eyes_upper_third"
+          ],
+          "optics": [
+            "medium_close_up",
+            "focal_75mm",
+            "soft_foreground"
+          ],
+          "motion": [],
+          "continuity": [
+            "maintain_axis",
+            "preserve_eyeline",
+            "foreground_shoulder_frame",
+            "matched_reverse_pair"
+          ]
+        }
+      }
+    },
+    "axisRoleIds": [
+      "role-1",
+      "role-2"
+    ]
+  },
+  "negative_space": {
+    "id": "preview-negative_space",
+    "schemaVersion": 2,
+    "aspectRatio": "16:9",
+    "scene": {
+      "presetId": "dialogue_room"
+    },
+    "sceneDescription": "",
+    "sceneTag": "",
+    "camera": {
+      "position": [
+        -2.6,
+        1.5,
+        4.2
+      ],
+      "target": [
+        -1,
+        1.1,
+        -1.2
+      ],
+      "focalLengthMm": 24,
+      "shotSize": "wide",
+      "safeRanges": {
+        "focalLengthMm": [
+          12,
+          200
+        ]
+      }
+    },
+    "cast": [
+      {
+        "rosterId": "role-1",
+        "displayName": "角色1",
+        "heightClass": "adult",
+        "position": [
+          2.2,
+          0,
+          -1.9
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": -35
+        },
+        "staged": false
+      }
+    ],
+    "movement": "static",
+    "actionText": "",
+    "styleTokens": [],
+    "semantics": {
+      "subjects": [
+        "slot_1_primary"
+      ],
+      "composition": [
+        "negative_space",
+        "subject_frame_right"
+      ],
+      "optics": [
+        "focal_24mm"
+      ],
+      "motion": [],
+      "continuity": []
+    },
+    "templateRef": {
+      "id": "negative_space",
+      "version": 1,
+      "reviewStatus": "approved",
+      "expectedCastCount": 1,
+      "templateAspectRatio": "16:9",
+      "slotBindings": [
+        {
+          "slotId": "slot_1",
+          "rosterId": "role-1"
+        }
+      ],
+      "appliedSnapshot": {
+        "aspectRatio": "16:9",
+        "camera": {
+          "position": [
+            -2.6,
+            1.5,
+            4.2
+          ],
+          "target": [
+            -1,
+            1.1,
+            -1.2
+          ],
+          "focalLengthMm": 24,
+          "shotSize": "wide",
+          "safeRanges": {
+            "focalLengthMm": [
+              12,
+              200
+            ]
+          }
+        },
+        "cast": [
+          {
+            "rosterId": "role-1",
+            "displayName": "角色1",
+            "heightClass": "adult",
+            "position": [
+              2.2,
+              0,
+              -1.9
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": -35
+            },
+            "staged": false
+          }
+        ],
+        "semantics": {
+          "subjects": [
+            "slot_1_primary"
+          ],
+          "composition": [
+            "negative_space",
+            "subject_frame_right"
+          ],
+          "optics": [
+            "focal_24mm"
+          ],
+          "motion": [],
+          "continuity": []
+        }
+      }
+    }
+  },
+  "pov_shot": {
+    "id": "preview-pov_shot",
+    "schemaVersion": 2,
+    "aspectRatio": "16:9",
+    "scene": {
+      "presetId": "dialogue_room"
+    },
+    "sceneDescription": "",
+    "sceneTag": "",
+    "camera": {
+      "position": [
+        -1,
+        1.56,
+        0.8
+      ],
+      "target": [
+        0.8,
+        1.4,
+        -0.2
+      ],
+      "focalLengthMm": 35,
+      "shotSize": "medium",
+      "safeRanges": {
+        "focalLengthMm": [
+          12,
+          200
+        ]
+      },
+      "viewpointRosterId": "role-1"
+    },
+    "cast": [
+      {
+        "rosterId": "role-1",
+        "displayName": "角色1",
+        "heightClass": "adult",
+        "position": [
+          -1,
+          0,
+          0.8
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": 119
+        },
+        "staged": false
+      },
+      {
+        "rosterId": "role-2",
+        "displayName": "角色2",
+        "heightClass": "adult",
+        "position": [
+          0.8,
+          0,
+          -0.2
+        ],
+        "facing": {
+          "mode": "lookAt",
+          "rosterId": "role-1"
+        },
+        "staged": false
+      }
+    ],
+    "movement": "static",
+    "actionText": "",
+    "styleTokens": [],
+    "semantics": {
+      "subjects": [
+        "slot_2_primary"
+      ],
+      "composition": [
+        "pov_shot",
+        "slot_2_centered"
+      ],
+      "optics": [
+        "focal_35mm"
+      ],
+      "motion": [],
+      "continuity": []
+    },
+    "templateRef": {
+      "id": "pov_shot",
+      "version": 1,
+      "reviewStatus": "approved",
+      "expectedCastCount": 2,
+      "templateAspectRatio": "16:9",
+      "slotBindings": [
+        {
+          "slotId": "slot_1",
+          "rosterId": "role-1"
+        },
+        {
+          "slotId": "slot_2",
+          "rosterId": "role-2"
+        }
+      ],
+      "appliedSnapshot": {
+        "aspectRatio": "16:9",
+        "camera": {
+          "position": [
+            -1,
+            1.56,
+            0.8
+          ],
+          "target": [
+            0.8,
+            1.4,
+            -0.2
+          ],
+          "focalLengthMm": 35,
+          "shotSize": "medium",
+          "safeRanges": {
+            "focalLengthMm": [
+              12,
+              200
+            ]
+          },
+          "viewpointRosterId": "role-1"
+        },
+        "cast": [
+          {
+            "rosterId": "role-1",
+            "displayName": "角色1",
+            "heightClass": "adult",
+            "position": [
+              -1,
+              0,
+              0.8
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": 119
+            },
+            "staged": false
+          },
+          {
+            "rosterId": "role-2",
+            "displayName": "角色2",
+            "heightClass": "adult",
+            "position": [
+              0.8,
+              0,
+              -0.2
+            ],
+            "facing": {
+              "mode": "lookAt",
+              "rosterId": "role-1"
+            },
+            "staged": false
+          }
+        ],
+        "semantics": {
+          "subjects": [
+            "slot_2_primary"
+          ],
+          "composition": [
+            "pov_shot",
+            "slot_2_centered"
+          ],
+          "optics": [
+            "focal_35mm"
+          ],
+          "motion": [],
+          "continuity": []
+        }
+      }
+    }
+  },
+  "reaction_close_up": {
+    "id": "preview-reaction_close_up",
+    "schemaVersion": 2,
+    "aspectRatio": "16:9",
+    "scene": {
+      "presetId": "dialogue_room"
+    },
+    "sceneDescription": "",
+    "sceneTag": "",
+    "camera": {
+      "position": [
+        0.43,
+        1.56,
+        1.32
+      ],
+      "target": [
+        0,
+        1.52,
+        0
+      ],
+      "focalLengthMm": 85,
+      "shotSize": "close_up",
+      "safeRanges": {
+        "focalLengthMm": [
+          12,
+          200
+        ]
+      }
+    },
+    "cast": [
+      {
+        "rosterId": "role-1",
+        "displayName": "角色1",
+        "heightClass": "adult",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": 10
+        },
+        "staged": false
+      }
+    ],
+    "movement": "static",
+    "actionText": "",
+    "styleTokens": [],
+    "semantics": {
+      "subjects": [
+        "slot_1_primary"
+      ],
+      "composition": [
+        "reaction_close_up",
+        "eyes_upper_third"
+      ],
+      "optics": [
+        "focal_85mm"
+      ],
+      "motion": [],
+      "continuity": []
+    },
+    "templateRef": {
+      "id": "reaction_close_up",
+      "version": 2,
+      "reviewStatus": "approved",
+      "expectedCastCount": 1,
+      "templateAspectRatio": "16:9",
+      "slotBindings": [
+        {
+          "slotId": "slot_1",
+          "rosterId": "role-1"
+        }
+      ],
+      "appliedSnapshot": {
+        "aspectRatio": "16:9",
+        "camera": {
+          "position": [
+            0.43,
+            1.56,
+            1.32
+          ],
+          "target": [
+            0,
+            1.52,
+            0
+          ],
+          "focalLengthMm": 85,
+          "shotSize": "close_up",
+          "safeRanges": {
+            "focalLengthMm": [
+              12,
+              200
+            ]
+          }
+        },
+        "cast": [
+          {
+            "rosterId": "role-1",
+            "displayName": "角色1",
+            "heightClass": "adult",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": 10
+            },
+            "staged": false
+          }
+        ],
+        "semantics": {
+          "subjects": [
+            "slot_1_primary"
+          ],
+          "composition": [
+            "reaction_close_up",
+            "eyes_upper_third"
+          ],
+          "optics": [
+            "focal_85mm"
+          ],
+          "motion": [],
+          "continuity": []
+        }
+      }
+    }
+  },
+  "three_shot_triangle": {
+    "id": "preview-three_shot_triangle",
+    "schemaVersion": 2,
+    "aspectRatio": "16:9",
+    "scene": {
+      "presetId": "dialogue_room"
+    },
+    "sceneDescription": "",
+    "sceneTag": "",
+    "camera": {
+      "position": [
+        0,
+        1.6,
+        2.9
+      ],
+      "target": [
+        0,
+        1.4,
+        -0.2
+      ],
+      "focalLengthMm": 35,
+      "shotSize": "medium_long",
+      "safeRanges": {
+        "focalLengthMm": [
+          12,
+          200
+        ]
+      }
+    },
+    "cast": [
+      {
+        "rosterId": "role-1",
+        "displayName": "角色1",
+        "heightClass": "adult",
+        "position": [
+          -0.9,
+          0,
+          0.1
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": 60
+        },
+        "staged": false
+      },
+      {
+        "rosterId": "role-2",
+        "displayName": "角色2",
+        "heightClass": "adult",
+        "position": [
+          0.9,
+          0,
+          0.1
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": -60
+        },
+        "staged": false
+      },
+      {
+        "rosterId": "role-3",
+        "displayName": "角色3",
+        "heightClass": "adult",
+        "position": [
+          0,
+          0,
+          -0.7
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": 0
+        },
+        "staged": false
+      }
+    ],
+    "movement": "static",
+    "actionText": "",
+    "styleTokens": [],
+    "semantics": {
+      "subjects": [
+        "slot_3_apex_under_pressure"
+      ],
+      "composition": [
+        "three_shot_triangle",
+        "eyes_level_band"
+      ],
+      "optics": [
+        "focal_35mm"
+      ],
+      "motion": [],
+      "continuity": []
+    },
+    "templateRef": {
+      "id": "three_shot_triangle",
+      "version": 1,
+      "reviewStatus": "approved",
+      "expectedCastCount": 3,
+      "templateAspectRatio": "16:9",
+      "slotBindings": [
+        {
+          "slotId": "slot_1",
+          "rosterId": "role-1"
+        },
+        {
+          "slotId": "slot_2",
+          "rosterId": "role-2"
+        },
+        {
+          "slotId": "slot_3",
+          "rosterId": "role-3"
+        }
+      ],
+      "appliedSnapshot": {
+        "aspectRatio": "16:9",
+        "camera": {
+          "position": [
+            0,
+            1.6,
+            2.9
+          ],
+          "target": [
+            0,
+            1.4,
+            -0.2
+          ],
+          "focalLengthMm": 35,
+          "shotSize": "medium_long",
+          "safeRanges": {
+            "focalLengthMm": [
+              12,
+              200
+            ]
+          }
+        },
+        "cast": [
+          {
+            "rosterId": "role-1",
+            "displayName": "角色1",
+            "heightClass": "adult",
+            "position": [
+              -0.9,
+              0,
+              0.1
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": 60
+            },
+            "staged": false
+          },
+          {
+            "rosterId": "role-2",
+            "displayName": "角色2",
+            "heightClass": "adult",
+            "position": [
+              0.9,
+              0,
+              0.1
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": -60
+            },
+            "staged": false
+          },
+          {
+            "rosterId": "role-3",
+            "displayName": "角色3",
+            "heightClass": "adult",
+            "position": [
+              0,
+              0,
+              -0.7
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": 0
+            },
+            "staged": false
+          }
+        ],
+        "semantics": {
+          "subjects": [
+            "slot_3_apex_under_pressure"
+          ],
+          "composition": [
+            "three_shot_triangle",
+            "eyes_level_band"
+          ],
+          "optics": [
+            "focal_35mm"
+          ],
+          "motion": [],
+          "continuity": []
+        }
+      }
+    },
+    "axisRoleIds": [
+      "role-1",
+      "role-2"
+    ]
+  },
+  "level": {
+    "id": "preview-dialogue_medium_two_shot",
+    "schemaVersion": 2,
+    "aspectRatio": "16:9",
+    "scene": {
+      "presetId": "dialogue_room"
+    },
+    "sceneDescription": "",
+    "sceneTag": "",
+    "camera": {
+      "position": [
+        0,
+        1.42,
+        2.25
+      ],
+      "target": [
+        0,
+        1.42,
+        0
+      ],
+      "focalLengthMm": 35,
+      "shotSize": "medium_two_shot",
+      "safeRanges": {
+        "focalLengthMm": [
+          12,
+          200
+        ]
+      }
+    },
+    "cast": [
+      {
+        "rosterId": "role-1",
+        "displayName": "角色1",
+        "heightClass": "adult",
+        "position": [
+          -0.5,
+          0,
+          0
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": 90
+        },
+        "staged": false
+      },
+      {
+        "rosterId": "role-2",
+        "displayName": "角色2",
+        "heightClass": "adult",
+        "position": [
+          0.5,
+          0,
+          0
+        ],
+        "facing": {
+          "mode": "free",
+          "yawDeg": -90
+        },
+        "staged": false
+      }
+    ],
+    "movement": "static",
+    "actionText": "",
+    "styleTokens": [],
+    "semantics": {
+      "subjects": [
+        "slot_1_and_slot_2_equal_prominence"
+      ],
+      "composition": [
+        "medium_two_shot",
+        "waist_up_framing",
+        "heads_at_same_height",
+        "balanced_left_right"
+      ],
+      "optics": [
+        "focal_35mm"
+      ],
+      "motion": [],
+      "continuity": [
+        "maintain_axis",
+        "preserve_eyeline",
+        "balanced_two_shot"
+      ]
+    },
+    "templateRef": {
+      "id": "dialogue_medium_two_shot",
+      "version": 5,
+      "reviewStatus": "engineering_ready",
+      "expectedCastCount": 2,
+      "templateAspectRatio": "16:9",
+      "slotBindings": [
+        {
+          "slotId": "slot_1",
+          "rosterId": "role-1"
+        },
+        {
+          "slotId": "slot_2",
+          "rosterId": "role-2"
+        }
+      ],
+      "appliedSnapshot": {
+        "aspectRatio": "16:9",
+        "camera": {
+          "position": [
+            0,
+            1.42,
+            2.25
+          ],
+          "target": [
+            0,
+            1.56,
+            0
+          ],
+          "focalLengthMm": 35,
+          "shotSize": "medium_two_shot",
+          "safeRanges": {
+            "focalLengthMm": [
+              12,
+              200
+            ]
+          }
+        },
+        "cast": [
+          {
+            "rosterId": "role-1",
+            "displayName": "角色1",
+            "heightClass": "adult",
+            "position": [
+              -0.5,
+              0,
+              0
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": 90
+            },
+            "staged": false
+          },
+          {
+            "rosterId": "role-2",
+            "displayName": "角色2",
+            "heightClass": "adult",
+            "position": [
+              0.5,
+              0,
+              0
+            ],
+            "facing": {
+              "mode": "free",
+              "yawDeg": -90
+            },
+            "staged": false
+          }
+        ],
+        "semantics": {
+          "subjects": [
+            "slot_1_and_slot_2_equal_prominence"
+          ],
+          "composition": [
+            "medium_two_shot",
+            "waist_up_framing",
+            "heads_at_same_height",
+            "balanced_left_right"
+          ],
+          "optics": [
+            "focal_35mm"
+          ],
+          "motion": [],
+          "continuity": [
+            "maintain_axis",
+            "preserve_eyeline",
+            "balanced_two_shot"
+          ]
+        }
+      }
+    },
+    "axisRoleIds": [
+      "role-1",
+      "role-2"
+    ]
+  }
+}
